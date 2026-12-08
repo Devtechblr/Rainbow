@@ -144,7 +144,7 @@ export const ApplyNow = () => {
       <section
         className="section-plum"
         style={{
-          padding: '6rem 0 4rem',
+          padding: '4.25rem 0 3.25rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -152,7 +152,7 @@ export const ApplyNow = () => {
       >
         <div className="ambient-glow-coral" style={{ top: '-160px', right: '-120px' }} />
 
-        <div className="container" style={{ maxWidth: '860px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -202,11 +202,9 @@ export const ApplyNow = () => {
       <section className="section-padding section-cream">
         <div className="container">
           <div
+            className="editorial-split"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: 'clamp(2rem, 4vw, 3.5rem)',
-              alignItems: 'start'
+              alignItems: 'stretch'
             }}
           >
             {/* Left: Direct Desk Information */}
@@ -275,7 +273,7 @@ export const ApplyNow = () => {
                   overflow: 'hidden',
                   border: '1px solid var(--border-light)',
                   boxShadow: 'var(--shadow-sm)',
-                  height: '240px'
+                  height: '320px'
                 }}
               >
                 <iframe
@@ -472,8 +470,8 @@ export const ApplyNow = () => {
                         width: '60px',
                         height: '60px',
                         borderRadius: '50%',
-                        backgroundColor: 'rgba(56, 161, 105, 0.15)',
-                        color: '#38A169',
+                        backgroundColor: 'rgba(27, 107, 46, 0.15)',
+                        color: '#1B6B2E',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',

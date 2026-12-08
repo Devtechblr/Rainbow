@@ -126,11 +126,11 @@ export const Gallery = () => {
 
   return (
     <div>
-      {/* 1. CINEMATIC HERO (Deep Plum #21162E) */}
+      {/* 1. CINEMATIC HERO (Deep Forest Green) */}
       <section
         className="section-plum"
         style={{
-          padding: '6rem 0 4rem',
+          padding: '4.5rem 0 3.25rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -139,7 +139,7 @@ export const Gallery = () => {
         <div className="ambient-glow-coral" style={{ top: '-160px', right: '-120px' }} />
         <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px' }} />
 
-        <div className="container" style={{ maxWidth: '860px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -195,7 +195,7 @@ export const Gallery = () => {
               flexWrap: 'wrap',
               justifyContent: 'center',
               gap: '0.65rem',
-              marginBottom: '3.5rem'
+              marginBottom: '2.25rem'
             }}
           >
             {categories.map((cat) => {
@@ -225,14 +225,10 @@ export const Gallery = () => {
             })}
           </div>
 
-          {/* Creative Editorial Image Arrangement */}
+          {/* Creative Editorial Image Arrangement across Full Available Width */}
           <motion.div
             layout
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-              gap: '1.5rem'
-            }}
+            className="gallery-editorial-grid"
           >
             <AnimatePresence>
               {filteredPhotos.map((item, index) => (
@@ -244,6 +240,7 @@ export const Gallery = () => {
                   transition={{ duration: 0.35 }}
                   key={item.id}
                   onClick={() => openLightbox(index)}
+                  className={item.featured ? 'gallery-card gallery-card-featured' : 'gallery-card'}
                   style={{
                     position: 'relative',
                     borderRadius: '20px',
@@ -252,7 +249,7 @@ export const Gallery = () => {
                     cursor: 'pointer',
                     boxShadow: 'var(--shadow-md)',
                     border: '1px solid var(--border-light)',
-                    height: item.featured ? '380px' : '300px'
+                    height: '330px'
                   }}
                 >
                   <img
@@ -274,7 +271,7 @@ export const Gallery = () => {
                       position: 'absolute',
                       top: '14px',
                       left: '14px',
-                      backgroundColor: 'rgba(33, 22, 46, 0.85)',
+                      backgroundColor: 'rgba(10, 54, 18, 0.85)',
                       color: 'var(--yellow-sunshine)',
                       fontSize: '0.74rem',
                       fontWeight: 700,
@@ -295,7 +292,7 @@ export const Gallery = () => {
                       width: '36px',
                       height: '36px',
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(33, 22, 46, 0.85)',
+                      backgroundColor: 'rgba(10, 54, 18, 0.85)',
                       color: '#FFFFFF',
                       display: 'flex',
                       alignItems: 'center',
@@ -313,7 +310,7 @@ export const Gallery = () => {
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      background: 'linear-gradient(to top, rgba(33, 22, 46, 0.95) 0%, rgba(33, 22, 46, 0.4) 60%, transparent 100%)',
+                      background: 'linear-gradient(to top, rgba(10, 54, 18, 0.95) 0%, rgba(10, 54, 18, 0.4) 60%, transparent 100%)',
                       padding: '1.75rem 1.5rem 1.25rem',
                       color: '#FFFFFF'
                     }}
@@ -340,6 +337,33 @@ export const Gallery = () => {
           )}
         </div>
       </section>
+      <style>{`
+        .gallery-editorial-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-auto-flow: dense;
+          gap: 1.35rem;
+        }
+        .gallery-card-featured {
+          grid-column: span 2;
+        }
+        @media (max-width: 1100px) {
+          .gallery-editorial-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 640px) {
+          .gallery-editorial-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .gallery-card-featured {
+            grid-column: span 1;
+          }
+          .gallery-card {
+            height: 280px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

@@ -33,13 +33,13 @@ export const AboutUs = () => {
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(schoolMilestones.length - 1);
   const [activePrincipleIndex, setActivePrincipleIndex] = useState(0);
 
-  // Rainbow palette mapping for the 5 milestones
+  // Logo-inspired palette mapping for the 5 milestones
   const rainbowColors = [
-    { name: 'Red-Coral', hex: '#FF705E', glow: 'rgba(255, 112, 94, 0.35)' },
-    { name: 'Sunshine-Yellow', hex: '#FFD66B', glow: 'rgba(255, 214, 107, 0.35)' },
-    { name: 'Emerald-Green', hex: '#38A169', glow: 'rgba(56, 161, 105, 0.35)' },
-    { name: 'Sky-Blue', hex: '#3182CE', glow: 'rgba(49, 130, 206, 0.35)' },
-    { name: 'Soft-Lavender', hex: '#B9A7FF', glow: 'rgba(185, 167, 255, 0.35)' }
+    { name: 'Burnished-Gold', hex: '#C47D14', glow: 'rgba(196, 125, 20, 0.35)' },
+    { name: 'Amber-Gold', hex: '#D99B26', glow: 'rgba(217, 155, 38, 0.35)' },
+    { name: 'Emerald-Forest', hex: '#1B6B2E', glow: 'rgba(27, 107, 46, 0.35)' },
+    { name: 'Leaf-Green', hex: '#2A8C40', glow: 'rgba(42, 140, 64, 0.35)' },
+    { name: 'Antique-Gold', hex: '#B47212', glow: 'rgba(180, 114, 18, 0.35)' }
   ];
 
   const principleIcons = [Lightbulb, ShieldCheck, Heart, BookOpen, Compass];
@@ -52,7 +52,7 @@ export const AboutUs = () => {
       <section
         className="section-plum"
         style={{
-          padding: '6.5rem 0 5rem',
+          padding: '4.5rem 0 3.5rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -61,7 +61,7 @@ export const AboutUs = () => {
         <div className="ambient-glow-coral" style={{ top: '-180px', right: '-120px' }} />
         <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px' }} />
 
-        <div className="container" style={{ maxWidth: '900px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,11 +108,10 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          2. BALANCED MISSION & VISION SECTION
-          (Fixed spacing, zero awkward gaps, perfectly aligned and proportional)
+          2. BALANCED MISSION & VISION SECTION (Warm Cream, Extended Horizontal 2-Col)
           ========================================================================== */}
-      <section className="section-padding section-lavender">
-        <div className="container" style={{ maxWidth: '1120px' }}>
+      <section className="section-padding section-cream">
+        <div className="container">
           <SectionHeader
             badge="PURPOSE & DESTINY"
             badgeVariant="coral"
@@ -121,10 +120,8 @@ export const AboutUs = () => {
           />
 
           <div
+            className="grid-2col"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: '2rem',
               alignItems: 'stretch'
             }}
           >
@@ -156,7 +153,7 @@ export const AboutUs = () => {
                   width: '120px',
                   height: '120px',
                   borderRadius: '50%',
-                  background: 'rgba(255, 112, 94, 0.08)',
+                  background: 'rgba(196, 125, 20, 0.08)',
                   pointerEvents: 'none'
                 }}
               />
@@ -168,7 +165,7 @@ export const AboutUs = () => {
                       width: '52px',
                       height: '52px',
                       borderRadius: '14px',
-                      backgroundColor: 'rgba(255, 112, 94, 0.12)',
+                      backgroundColor: 'rgba(196, 125, 20, 0.12)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -184,7 +181,7 @@ export const AboutUs = () => {
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
                       color: 'var(--coral-vibrant)',
-                      backgroundColor: 'rgba(255, 112, 94, 0.1)',
+                      backgroundColor: 'rgba(196, 125, 20, 0.1)',
                       padding: '0.3rem 0.75rem',
                       borderRadius: '50px'
                     }}
@@ -257,7 +254,7 @@ export const AboutUs = () => {
                   width: '120px',
                   height: '120px',
                   borderRadius: '50%',
-                  background: 'rgba(185, 167, 255, 0.12)',
+                  background: 'rgba(242, 202, 82, 0.14)',
                   pointerEvents: 'none'
                 }}
               />
@@ -269,7 +266,7 @@ export const AboutUs = () => {
                       width: '52px',
                       height: '52px',
                       borderRadius: '14px',
-                      backgroundColor: 'rgba(185, 167, 255, 0.2)',
+                      backgroundColor: 'rgba(242, 202, 82, 0.2)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -285,7 +282,7 @@ export const AboutUs = () => {
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
                       color: 'var(--plum-deep)',
-                      backgroundColor: 'rgba(185, 167, 255, 0.25)',
+                      backgroundColor: 'rgba(242, 202, 82, 0.25)',
                       padding: '0.3rem 0.75rem',
                       borderRadius: '50px'
                     }}
@@ -334,11 +331,10 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          3. SCHOOL HISTORY TIMELINE — RAINBOW DESIGN ELEMENT
-          (Creative rainbow-flow arc and flowing ribbon with milestone stations)
+          3. SCHOOL HISTORY TIMELINE — EXTENDED 5-COL MILESTONE BAR (Subtle Green Tint)
           ========================================================================== */}
-      <section className="section-padding section-cream" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div className="container" style={{ maxWidth: '1100px' }}>
+      <section className="section-padding section-sage" style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="container">
           <SectionHeader
             badge="RAINBOW JOURNEY"
             badgeVariant="yellow"
@@ -346,16 +342,16 @@ export const AboutUs = () => {
             subtitle="Tracing the vibrant arc of milestones that built Rainbow Innovative Academy into an elite CBSE institution in Bengaluru."
           />
 
-          {/* Rainbow Arc SVG Flow Graphic (Desktop & Tablet) */}
-          <div style={{ position: 'relative', margin: '2rem auto 3rem' }}>
-            {/* Curved Rainbow Spectral Gradient Ribbon */}
+          {/* Rainbow Arc Flow Graphic */}
+          <div style={{ position: 'relative', margin: '1.25rem auto 2rem' }}>
+            {/* Curved Spectral Gradient Ribbon */}
             <div
               style={{
                 height: '8px',
                 borderRadius: '50px',
-                background: 'linear-gradient(90deg, #FF705E 0%, #FFD66B 25%, #38A169 50%, #3182CE 75%, #B9A7FF 100%)',
-                boxShadow: '0 4px 20px rgba(255, 112, 94, 0.35)',
-                marginBottom: '2rem',
+                background: 'linear-gradient(90deg, #C47D14 0%, #F2CA52 35%, #2A8C40 70%, #0A3612 100%)',
+                boxShadow: '0 4px 20px rgba(196, 125, 20, 0.35)',
+                marginBottom: '1.75rem',
                 position: 'relative'
               }}
             >
@@ -371,14 +367,8 @@ export const AboutUs = () => {
               />
             </div>
 
-            {/* Rainbow Milestone Selector Track */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
-                gap: '0.85rem'
-              }}
-            >
+            {/* Extended 5-Column Milestone Selector Track */}
+            <div className="grid-5col">
               {schoolMilestones.map((m, idx) => {
                 const isActive = activeMilestoneIndex === idx;
                 const rainbowColor = rainbowColors[idx % rainbowColors.length];
@@ -493,112 +483,117 @@ export const AboutUs = () => {
                 }}
               />
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
-                <span
-                  style={{
-                    backgroundColor: rainbowColors[activeMilestoneIndex % rainbowColors.length].hex,
-                    color: '#FFFFFF',
-                    fontSize: '0.82rem',
-                    fontWeight: 800,
-                    padding: '0.35rem 0.95rem',
-                    borderRadius: '50px',
-                    letterSpacing: '0.04em'
-                  }}
-                >
-                  Year {schoolMilestones[activeMilestoneIndex].year}
-                </span>
+              <div className="editorial-split" style={{ alignItems: 'center', position: 'relative', zIndex: 1 }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+                    <span
+                      style={{
+                        backgroundColor: rainbowColors[activeMilestoneIndex % rainbowColors.length].hex,
+                        color: '#FFFFFF',
+                        fontSize: '0.82rem',
+                        fontWeight: 800,
+                        padding: '0.35rem 0.95rem',
+                        borderRadius: '50px',
+                        letterSpacing: '0.04em'
+                      }}
+                    >
+                      Year {schoolMilestones[activeMilestoneIndex].year}
+                    </span>
 
-                <span
-                  style={{
-                    fontSize: '0.82rem',
-                    color: 'var(--text-muted)',
-                    fontWeight: 600,
-                    backgroundColor: 'var(--cream-warm)',
-                    padding: '0.3rem 0.75rem',
-                    borderRadius: '50px'
-                  }}
-                >
-                  Milestone {activeMilestoneIndex + 1} of {schoolMilestones.length}
-                </span>
-              </div>
+                    <span
+                      style={{
+                        fontSize: '0.82rem',
+                        color: 'var(--text-muted)',
+                        fontWeight: 600,
+                        backgroundColor: 'var(--cream-warm)',
+                        padding: '0.3rem 0.75rem',
+                        borderRadius: '50px'
+                      }}
+                    >
+                      Milestone {activeMilestoneIndex + 1} of {schoolMilestones.length}
+                    </span>
+                  </div>
 
-              <h3
-                style={{
-                  fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)',
-                  fontWeight: 800,
-                  color: 'var(--text-dark)',
-                  lineHeight: 1.25,
-                  marginBottom: '1rem',
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                {schoolMilestones[activeMilestoneIndex].title}
-              </h3>
-
-              <p
-                style={{
-                  color: 'var(--text-body)',
-                  fontSize: '1.05rem',
-                  lineHeight: 1.8,
-                  marginBottom: '1.75rem',
-                  maxWidth: '850px'
-                }}
-              >
-                {schoolMilestones[activeMilestoneIndex].description}
-              </p>
-
-              {/* Milestone Key Highlights Strip */}
-              <div
-                style={{
-                  padding: '1.25rem 1.5rem',
-                  backgroundColor: 'var(--cream-warm)',
-                  borderRadius: '16px',
-                  border: '1px solid var(--border-light)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1rem'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                  <Award size={20} color={rainbowColors[activeMilestoneIndex % rainbowColors.length].hex} />
-                  <span style={{ fontSize: '0.9rem', color: 'var(--text-dark)', fontWeight: 600 }}>
-                    Official Rainbow Innovative Academy Archive
-                  </span>
+                  <h3
+                    style={{
+                      fontSize: 'clamp(1.6rem, 2.6vw, 2.25rem)',
+                      fontWeight: 800,
+                      color: 'var(--text-dark)',
+                      lineHeight: 1.22,
+                      marginBottom: 0,
+                      letterSpacing: '-0.02em'
+                    }}
+                  >
+                    {schoolMilestones[activeMilestoneIndex].title}
+                  </h3>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button
-                    onClick={() => setActiveMilestoneIndex((prev) => (prev > 0 ? prev - 1 : schoolMilestones.length - 1))}
+                <div>
+                  <p
                     style={{
-                      padding: '0.45rem 1rem',
-                      borderRadius: '8px',
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid var(--border-medium)',
-                      color: 'var(--text-dark)',
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      color: 'var(--text-body)',
+                      fontSize: '1.05rem',
+                      lineHeight: 1.8,
+                      marginBottom: '1.5rem'
                     }}
                   >
-                    Previous
-                  </button>
-                  <button
-                    onClick={() => setActiveMilestoneIndex((prev) => (prev < schoolMilestones.length - 1 ? prev + 1 : 0))}
+                    {schoolMilestones[activeMilestoneIndex].description}
+                  </p>
+
+                  {/* Milestone Key Highlights Strip */}
+                  <div
                     style={{
-                      padding: '0.45rem 1rem',
-                      borderRadius: '8px',
-                      backgroundColor: 'var(--plum-deep)',
-                      border: 'none',
-                      color: '#FFFFFF',
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      padding: '1rem 1.35rem',
+                      backgroundColor: 'var(--cream-warm)',
+                      borderRadius: '16px',
+                      border: '1px solid var(--border-light)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '1rem'
                     }}
                   >
-                    Next Milestone
-                  </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                      <Award size={20} color={rainbowColors[activeMilestoneIndex % rainbowColors.length].hex} />
+                      <span style={{ fontSize: '0.9rem', color: 'var(--text-dark)', fontWeight: 600 }}>
+                        Official Rainbow Innovative Academy Archive
+                      </span>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <button
+                        onClick={() => setActiveMilestoneIndex((prev) => (prev > 0 ? prev - 1 : schoolMilestones.length - 1))}
+                        style={{
+                          padding: '0.45rem 1rem',
+                          borderRadius: '8px',
+                          backgroundColor: '#FFFFFF',
+                          border: '1px solid var(--border-medium)',
+                          color: 'var(--text-dark)',
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Previous
+                      </button>
+                      <button
+                        onClick={() => setActiveMilestoneIndex((prev) => (prev < schoolMilestones.length - 1 ? prev + 1 : 0))}
+                        style={{
+                          padding: '0.45rem 1rem',
+                          borderRadius: '8px',
+                          backgroundColor: 'var(--plum-deep)',
+                          border: 'none',
+                          color: '#FFFFFF',
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Next Milestone
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -607,14 +602,13 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          4. FIVE PRINCIPLES GUIDING RIA (Completely Redesigned Interactive Experience)
-          (Interactive Principle Stage, active reveals, rich motion, Deep Plum contrast)
+          4. FIVE PRINCIPLES GUIDING RIA (Wide Balanced Two-Column Stage, Deep Green)
           ========================================================================== */}
       <section className="section-padding section-plum" style={{ position: 'relative', overflow: 'hidden' }}>
         <div className="ambient-glow-coral" style={{ top: '-120px', left: '-100px' }} />
         <div className="ambient-glow-yellow" style={{ bottom: '-120px', right: '-100px' }} />
 
-        <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '1120px' }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <SectionHeader
             badge="OUR CORE TENETS"
             badgeVariant="yellow"
@@ -624,12 +618,10 @@ export const AboutUs = () => {
           />
 
           <div
+            className="editorial-split"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-              gap: '2.5rem',
-              alignItems: 'center',
-              marginTop: '2rem'
+              alignItems: 'stretch',
+              marginTop: '1.5rem'
             }}
           >
             {/* Left: Interactive Principle Selector Track */}
@@ -650,7 +642,7 @@ export const AboutUs = () => {
                       borderRadius: '16px',
                       backgroundColor: isActive ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)',
                       border: '1.5px solid',
-                      borderColor: isActive ? 'var(--coral-vibrant)' : 'rgba(185, 167, 255, 0.15)',
+                      borderColor: isActive ? 'var(--yellow-sunshine)' : 'rgba(242, 202, 82, 0.18)',
                       boxShadow: isActive ? '0 8px 24px rgba(0, 0, 0, 0.3)' : 'none',
                       color: '#FFFFFF',
                       textAlign: 'left',
@@ -664,7 +656,7 @@ export const AboutUs = () => {
                           width: '40px',
                           height: '40px',
                           borderRadius: '10px',
-                          backgroundColor: isActive ? 'var(--coral-vibrant)' : 'rgba(185, 167, 255, 0.15)',
+                          backgroundColor: isActive ? 'var(--coral-vibrant)' : 'rgba(242, 202, 82, 0.16)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -690,7 +682,7 @@ export const AboutUs = () => {
 
                     <ChevronRight
                       size={20}
-                      color={isActive ? 'var(--coral-vibrant)' : 'rgba(255, 255, 255, 0.4)'}
+                      color={isActive ? 'var(--yellow-sunshine)' : 'rgba(255, 255, 255, 0.4)'}
                       style={{
                         transform: isActive ? 'translateX(4px)' : 'none',
                         transition: 'transform 0.2s'
@@ -713,18 +705,22 @@ export const AboutUs = () => {
                   backgroundColor: 'rgba(255, 255, 255, 0.06)',
                   backdropFilter: 'blur(20px)',
                   borderRadius: '28px',
-                  border: '1px solid rgba(185, 167, 255, 0.25)',
-                  padding: 'clamp(2.25rem, 4vw, 3.25rem)',
+                  border: '1px solid rgba(242, 202, 82, 0.28)',
+                  padding: 'clamp(2rem, 4vw, 3.25rem)',
                   boxShadow: 'var(--shadow-plum)',
-                  position: 'relative'
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  height: '100%'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                   <span
                     style={{
-                      backgroundColor: 'rgba(255, 112, 94, 0.2)',
-                      color: 'var(--coral-vibrant)',
-                      border: '1px solid rgba(255, 112, 94, 0.4)',
+                      backgroundColor: 'rgba(242, 202, 82, 0.18)',
+                      color: 'var(--yellow-sunshine)',
+                      border: '1px solid rgba(242, 202, 82, 0.4)',
                       padding: '0.35rem 0.85rem',
                       borderRadius: '50px',
                       fontSize: '0.76rem',
@@ -776,10 +772,10 @@ export const AboutUs = () => {
                 {/* Practical Educational Application */}
                 <div
                   style={{
-                    backgroundColor: 'rgba(33, 22, 46, 0.65)',
+                    backgroundColor: 'rgba(6, 34, 11, 0.65)',
                     padding: '1.25rem 1.5rem',
                     borderRadius: '16px',
-                    border: '1px solid rgba(185, 167, 255, 0.15)',
+                    border: '1px solid rgba(242, 202, 82, 0.2)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.85rem'
@@ -797,11 +793,10 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          5. INSTITUTIONAL LEADERSHIP (Significantly Increased Image Sizes)
-          (Prominent, properly proportioned portrait frames, elegant editorial layout)
+          5. INSTITUTIONAL LEADERSHIP (Wide Alternating Editorial Feature Frames)
           ========================================================================== */}
       <section className="section-padding section-cream">
-        <div className="container" style={{ maxWidth: '1120px' }}>
+        <div className="container">
           <SectionHeader
             badge="GOVERNANCE & MENTORSHIP"
             badgeVariant="coral"
@@ -809,23 +804,20 @@ export const AboutUs = () => {
             subtitle="Guided by visionary educationists committed to student wellbeing, academic distinction, and ethical character."
           />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
-            {/* Founder & Chairman Profile (Prominent Large Portrait) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+            {/* Founder & Chairman Profile (Prominent Large Portrait Left, Editorial Copy Right) */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="editorial-split"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '28px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-lg)',
-                padding: 'clamp(1.5rem, 3.5vw, 3rem)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '2.5rem',
-                alignItems: 'center'
+                padding: 'clamp(1.5rem, 3.5vw, 3rem)'
               }}
             >
               {/* Large Portrait Showcase */}
@@ -839,7 +831,7 @@ export const AboutUs = () => {
                     overflow: 'hidden',
                     margin: '0 auto',
                     border: '4px solid #FFFFFF',
-                    boxShadow: '0 20px 45px rgba(33, 22, 46, 0.16)',
+                    boxShadow: '0 20px 45px rgba(10, 54, 18, 0.16)',
                     position: 'relative'
                   }}
                 >
@@ -859,7 +851,7 @@ export const AboutUs = () => {
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      background: 'linear-gradient(to top, rgba(33, 22, 46, 0.95), transparent)',
+                      background: 'linear-gradient(to top, rgba(10, 54, 18, 0.95), transparent)',
                       padding: '1.5rem 1rem 1rem',
                       color: '#FFFFFF'
                     }}
@@ -933,22 +925,19 @@ export const AboutUs = () => {
               </div>
             </motion.div>
 
-            {/* Principal Profile (Prominent Large Portrait) */}
+            {/* Principal Profile (Alternating: Editorial Copy Left, Prominent Portrait Right) */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="editorial-split-reverse"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '28px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-lg)',
-                padding: 'clamp(1.5rem, 3.5vw, 3rem)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '2.5rem',
-                alignItems: 'center'
+                padding: 'clamp(1.5rem, 3.5vw, 3rem)'
               }}
             >
               {/* Principal Editorial Narrative */}
@@ -1020,7 +1009,7 @@ export const AboutUs = () => {
                     overflow: 'hidden',
                     margin: '0 auto',
                     border: '4px solid #FFFFFF',
-                    boxShadow: '0 20px 45px rgba(33, 22, 46, 0.16)',
+                    boxShadow: '0 20px 45px rgba(10, 54, 18, 0.16)',
                     position: 'relative'
                   }}
                 >
@@ -1040,7 +1029,7 @@ export const AboutUs = () => {
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      background: 'linear-gradient(to top, rgba(33, 22, 46, 0.95), transparent)',
+                      background: 'linear-gradient(to top, rgba(10, 54, 18, 0.95), transparent)',
                       padding: '1.5rem 1rem 1rem',
                       color: '#FFFFFF'
                     }}
@@ -1060,10 +1049,10 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          6. VERIFIED AWARDS & RECOGNITION (Minimal, Genuine)
+          6. VERIFIED AWARDS & RECOGNITION (Wide 3-Column Editorial Grid, Subtle Green Tint)
           ========================================================================== */}
-      <section className="section-padding section-lavender">
-        <div className="container" style={{ maxWidth: '980px' }}>
+      <section className="section-padding section-sage">
+        <div className="container">
           <SectionHeader
             badge="ACHIEVEMENTS"
             badgeVariant="yellow"
@@ -1071,13 +1060,7 @@ export const AboutUs = () => {
             subtitle="Genuine honors recognizing our pedagogical commitments and community contributions."
           />
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
-              gap: '1.5rem'
-            }}
-          >
+          <div className="grid-3col">
             {verifiedAwards.map((award, i) => (
               <motion.div
                 key={i}
@@ -1124,25 +1107,36 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          7. ADMISSION ENQUIRY CTA
+          7. ADMISSION ENQUIRY CTA (Warm Cream Section with Wide Deep Green Feature Card)
           ========================================================================== */}
-      <section className="section-plum" style={{ padding: '5.5rem 0', textAlign: 'center', position: 'relative' }}>
-        <div className="container" style={{ maxWidth: '820px' }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 800, color: 'var(--cream-warm)', marginBottom: '1.25rem' }}>
-            Experience the Rainbow Innovative Academy Culture
-          </h2>
-          <p style={{ color: 'var(--text-light-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            We welcome families to schedule a personalized campus tour and observe our vibrant classrooms in action.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <Link to="/apply" className="btn-coral" style={{ padding: '1rem 2.5rem' }}>
-              <GraduationCap size={20} />
-              <span>Apply Online for 2026–27</span>
-            </Link>
-            <Link to="/gallery" className="btn-outline-white" style={{ padding: '1rem 2rem' }}>
-              <span>View Campus Gallery</span>
-              <ArrowRight size={18} />
-            </Link>
+      <section className="section-padding section-cream" style={{ position: 'relative' }}>
+        <div className="container">
+          <div
+            className="card-plum editorial-split-reverse"
+            style={{
+              padding: 'clamp(2rem, 4vw, 3.5rem)',
+              borderTop: '4px solid var(--yellow-sunshine)',
+              alignItems: 'center'
+            }}
+          >
+            <div>
+              <h2 style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)', fontWeight: 800, color: 'var(--cream-warm)', marginBottom: '0.85rem' }}>
+                Experience the Rainbow Innovative Academy Culture
+              </h2>
+              <p style={{ color: 'var(--text-light-muted)', fontSize: '1.08rem', lineHeight: 1.7, margin: 0 }}>
+                We welcome families to schedule a personalized campus tour and observe our vibrant classrooms in action.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'stretch' }}>
+              <Link to="/apply" className="btn-coral" style={{ padding: '1rem 2rem', justifyContent: 'center' }}>
+                <GraduationCap size={20} />
+                <span>Apply Online for 2026–27</span>
+              </Link>
+              <Link to="/gallery" className="btn-outline-white" style={{ padding: '0.95rem 2rem', justifyContent: 'center' }}>
+                <span>View Campus Gallery</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

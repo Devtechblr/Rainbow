@@ -32,7 +32,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
           position: 'fixed',
           inset: 0,
           zIndex: 11000,
-          backgroundColor: 'rgba(22, 14, 32, 0.97)',
+          backgroundColor: 'rgba(6, 30, 10, 0.97)',
           backdropFilter: 'blur(16px)',
           display: 'flex',
           flexDirection: 'column',
@@ -164,15 +164,15 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
             maxHeight: '84vh',
             display: 'flex',
             flexDirection: 'column',
-            backgroundColor: '#1E122A',
+            backgroundColor: '#0A3612',
             borderRadius: '16px',
             overflow: 'hidden',
             boxShadow: '0 25px 60px rgba(0,0,0,0.7)',
-            border: '1px solid rgba(185, 167, 255, 0.2)'
+            border: '1px solid rgba(242, 202, 82, 0.25)'
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div style={{ flex: 1, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#130B1C' }}>
+          <div style={{ flex: 1, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#051E09' }}>
             <img
               src={item.image}
               alt={item.title}
@@ -188,8 +188,8 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
           <div
             style={{
               padding: '1.25rem 1.75rem',
-              backgroundColor: '#21162E',
-              borderTop: '1px solid rgba(185, 167, 255, 0.15)'
+              backgroundColor: '#0A3612',
+              borderTop: '1px solid rgba(242, 202, 82, 0.18)'
             }}
           >
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.45rem' }}>
@@ -211,8 +211,8 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
                 <span
                   key={idx}
                   style={{
-                    background: 'rgba(185, 167, 255, 0.15)',
-                    color: 'var(--lavender-soft)',
+                    background: 'rgba(242, 202, 82, 0.16)',
+                    color: 'var(--yellow-sunshine)',
                     fontSize: '0.74rem',
                     fontWeight: 500,
                     padding: '0.2rem 0.6rem',
@@ -227,7 +227,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
             <h3 style={{ color: '#FFFFFF', fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>
               {item.title}
             </h3>
-            <p style={{ color: '#E2D9EE', fontSize: '0.9rem', lineHeight: 1.5 }}>
+            <p style={{ color: '#D5E1D7', fontSize: '0.9rem', lineHeight: 1.5 }}>
               {item.description}
             </p>
           </div>

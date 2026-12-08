@@ -135,7 +135,7 @@ export const Home = () => {
       title: 'Safety, Care & Transit Hub',
       subtitle: 'GPS Transport, Infirmary & 24/7 CCTV',
       icon: ShieldCheck,
-      color: '#38A169',
+      color: '#1E7A34',
       badge: 'Student Safety',
       headline: 'Uncompromising Child Safety & Care At Every Step',
       description:
@@ -160,46 +160,89 @@ export const Home = () => {
     <div style={{ position: 'relative', overflowX: 'hidden' }}>
       {/* ==========================================================================
           1. CINEMATIC HERO SECTION
-          (Desktop: Full-width background drone video with dark Plum overlay.
-           Mobile: Dedicated 16:9 responsive video container with play/pause controls,
-           avoiding vertical cropping while preserving the full drone footage)
+          (Desktop: Edge-to-edge full-width centered background drone video with dark forest green overlay.
+           Mobile: Edge-to-edge 16:9 responsive video container with play/pause controls,
+           avoiding vertical cropping while preserving the full drone footage without side borders)
           ========================================================================== */}
       <section
         className="hero-section"
         style={{
           position: 'relative',
-          minHeight: '88vh',
+          minHeight: '82vh',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: 'var(--plum-deep)',
           color: 'var(--cream-warm)',
-          padding: '5.5rem 0 4.5rem',
+          padding: '4.5rem 0 3.75rem',
           overflow: 'hidden'
         }}
       >
-        {/* Background Video Wrapper (Active on Desktop) */}
-        <div className="hero-desktop-video-backdrop">
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `linear-gradient(
-                180deg,
-                rgba(33, 22, 46, 0.82) 0%,
-                rgba(33, 22, 46, 0.58) 45%,
-                rgba(33, 22, 46, 0.94) 100%
-              )`,
-              zIndex: 1
-            }}
-          />
-          {/* Ambient Lighting Orbs */}
-          <div className="ambient-glow-coral" style={{ top: '-100px', right: '-100px', zIndex: 1 }} />
-          <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px', zIndex: 1 }} />
+        {/* Background Video Container (Direct child of hero-section for edge-to-edge width on desktop & mobile) */}
+        <div className="hero-video-container">
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/images/school/hero-campus-banner.webp"
+            className="hero-main-video"
+          >
+            <source src="/videos/school-drone.mp4" type="video/mp4" />
+          </video>
+
+          {/* Desktop Dark Overlay & Ambient Glows */}
+          <div className="hero-desktop-video-backdrop">
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: `linear-gradient(
+                  180deg,
+                  rgba(6, 34, 11, 0.78) 0%,
+                  rgba(10, 54, 18, 0.52) 45%,
+                  rgba(6, 34, 11, 0.90) 100%
+                )`,
+                zIndex: 1
+              }}
+            />
+            {/* Ambient Lighting Orbs */}
+            <div className="ambient-glow-coral" style={{ top: '-100px', right: '-100px', zIndex: 1 }} />
+            <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px', zIndex: 1 }} />
+          </div>
+
+          {/* Video Interactive Controls & Overlay Info */}
+          <div className="hero-video-controls">
+            <span className="hero-video-badge">
+              <span className="pulse-dot" />
+              Aerial Campus Tour
+            </span>
+
+            <div style={{ display: 'flex', gap: '0.45rem' }}>
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                className="hero-video-btn"
+              >
+                {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="hero-video-btn"
+              >
+                {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Hero Interactive Content Layer */}
-        <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '960px' }}>
+        {/* Hero Top Content Layer */}
+        <div className="container hero-top-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '1040px' }}>
           {/* Top Admissions Badge (Affiliation strictly kept in top info bar) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -232,7 +275,7 @@ export const Home = () => {
             Igniting Curiosity.{' '}
             <span
               style={{
-                background: 'linear-gradient(135deg, #FFD66B 0%, #FF705E 55%, #B9A7FF 100%)',
+                background: 'linear-gradient(135deg, #F7DB7A 0%, #E5A429 55%, #C47D14 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 display: 'inline-block'
@@ -260,53 +303,10 @@ export const Home = () => {
           >
             A premier CBSE day school in Konadasapura, Bengaluru. Bridging rigorous academic excellence with hands-on discovery from Nursery to Class 10.
           </motion.p>
+        </div>
 
-          {/* ======================================================================
-              HERO VIDEO CONTAINER
-              (On Desktop: positioned in background.
-               On Mobile: sits in-flow with 16:9 aspect ratio, fully visible school building,
-               touch controls for play/pause and mute/unmute, avoiding awkward cropping)
-              ====================================================================== */}
-          <div className="hero-video-container">
-            <video
-              ref={videoRef}
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="/images/school/hero-campus-banner.webp"
-              className="hero-main-video"
-            >
-              <source src="/videos/school-drone.mp4" type="video/mp4" />
-            </video>
-
-            {/* Video Interactive Controls & Overlay Info */}
-            <div className="hero-video-controls">
-              <span className="hero-video-badge">
-                <span className="pulse-dot" />
-                Aerial Campus Tour
-              </span>
-
-              <div style={{ display: 'flex', gap: '0.45rem' }}>
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                  className="hero-video-btn"
-                >
-                  {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                  className="hero-video-btn"
-                >
-                  {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                </button>
-              </div>
-            </div>
-          </div>
+        {/* Hero Bottom Content Layer */}
+        <div className="container hero-bottom-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
 
           {/* Primary Action Buttons */}
           <motion.div
@@ -360,11 +360,11 @@ export const Home = () => {
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
               gap: '1rem',
-              backgroundColor: 'rgba(33, 22, 46, 0.78)',
+              backgroundColor: 'rgba(6, 34, 11, 0.80)',
               backdropFilter: 'blur(16px)',
               padding: '1.25rem 1.5rem',
               borderRadius: '20px',
-              border: '1px solid rgba(185, 167, 255, 0.2)',
+              border: '1px solid rgba(242, 202, 82, 0.25)',
               boxShadow: 'var(--shadow-plum)'
             }}
           >
@@ -404,13 +404,11 @@ export const Home = () => {
             subtitle="Set within Erappa Garden, Konadasapura, our green campus provides secure, distraction-free spaces engineered for academic exploration and active play."
           />
 
-          {/* Interactive Zone Navigator Tabs */}
+          {/* Interactive Zone Navigator Tabs - Extended 4-Column Horizontal Row */}
           <div
+            className="grid-4col"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-              gap: '1rem',
-              marginBottom: '2.5rem'
+              marginBottom: '2rem'
             }}
           >
             {campusZones.map((zone) => {
@@ -430,7 +428,7 @@ export const Home = () => {
                     color: isActive ? '#FFFFFF' : 'var(--text-dark)',
                     border: '2px solid',
                     borderColor: isActive ? zone.color : 'var(--border-light)',
-                    boxShadow: isActive ? '0 10px 25px rgba(33, 22, 46, 0.18)' : 'var(--shadow-xs)',
+                    boxShadow: isActive ? '0 10px 25px rgba(10, 54, 18, 0.18)' : 'var(--shadow-xs)',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.25s ease',
@@ -519,11 +517,10 @@ export const Home = () => {
               />
 
               <div
+                className="editorial-split-reverse"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                  gap: '2rem',
-                  alignItems: 'center'
+                  gap: 'clamp(1.75rem, 3.5vw, 3rem)',
+                  alignItems: 'stretch'
                 }}
               >
                 {/* Left: Detailed Overview & Highlights */}
@@ -680,7 +677,7 @@ export const Home = () => {
                   <div
                     style={{
                       padding: '0.85rem 1rem',
-                      backgroundColor: 'rgba(33, 22, 46, 0.05)',
+                      backgroundColor: 'rgba(10, 54, 18, 0.05)',
                       borderRadius: '12px',
                       display: 'flex',
                       alignItems: 'center',
@@ -702,24 +699,22 @@ export const Home = () => {
       </section>
 
       {/* ==========================================================================
-          3. FACILITIES SECTION: IMAGES STRICTLY MATCHING THEIR CONTENT
+          3. FACILITIES SECTION: FULL-WIDTH DEEP FOREST GREEN BAND (4-Col Grid)
           ========================================================================== */}
-      <section className="section-padding section-lavender">
-        <div className="container">
+      <section className="section-padding section-plum" style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="ambient-glow-yellow" style={{ top: '-140px', left: '-120px' }} />
+        <div className="ambient-glow-coral" style={{ bottom: '-140px', right: '-120px' }} />
+
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <SectionHeader
             badge="FOUR PILLARS"
-            badgeVariant="coral"
+            badgeVariant="yellow"
+            light={true}
             title="Designed for Modern, Curious Minds"
             subtitle="Academic rigor balanced with hands-on technological fluencies, sports conditioning, and creative expression."
           />
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
-              gap: '1.5rem'
-            }}
-          >
+          <div className="grid-4col">
             {[
               {
                 num: '01',
@@ -776,7 +771,7 @@ export const Home = () => {
                     borderTop: `4px solid ${pillar.color}`
                   }}
                 >
-                  <div style={{ height: '180px', overflow: 'hidden', position: 'relative' }}>
+                  <div style={{ height: '210px', overflow: 'hidden', position: 'relative' }}>
                     <img
                       src={pillar.image}
                       alt={pillar.title}
@@ -792,7 +787,7 @@ export const Home = () => {
                         position: 'absolute',
                         top: '12px',
                         left: '12px',
-                        backgroundColor: 'rgba(33, 22, 46, 0.88)',
+                        backgroundColor: 'rgba(10, 54, 18, 0.88)',
                         color: 'var(--cream-warm)',
                         fontSize: '0.72rem',
                         fontWeight: 700,
@@ -860,87 +855,114 @@ export const Home = () => {
       </section>
 
       {/* ==========================================================================
-          4. ADMISSIONS CALL TO ACTION (Deep Plum #21162E)
+          4. ADMISSIONS CALL TO ACTION (Wide Editorial 2-Column Feature on Subtle Green Tint)
           ========================================================================== */}
       <section
-        className="section-plum"
+        className="section-padding section-sage"
         style={{
-          padding: '5.5rem 0',
           position: 'relative',
           overflow: 'hidden'
         }}
       >
-        <div className="ambient-glow-coral" style={{ top: '-150px', right: '-100px' }} />
-        <div className="ambient-glow-yellow" style={{ bottom: '-150px', left: '-100px' }} />
-
-        <div className="container" style={{ textAlign: 'center', maxWidth: '820px', position: 'relative', zIndex: 1 }}>
-          <h2
-            style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 800,
-              color: 'var(--cream-warm)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.025em',
-              marginBottom: '1.15rem'
-            }}
-          >
-            Give Your Child the Foundation for a Lifetime of Success
-          </h2>
-
-          <p
-            style={{
-              fontSize: 'clamp(0.96rem, 1.3vw, 1.12rem)',
-              color: 'var(--text-light-muted)',
-              lineHeight: 1.7,
-              marginBottom: '2.25rem',
-              maxWidth: '660px',
-              margin: '0 auto 2.25rem'
-            }}
-          >
-            We invite parents to tour our green campus in Konadasapura, interact with our academic mentors, and inspect our modern smart classrooms in person.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link
-              to="/apply"
-              className="btn-coral"
-              style={{ padding: '0.95rem 2.25rem', fontSize: '1rem' }}
-            >
-              <GraduationCap size={19} />
-              <span>Apply Online for 2026–27</span>
-            </Link>
-
-            <Link
-              to="/admissions"
-              className="btn-outline-white"
-              style={{ padding: '0.95rem 1.85rem', fontSize: '1rem' }}
-            >
-              <Calendar size={17} />
-              <span>Admissions Process</span>
-            </Link>
-          </div>
-
-          <div
-            style={{
-              marginTop: '3rem',
-              paddingTop: '1.75rem',
-              borderTop: '1px solid rgba(185, 167, 255, 0.15)',
-              display: 'flex',
-              justifyContent: 'center',
-              gap: '2rem',
-              flexWrap: 'wrap',
-              fontSize: '0.86rem',
-              color: 'var(--text-light-muted)'
-            }}
-          >
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+          <div className="editorial-split-reverse" style={{ alignItems: 'center' }}>
+            {/* Left: Editorial Narrative & Direct Desk Strip */}
             <div>
-              Admissions Desk: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.contact.phones[0]}</strong>
+              <span className="badge-coral" style={{ marginBottom: '1rem' }}>
+                Admissions Session 2026–2027
+              </span>
+              <h2
+                style={{
+                  fontSize: 'clamp(2rem, 3.6vw, 2.9rem)',
+                  fontWeight: 800,
+                  color: 'var(--text-dark)',
+                  lineHeight: 1.18,
+                  letterSpacing: '-0.025em',
+                  marginBottom: '1rem'
+                }}
+              >
+                Give Your Child the Foundation for a Lifetime of Success
+              </h2>
+
+              <p
+                style={{
+                  fontSize: 'clamp(0.98rem, 1.3vw, 1.12rem)',
+                  color: 'var(--text-body)',
+                  lineHeight: 1.7,
+                  marginBottom: '1.75rem',
+                  maxWidth: '680px'
+                }}
+              >
+                We invite parents to tour our green campus in Konadasapura, interact with our academic mentors, and inspect our modern smart classrooms in person.
+              </p>
+
+              <div
+                className="grid-3col"
+                style={{
+                  gap: '1rem'
+                }}
+              >
+                <div style={{ backgroundColor: '#FFFFFF', padding: '1rem 1.15rem', borderRadius: '14px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-xs)' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+                    Admissions Desk
+                  </div>
+                  <strong style={{ color: 'var(--text-dark)', fontSize: '0.95rem' }}>{schoolInfo.contact.phones[0]}</strong>
+                </div>
+                <div style={{ backgroundColor: '#FFFFFF', padding: '1rem 1.15rem', borderRadius: '14px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-xs)' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+                    School Office
+                  </div>
+                  <strong style={{ color: 'var(--text-dark)', fontSize: '0.95rem' }}>{schoolInfo.contact.phones[1]}</strong>
+                </div>
+                <div style={{ backgroundColor: '#FFFFFF', padding: '1rem 1.15rem', borderRadius: '14px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-xs)' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+                    Hours
+                  </div>
+                  <strong style={{ color: 'var(--text-dark)', fontSize: '0.95rem' }}>{schoolInfo.contact.officeHours}</strong>
+                </div>
+              </div>
             </div>
-            <div>
-              School Office: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.contact.phones[1]}</strong>
-            </div>
-            <div>
-              Hours: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.contact.officeHours}</strong>
+
+            {/* Right: Elevated Dark Green Action Card */}
+            <div
+              className="card-plum"
+              style={{
+                padding: 'clamp(1.75rem, 3.5vw, 2.75rem)',
+                borderTop: '4px solid var(--yellow-sunshine)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.15rem'
+              }}
+            >
+              <span className="badge-dark-yellow" style={{ alignSelf: 'flex-start' }}>
+                <GraduationCap size={14} />
+                <span>Nursery to Class 10 · CBSE</span>
+              </span>
+              <h3 style={{ fontSize: 'clamp(1.35rem, 2vw, 1.7rem)', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.25 }}>
+                Schedule a Visit or Begin Your Application
+              </h3>
+              <p style={{ color: 'var(--text-light-muted)', fontSize: '0.94rem', lineHeight: 1.65, margin: 0 }}>
+                Complete our online admission enquiry in minutes or explore the step-by-step admissions timeline and eligibility guidelines.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.35rem' }}>
+                <Link
+                  to="/apply"
+                  className="btn-coral"
+                  style={{ width: '100%', padding: '0.95rem 1.5rem', fontSize: '1rem', justifyContent: 'center' }}
+                >
+                  <GraduationCap size={19} />
+                  <span>Apply Online for 2026–27</span>
+                </Link>
+
+                <Link
+                  to="/admissions"
+                  className="btn-outline-white"
+                  style={{ width: '100%', padding: '0.9rem 1.5rem', fontSize: '1rem', justifyContent: 'center' }}
+                >
+                  <Calendar size={17} />
+                  <span>Admissions Process</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -948,7 +970,7 @@ export const Home = () => {
 
       {/* Responsive Video & Hero Layout CSS */}
       <style>{`
-        /* Desktop styles: Video acts as full-bleed backdrop */
+        /* Desktop styles: Video acts as centered full-width edge-to-edge backdrop */
         @media (min-width: 769px) {
           .hero-desktop-video-backdrop {
             position: absolute;
@@ -956,7 +978,8 @@ export const Home = () => {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            z-index: 0;
+            z-index: 1;
+            pointer-events: none;
           }
           .hero-video-container {
             position: absolute;
@@ -964,14 +987,19 @@ export const Home = () => {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            z-index: 0;
           }
           .hero-main-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             width: 100%;
             height: 100%;
+            min-width: 100%;
+            min-height: 100%;
             object-fit: cover;
             object-position: center;
-            transform: scale(1.02);
+            z-index: 0;
           }
           .hero-video-controls {
             position: absolute;
@@ -981,15 +1009,15 @@ export const Home = () => {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            background: rgba(33, 22, 46, 0.7);
+            background: rgba(10, 54, 18, 0.78);
             backdrop-filter: blur(8px);
             padding: 0.4rem 0.75rem;
             border-radius: 50px;
-            border: 1px solid rgba(185, 167, 255, 0.25);
+            border: 1px solid rgba(242, 202, 82, 0.3);
           }
         }
 
-        /* Mobile & Tablet styles: Intelligent 16:9 in-flow showcase */
+        /* Mobile & Tablet styles: Edge-to-edge centered 16:9 in-flow showcase */
         @media (max-width: 768px) {
           .hero-desktop-video-backdrop {
             display: none;
@@ -997,6 +1025,9 @@ export const Home = () => {
           .hero-section {
             padding: 3.5rem 0 3.5rem !important;
             min-height: auto !important;
+          }
+          .hero-top-content {
+            order: 1;
           }
           .hero-headline {
             font-size: 2rem !important;
@@ -1006,18 +1037,20 @@ export const Home = () => {
           .hero-subtext {
             font-size: 0.95rem !important;
             line-height: 1.55 !important;
-            margin-bottom: 1.25rem !important;
+            margin-bottom: 1.5rem !important;
           }
           .hero-video-container {
+            order: 2;
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            margin: 0 auto 1.75rem;
-            border-radius: 16px;
+            margin: 0 0 1.75rem;
+            border-radius: 0;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            border: 2px solid rgba(255, 214, 107, 0.35);
-            background-color: #000000;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+            border-top: 1px solid rgba(242, 202, 82, 0.35);
+            border-bottom: 1px solid rgba(242, 202, 82, 0.35);
+            background-color: #06220B;
           }
           .hero-main-video {
             width: 100%;
@@ -1026,13 +1059,16 @@ export const Home = () => {
             object-position: center;
             display: block;
           }
+          .hero-bottom-content {
+            order: 3;
+          }
           .hero-video-controls {
             position: absolute;
             bottom: 10px;
             left: 10px;
             right: 10px;
             display: flex;
-            justifyContent: space-between;
+            justify-content: space-between;
             align-items: center;
             z-index: 3;
             pointer-events: auto;
@@ -1064,12 +1100,12 @@ export const Home = () => {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          background: rgba(33, 22, 46, 0.85);
+          background: rgba(10, 54, 18, 0.88);
           color: #FFFFFF;
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid rgba(255, 255, 255, 0.25);
+          border: 1px solid rgba(242, 202, 82, 0.35);
           transition: all 0.2s;
           cursor: pointer;
         }
@@ -1081,9 +1117,9 @@ export const Home = () => {
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          background: rgba(33, 22, 46, 0.85);
+          background: rgba(10, 54, 18, 0.88);
           color: var(--yellow-sunshine);
-          border: 1px solid rgba(255, 214, 107, 0.3);
+          border: 1px solid rgba(242, 202, 82, 0.35);
           font-size: 0.72rem;
           font-weight: 700;
           padding: 0.25rem 0.65rem;

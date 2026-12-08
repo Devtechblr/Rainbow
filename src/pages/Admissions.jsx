@@ -54,7 +54,7 @@ export const Admissions = () => {
       <section
         className="section-plum"
         style={{
-          padding: '6.5rem 0 5rem',
+          padding: '4.5rem 0 3.5rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -63,7 +63,7 @@ export const Admissions = () => {
         <div className="ambient-glow-coral" style={{ top: '-160px', right: '-120px' }} />
         <div className="ambient-glow-yellow" style={{ bottom: '-150px', left: '-150px' }} />
 
-        <div className="container" style={{ maxWidth: '880px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -131,10 +131,10 @@ export const Admissions = () => {
       </section>
 
       {/* ==========================================================================
-          2. INTERACTIVE ADMISSION JOURNEY (4-STAGE STEPPER)
+          2. INTERACTIVE ADMISSION JOURNEY (Extended 4-Column Horizontal Cards)
           ========================================================================== */}
       <section className="section-padding section-cream">
-        <div className="container" style={{ maxWidth: '1100px' }}>
+        <div className="container">
           <SectionHeader
             badge="FOUR TRANSPARENT STEPS"
             badgeVariant="coral"
@@ -142,13 +142,12 @@ export const Admissions = () => {
             subtitle="Straightforward and transparent from your first campus visit to your child's first day in class."
           />
 
-          {/* Stepper Progress Bar & Stage Cards */}
+          {/* Stepper Progress Bar & Stage Cards - Full Width 4 Columns */}
           <div
+            className="grid-4col"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: '1.25rem',
-              marginBottom: '2.5rem'
+              marginBottom: '2rem',
+              alignItems: 'stretch'
             }}
           >
             {admissionSteps.map((step, idx) => {
@@ -160,13 +159,15 @@ export const Admissions = () => {
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    padding: 'clamp(1rem, 3vw, 1.5rem)',
+                    justifyContent: 'space-between',
+                    height: '100%',
+                    padding: 'clamp(1.25rem, 2.5vw, 1.75rem)',
                     borderRadius: '20px',
                     backgroundColor: isActive ? 'var(--plum-deep)' : '#FFFFFF',
                     color: isActive ? '#FFFFFF' : 'var(--text-dark)',
                     border: '2px solid',
                     borderColor: isActive ? 'var(--coral-vibrant)' : 'var(--border-light)',
-                    boxShadow: isActive ? '0 12px 28px rgba(33, 22, 46, 0.2)' : 'var(--shadow-xs)',
+                    boxShadow: isActive ? '0 12px 28px rgba(10, 54, 18, 0.2)' : 'var(--shadow-xs)',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.3s ease',
@@ -174,7 +175,7 @@ export const Admissions = () => {
                     overflow: 'hidden'
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: '0.9rem' }}>
                     <span
                       style={{
                         fontFamily: 'var(--font-heading)',
@@ -281,15 +282,13 @@ export const Admissions = () => {
       </section>
 
       {/* ==========================================================================
-          3. INTERACTIVE AGE ELIGIBILITY & DOCUMENT CHECKLIST
+          3. INTERACTIVE AGE ELIGIBILITY & DOCUMENT CHECKLIST (Balanced 2-Col Full Width)
           ========================================================================== */}
-      <section className="section-padding section-lavender">
-        <div className="container" style={{ maxWidth: '1120px' }}>
+      <section className="section-padding section-sage">
+        <div className="container">
           <div
+            className="editorial-split"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-              gap: '2rem',
               alignItems: 'start'
             }}
           >
@@ -300,7 +299,7 @@ export const Admissions = () => {
                 borderRadius: '24px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.25rem, 3.5vw, 2.25rem)'
+                padding: 'clamp(1.5rem, 3.5vw, 2.5rem)'
               }}
             >
               <span className="badge-yellow" style={{ marginBottom: '1rem' }}>
@@ -311,15 +310,15 @@ export const Admissions = () => {
               </h3>
 
               {/* Grade Selector Pills */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.75rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
                 {ageGuidelines.map((row) => (
                   <button
                     key={row.grade}
                     onClick={() => setSelectedGrade(row.grade)}
                     style={{
-                      padding: '0.45rem 0.95rem',
+                      padding: '0.48rem 1rem',
                       borderRadius: '50px',
-                      fontSize: '0.82rem',
+                      fontSize: '0.84rem',
                       fontWeight: 700,
                       backgroundColor: selectedGrade === row.grade ? 'var(--plum-deep)' : 'var(--cream-warm)',
                       color: selectedGrade === row.grade ? '#FFFFFF' : 'var(--text-dark)',
@@ -347,7 +346,7 @@ export const Admissions = () => {
                   borderLeft: '5px solid var(--coral-vibrant)'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                     {selectedAgeInfo.grade}
                   </h4>
@@ -380,23 +379,30 @@ export const Admissions = () => {
                 borderRadius: '24px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.25rem, 3.5vw, 2.25rem)'
+                padding: 'clamp(1.5rem, 3.5vw, 2.5rem)'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <span className="badge-coral">
-                  Verification Checklist
-                </span>
-                <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--coral-vibrant)' }}>
-                  {checkedCount} of {admissionDocuments.length} Ready
-                </span>
-              </div>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <span className="badge-coral">
+                    Verification Checklist
+                  </span>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--coral-vibrant)' }}>
+                    {checkedCount} of {admissionDocuments.length} Ready
+                  </span>
+                </div>
 
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '1.25rem' }}>
-                Required Verification Documents
-              </h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '1.25rem' }}>
+                  Required Verification Documents
+                </h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                    gap: '0.85rem'
+                  }}
+                >
                 {admissionDocuments.map((doc, idx) => {
                   const isChecked = !!checkedDocs[idx];
                   return (
@@ -409,9 +415,9 @@ export const Admissions = () => {
                         gap: '0.85rem',
                         padding: '0.85rem 1.15rem',
                         borderRadius: '12px',
-                        backgroundColor: isChecked ? 'rgba(56, 161, 105, 0.08)' : 'var(--cream-warm)',
+                        backgroundColor: isChecked ? 'rgba(27, 107, 46, 0.08)' : 'var(--cream-warm)',
                         border: '1px solid',
-                        borderColor: isChecked ? 'rgba(56, 161, 105, 0.4)' : 'var(--border-light)',
+                        borderColor: isChecked ? 'rgba(27, 107, 46, 0.4)' : 'var(--border-light)',
                         cursor: 'pointer',
                         transition: 'all 0.2s ease'
                       }}
@@ -422,8 +428,8 @@ export const Admissions = () => {
                           height: '22px',
                           borderRadius: '6px',
                           border: '2px solid',
-                          borderColor: isChecked ? '#38A169' : 'var(--border-medium)',
-                          backgroundColor: isChecked ? '#38A169' : '#FFFFFF',
+                          borderColor: isChecked ? '#1B6B2E' : 'var(--border-medium)',
+                          backgroundColor: isChecked ? '#1B6B2E' : '#FFFFFF',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -435,16 +441,17 @@ export const Admissions = () => {
                       <span
                         style={{
                           fontSize: '0.92rem',
-                          color: isChecked ? '#1C5B39' : 'var(--text-dark)',
+                          color: isChecked ? '#0A3612' : 'var(--text-dark)',
                           fontWeight: isChecked ? 600 : 500,
                           textDecoration: isChecked ? 'line-through' : 'none'
                         }}
                       >
                         {doc}
                       </span>
-                    </div>
-                  );
-                })}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -452,18 +459,48 @@ export const Admissions = () => {
       </section>
 
       {/* ==========================================================================
-          4. EXPANDABLE FREQUENTLY ASKED QUESTIONS
+          4. EXPANDABLE FREQUENTLY ASKED QUESTIONS (Editorial 2-Column Layout)
           ========================================================================== */}
       <section className="section-padding section-cream">
-        <div className="container" style={{ maxWidth: '880px' }}>
-          <SectionHeader
-            badge="QUESTIONS & ANSWERS"
-            badgeVariant="coral"
-            title="Frequently Asked Questions"
-            subtitle="Clear details on curriculum, transport routes, timings, and campus security."
-          />
+        <div className="container">
+          <div className="editorial-split" style={{ alignItems: 'start' }}>
+            <div>
+              <SectionHeader
+                badge="QUESTIONS & ANSWERS"
+                badgeVariant="coral"
+                centered={false}
+                title="Frequently Asked Questions"
+                subtitle="Clear details on curriculum, transport routes, timings, and campus security."
+              />
+              <div
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: '20px',
+                  padding: '1.5rem',
+                  border: '1px solid var(--border-light)',
+                  boxShadow: 'var(--shadow-xs)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.85rem'
+                }}
+              >
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-dark)' }}>
+                  Direct Admissions Counseling
+                </div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-body)', lineHeight: 1.6 }}>
+                  {schoolInfo.contact.address}
+                </div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--coral-vibrant)' }}>
+                  {schoolInfo.contact.phones[0]} · {schoolInfo.contact.officeHours}
+                </div>
+                <Link to="/apply" className="btn-plum" style={{ alignSelf: 'flex-start', padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>
+                  <span>Submit Enquiry</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {faqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
@@ -507,40 +544,48 @@ export const Admissions = () => {
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ==========================================================================
-          5. STRONG APPLY NOW CALL TO ACTION
+          5. STRONG APPLY NOW CALL TO ACTION (Wide Dark Feature on Subtle Green Tint)
           ========================================================================== */}
-      <section className="section-plum" style={{ padding: '6rem 0', textAlign: 'center', position: 'relative' }}>
-        <div className="ambient-glow-coral" style={{ top: '-150px', right: '-100px' }} />
-        <div className="ambient-glow-yellow" style={{ bottom: '-150px', left: '-100px' }} />
+      <section className="section-padding section-sage" style={{ position: 'relative' }}>
+        <div className="container">
+          <div
+            className="card-plum editorial-split-reverse"
+            style={{
+              padding: 'clamp(2rem, 4vw, 3.5rem)',
+              borderTop: '4px solid var(--yellow-sunshine)',
+              alignItems: 'center'
+            }}
+          >
+            <div>
+              <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.85rem)', fontWeight: 800, color: 'var(--cream-warm)', marginBottom: '0.85rem' }}>
+                Ready to Begin Your Child's Journey?
+              </h2>
+              <p style={{ color: 'var(--text-light-muted)', fontSize: '1.08rem', lineHeight: 1.7, margin: 0 }}>
+                Submit an online enquiry or visit our admissions office in Konadasapura to tour our campus and interact with our academic faculty.
+              </p>
+            </div>
 
-        <div className="container" style={{ maxWidth: '820px', position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.2rem)', fontWeight: 800, color: 'var(--cream-warm)', marginBottom: '1.25rem' }}>
-            Ready to Begin Your Child's Journey?
-          </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'stretch' }}>
+              <Link to="/apply" className="btn-coral" style={{ padding: '1rem 2rem', fontSize: '1.02rem', justifyContent: 'center' }}>
+                <GraduationCap size={20} />
+                <span>Apply Online for 2026–27</span>
+              </Link>
 
-          <p style={{ color: 'var(--text-light-muted)', fontSize: '1.15rem', lineHeight: 1.75, marginBottom: '2.5rem' }}>
-            Submit an online enquiry or visit our admissions office in Konadasapura to tour our campus and interact with our academic faculty.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <Link to="/apply" className="btn-coral" style={{ padding: '1.05rem 2.5rem', fontSize: '1.05rem' }}>
-              <GraduationCap size={20} />
-              <span>Apply Online for 2026–27</span>
-            </Link>
-
-            <a
-              href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
-              className="btn-outline-white"
-              style={{ padding: '1.05rem 2rem', fontSize: '1.05rem' }}
-            >
-              <Phone size={18} />
-              <span>{schoolInfo.contact.phones[0]}</span>
-            </a>
+              <a
+                href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+                className="btn-outline-white"
+                style={{ padding: '0.95rem 2rem', fontSize: '1.02rem', justifyContent: 'center' }}
+              >
+                <Phone size={18} />
+                <span>{schoolInfo.contact.phones[0]}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

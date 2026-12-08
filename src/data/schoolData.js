@@ -57,27 +57,27 @@ export const visionMission = {
     {
       title: "Empathy & Inclusivity",
       description: "Cultivating kindness, respect, and mutual understanding across a diverse student community.",
-      color: "#ED8B37"
+      color: "#C47D14"
     },
     {
       title: "Academic Excellence",
       description: "CBSE curriculum delivered through conceptual clarity, inquiry-based pedagogy, and digital tools.",
-      color: "#173D55"
+      color: "#0A3612"
     },
     {
       title: "Holistic Growth",
       description: "Balancing intellectual, physical, artistic, emotional, and social development.",
-      color: "#38A169"
+      color: "#1B6B2E"
     },
     {
       title: "Innovation & Curiosity",
       description: "Encouraging experimentation, hands-on scientific discovery, and creative expression.",
-      color: "#4299E1"
+      color: "#D99B26"
     },
     {
       title: "Integrity & Accountability",
       description: "Instilling ethical character, environmental stewardship, and social responsibility.",
-      color: "#805AD5"
+      color: "#2A8C40"
     }
   ]
 };
@@ -137,7 +137,7 @@ export const academicPrograms = [
       "Creative arts, music, dance & physical coordination",
       "Nurturing, child-safe, vibrant activity rooms"
     ],
-    color: "#ED8B37"
+    color: "#C47D14"
   },
   {
     id: "primary",
@@ -154,7 +154,7 @@ export const academicPrograms = [
       "Reading clubs, creative writing, and public speaking",
       "Regular sports, yoga, and visual & performing arts"
     ],
-    color: "#38A169"
+    color: "#1B6B2E"
   },
   {
     id: "middle",
@@ -171,7 +171,7 @@ export const academicPrograms = [
       "Art-integrated projects and STEM challenges",
       "Leadership training and inter-house competitions"
     ],
-    color: "#3182CE"
+    color: "#D99B26"
   },
   {
     id: "secondary",
@@ -188,7 +188,7 @@ export const academicPrograms = [
       "Career counseling, personality development & life skills",
       "Olympiad, NTSE, and competitive exam foundation"
     ],
-    color: "#173D55"
+    color: "#0A3612"
   }
 ];
 
@@ -200,7 +200,7 @@ export const facilitiesList = [
     image: "/images/school/facility-digital-classroom.webp",
     description: "Equipped with digital touchscreens, high-speed projectors, audiovisual aids, and multimedia curriculum content that brings textbook concepts to life.",
     icon: "Tv",
-    color: "#ED8B37"
+    color: "#C47D14"
   },
   {
     id: "science-labs",
@@ -209,7 +209,7 @@ export const facilitiesList = [
     image: "/images/school/facility-advanced-labs.webp",
     description: "Dedicated, well-ventilated Physics, Chemistry, and Biology laboratories equipped with modern apparatus, specimens, and rigorous student safety gear.",
     icon: "FlaskConical",
-    color: "#38A169"
+    color: "#1B6B2E"
   },
   {
     id: "computer-lab",
@@ -218,7 +218,7 @@ export const facilitiesList = [
     image: "/images/school/computer-technology-lab.jpg",
     description: "High-speed networked workstations with high-speed internet, age-appropriate coding software, robotics kits, and digital literacy tools.",
     icon: "Cpu",
-    color: "#3182CE"
+    color: "#D99B26"
   },
   {
     id: "library",
@@ -227,7 +227,7 @@ export const facilitiesList = [
     image: "/images/school/facility-library-hub.webp",
     description: "Rich collection of fiction, encyclopedias, CBSE reference volumes, academic journals, newspapers, and quiet reading alcoves.",
     icon: "BookOpen",
-    color: "#805AD5"
+    color: "#0A3612"
   },
   {
     id: "sports-ground",
@@ -236,7 +236,7 @@ export const facilitiesList = [
     image: "/images/school/facility-sports-grounds.webp",
     description: "Spacious sports grounds for Cricket, Football, Basketball, Volleyball, and Badminton courts, plus dedicated athletics running tracks.",
     icon: "Activity",
-    color: "#E53E3E"
+    color: "#B47212"
   },
   {
     id: "transport",
@@ -245,7 +245,7 @@ export const facilitiesList = [
     image: "/images/school/facility-gps-transport.webp",
     description: "Dedicated fleet of well-maintained buses covering Konadasapura, Hoskote, Whitefield, and surrounding zones, staffed with trained drivers, female attendants, and CCTV.",
     icon: "Bus",
-    color: "#D69E2E"
+    color: "#DFB54B"
   },
   {
     id: "arts-studio",
@@ -254,7 +254,7 @@ export const facilitiesList = [
     image: "/images/school/cultural-dance-music.webp",
     description: "Spacious studios for drawing, pottery, classical & contemporary dance, vocal music, and musical instruments including keyboard and tabla.",
     icon: "Palette",
-    color: "#DD6B20"
+    color: "#C47D14"
   },
   {
     id: "health-safety",
@@ -263,7 +263,7 @@ export const facilitiesList = [
     image: "/images/school/facility-lush-campus.webp",
     description: "Spacious 4,000+ sq. meter green campus with round-the-clock CCTV surveillance, trained security personnel, and campus first-aid infirmary.",
     icon: "ShieldCheck",
-    color: "#2B6CB0"
+    color: "#1B6B2E"
   }
 ];
 

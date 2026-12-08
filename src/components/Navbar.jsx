@@ -48,7 +48,7 @@ export const Navbar = () => {
 
   return (
     <>
-      {/* Top Institutional Utility Bar: Deep Plum #21162E */}
+      {/* Top Institutional Utility Bar: Deep Forest Green #0A3612 */}
       <div
         className="top-utility-bar"
         style={{
@@ -56,18 +56,19 @@ export const Navbar = () => {
           color: 'var(--cream-warm)',
           fontSize: '0.8rem',
           fontWeight: 500,
-          borderBottom: '1px solid rgba(185, 167, 255, 0.12)'
+          borderBottom: '1px solid rgba(242, 202, 82, 0.18)'
         }}
       >
         <div
-          className="container"
+          className="container top-bar-container"
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            padding: '0.45rem 1.25rem',
-            gap: '0.5rem'
+            paddingTop: '0.45rem',
+            paddingBottom: '0.45rem',
+            gap: '0.5rem 1rem'
           }}
         >
           {/* Left: Admissions & CBSE Affiliation info */}
@@ -77,22 +78,34 @@ export const Navbar = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
-                background: 'rgba(255, 214, 107, 0.18)',
+                background: 'rgba(242, 202, 82, 0.18)',
                 color: 'var(--yellow-sunshine)',
-                border: '1px solid rgba(255, 214, 107, 0.4)',
+                border: '1px solid rgba(242, 202, 82, 0.42)',
                 fontSize: '0.72rem',
                 fontWeight: 700,
-                padding: '0.2rem 0.65rem',
+                padding: '0.22rem 0.65rem',
                 borderRadius: '50px',
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                lineHeight: 1.2
               }}
             >
               <Sparkles size={11} />
               <span>Admissions Open 2026–27</span>
             </span>
-            <span style={{ color: 'var(--text-light-muted)', fontSize: '0.78rem', whiteSpace: 'nowrap' }} className="hide-sm">
+            <span
+              style={{
+                color: 'var(--text-light-muted)',
+                fontSize: '0.78rem',
+                whiteSpace: 'nowrap',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                lineHeight: 1.2
+              }}
+              className="hide-sm"
+            >
               CBSE Affiliation: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.affiliation.affiliationNo}</strong> · Code: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.affiliation.schoolCode}</strong>
             </span>
           </div>
@@ -131,7 +144,7 @@ export const Navbar = () => {
         <div className="brand-palette-line" />
       </div>
 
-      {/* Main Sticky Header with Warm Cream background */}
+      {/* Main Sticky Header with Warm Ivory background */}
       <header
         className="main-header"
         style={{
@@ -140,9 +153,9 @@ export const Navbar = () => {
           left: 0,
           right: 0,
           zIndex: 990,
-          backgroundColor: isScrolled ? 'rgba(255, 248, 240, 0.98)' : 'rgba(255, 248, 240, 0.95)',
-          backdropFilter: 'blur(16px)',
-          boxShadow: isScrolled ? '0 8px 24px rgba(33, 22, 46, 0.08)' : '0 1px 0 rgba(33, 22, 46, 0.06)',
+          backgroundColor: 'var(--cream-warm)',
+          isolation: 'isolate',
+          boxShadow: isScrolled ? '0 8px 24px rgba(10, 54, 18, 0.08)' : '0 1px 0 rgba(10, 54, 18, 0.06)',
           transition: 'all 0.3s ease'
         }}
       >
@@ -156,12 +169,15 @@ export const Navbar = () => {
             transition: 'height 0.3s ease'
           }}
         >
-          {/* Complete Official Logo: Exact provided asset, original proportions strictly preserved */}
+          {/* Complete Official Logo: Contained within header bounds, seamless blend, exact proportions */}
           <Link
             to="/"
+            className="header-logo-link"
             style={{
               display: 'flex',
               alignItems: 'center',
+              height: '100%',
+              overflow: 'hidden',
               textDecoration: 'none',
               flexShrink: 0
             }}
@@ -171,13 +187,13 @@ export const Navbar = () => {
               src="/images/school/official-ria-logo.jpg"
               alt="Rainbow Innovative Academy"
               style={{
-                height: isScrolled ? '54px' : '62px',
+                height: isScrolled ? '88px' : '102px',
                 width: 'auto',
-                maxWidth: '100%',
                 objectFit: 'contain',
                 transition: 'height 0.3s ease',
                 display: 'block',
-                mixBlendMode: 'multiply'
+                mixBlendMode: 'multiply',
+                clipPath: 'inset(0 0.5% 0 0)'
               }}
               className="header-official-logo"
             />
@@ -264,7 +280,7 @@ export const Navbar = () => {
               color: 'var(--plum-deep)',
               cursor: 'pointer',
               borderRadius: '8px',
-              backgroundColor: 'rgba(33, 22, 46, 0.05)'
+              backgroundColor: 'rgba(10, 54, 18, 0.06)'
             }}
           >
             {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -281,7 +297,7 @@ export const Navbar = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(33, 22, 46, 0.7)',
+            backgroundColor: 'rgba(6, 34, 11, 0.72)',
             backdropFilter: 'blur(8px)',
             zIndex: 980
           }}
@@ -291,10 +307,10 @@ export const Navbar = () => {
             style={{
               backgroundColor: 'var(--cream-warm)',
               width: '100%',
-              maxHeight: 'calc(100vh - 68px)',
+              maxHeight: 'calc(100vh - 70px)',
               overflowY: 'auto',
               padding: '1.5rem 1.25rem 2rem',
-              boxShadow: '0 20px 40px rgba(23, 14, 33, 0.3)',
+              boxShadow: '0 20px 40px rgba(6, 34, 11, 0.3)',
               borderBottom: '3px solid var(--coral-vibrant)'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -317,7 +333,7 @@ export const Navbar = () => {
                       fontWeight: isActive ? 700 : 600,
                       fontSize: '0.96rem',
                       color: isActive ? 'var(--coral-vibrant)' : 'var(--text-dark)',
-                      backgroundColor: isActive ? 'rgba(255, 112, 94, 0.1)' : 'transparent',
+                      backgroundColor: isActive ? 'rgba(196, 125, 20, 0.12)' : 'transparent',
                       textDecoration: 'none'
                     }}
                   >
@@ -329,7 +345,7 @@ export const Navbar = () => {
             </div>
 
             {/* Mobile Action: Single Apply Now button */}
-            <div style={{ borderTop: '1px solid rgba(33, 22, 46, 0.1)', paddingTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ borderTop: '1px solid rgba(10, 54, 18, 0.1)', paddingTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <Link
                 to="/apply"
                 onClick={() => setMobileMenuOpen(false)}
@@ -370,25 +386,24 @@ export const Navbar = () => {
         }
         @media (max-width: 768px) {
           .header-container {
-            height: 68px !important;
+            height: 70px !important;
           }
           .header-official-logo {
-            height: 50px !important;
+            height: 84px !important;
           }
           .mobile-drawer-overlay {
-            top: 68px !important;
+            top: 70px !important;
           }
         }
         @media (max-width: 480px) {
           .header-container {
-            height: 62px !important;
+            height: 64px !important;
           }
           .header-official-logo {
-            height: 44px !important;
-            max-width: 200px !important;
+            height: 76px !important;
           }
           .mobile-drawer-overlay {
-            top: 62px !important;
+            top: 64px !important;
           }
           .hide-sm {
             display: none !important;
@@ -399,8 +414,7 @@ export const Navbar = () => {
         }
         @media (max-width: 360px) {
           .header-official-logo {
-            height: 40px !important;
-            max-width: 175px !important;
+            height: 68px !important;
           }
         }
       `}</style>

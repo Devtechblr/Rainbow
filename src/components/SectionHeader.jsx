@@ -39,8 +39,8 @@ export const SectionHeader = ({
       className={`section-header ${className}`}
       style={{
         textAlign: centered ? 'center' : 'left',
-        maxWidth: centered ? '780px' : '100%',
-        margin: centered ? '0 auto 3.5rem' : '0 0 2.5rem'
+        maxWidth: centered ? '920px' : '100%',
+        margin: centered ? '0 auto 2.25rem' : '0 0 1.75rem'
       }}
     >
       {badge && (
@@ -73,7 +73,7 @@ export const SectionHeader = ({
             color: light ? 'var(--text-light-muted)' : 'var(--text-muted)',
             lineHeight: 1.7,
             margin: centered ? '0 auto' : '0',
-            maxWidth: '640px'
+            maxWidth: centered ? '760px' : '100%'
           }}
         >
           {subtitle}

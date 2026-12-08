@@ -11,24 +11,26 @@ export const Footer = () => {
         color: 'var(--cream-warm)',
         position: 'relative',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(185, 167, 255, 0.12)'
+        borderTop: '1px solid rgba(242, 202, 82, 0.18)'
       }}
     >
       {/* Brand Accent Line */}
       <div className="brand-palette-line" />
 
       {/* Main Footer Container */}
-      <div className="container footer-container" style={{ padding: '4.5rem 1.5rem 2rem' }}>
+      <div className="container footer-container" style={{ padding: '3.5rem 0 1.75rem' }}>
         <div
+          className="footer-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-            gap: '2.5rem',
-            marginBottom: '3rem'
+            gridTemplateColumns: 'minmax(260px, 1.35fr) minmax(175px, 0.9fr) minmax(215px, 1.05fr) minmax(240px, 1.15fr)',
+            gap: 'clamp(1.75rem, 3vw, 3.25rem)',
+            marginBottom: '2.5rem',
+            alignItems: 'start'
           }}
         >
           {/* Col 1: Complete Official Logo & School Heritage */}
-          <div style={{ maxWidth: '340px' }}>
+          <div style={{ maxWidth: '430px' }}>
             <div style={{ marginBottom: '1.25rem' }}>
               <Link to="/" style={{ display: 'inline-block' }}>
                 <div
@@ -62,8 +64,8 @@ export const Footer = () => {
             <div
               style={{
                 padding: '0.85rem 1.15rem',
-                backgroundColor: 'rgba(185, 167, 255, 0.08)',
-                border: '1px solid rgba(185, 167, 255, 0.2)',
+                backgroundColor: 'rgba(242, 202, 82, 0.1)',
+                border: '1px solid rgba(242, 202, 82, 0.28)',
                 borderRadius: '12px',
                 fontSize: '0.82rem',
                 color: 'var(--cream-warm)'
@@ -115,7 +117,7 @@ export const Footer = () => {
                       transition: 'all 0.2s ease'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.color = 'var(--coral-vibrant)';
+                      e.currentTarget.style.color = 'var(--yellow-sunshine)';
                       e.currentTarget.style.transform = 'translateX(4px)';
                     }}
                     onMouseLeave={(e) => {
@@ -123,7 +125,7 @@ export const Footer = () => {
                       e.currentTarget.style.transform = 'translateX(0)';
                     }}
                   >
-                    <ChevronRight size={14} color="var(--lavender-soft)" />
+                    <ChevronRight size={14} color="var(--yellow-sunshine)" />
                     <span>{item.name}</span>
                   </Link>
                 </li>
@@ -138,7 +140,7 @@ export const Footer = () => {
                 fontFamily: 'var(--font-heading)',
                 fontSize: '0.95rem',
                 fontWeight: 700,
-                color: 'var(--lavender-soft)',
+                color: 'var(--yellow-sunshine)',
                 letterSpacing: '0.06em',
                 marginBottom: '1.25rem',
                 textTransform: 'uppercase'
@@ -168,7 +170,7 @@ export const Footer = () => {
                 fontFamily: 'var(--font-heading)',
                 fontSize: '0.95rem',
                 fontWeight: 700,
-                color: 'var(--coral-vibrant)',
+                color: 'var(--yellow-sunshine)',
                 letterSpacing: '0.06em',
                 marginBottom: '1.25rem',
                 textTransform: 'uppercase'
@@ -178,18 +180,18 @@ export const Footer = () => {
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                <MapPin size={17} color="var(--coral-vibrant)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
+                <MapPin size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
                 <span style={{ color: 'var(--text-light-muted)', lineHeight: 1.5 }}>
                   {schoolInfo.contact.address}
                 </span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Phone size={17} color="var(--coral-vibrant)" style={{ flexShrink: 0 }} />
+                <Phone size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
                 <a
                   href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
                   style={{ color: '#FFFFFF', transition: 'color 0.2s', fontWeight: 600 }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--coral-vibrant)')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--yellow-sunshine)')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = '#FFFFFF')}
                 >
                   {schoolInfo.contact.phones[0]}
@@ -197,7 +199,7 @@ export const Footer = () => {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Mail size={17} color="var(--coral-vibrant)" style={{ flexShrink: 0 }} />
+                <Mail size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
                 <a
                   href={`mailto:${schoolInfo.contact.email}`}
                   style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s' }}
@@ -235,7 +237,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div
           style={{
-            borderTop: '1px solid rgba(185, 167, 255, 0.12)',
+            borderTop: '1px solid rgba(242, 202, 82, 0.16)',
             paddingTop: '1.75rem',
             display: 'flex',
             justifyContent: 'space-between',
@@ -258,7 +260,7 @@ export const Footer = () => {
               Admissions
             </Link>
             <span>•</span>
-            <Link to="/apply" style={{ color: 'var(--coral-vibrant)', transition: 'color 0.2s', fontWeight: 600 }}>
+            <Link to="/apply" style={{ color: 'var(--yellow-sunshine)', transition: 'color 0.2s', fontWeight: 600 }}>
               Apply Now
             </Link>
           </div>
@@ -266,14 +268,24 @@ export const Footer = () => {
       </div>
 
       <style>{`
+        @media (max-width: 1024px) {
+          .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 2.25rem !important;
+          }
+        }
         @media (max-width: 600px) {
           .footer-container {
-            padding: 3rem 1.25rem 1.5rem !important;
+            padding: 2.75rem 1.15rem 1.5rem !important;
+          }
+          .footer-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 2rem !important;
           }
         }
         @media (max-width: 380px) {
           .footer-container {
-            padding: 2.5rem 0.95rem 1.25rem !important;
+            padding: 2.25rem 0.95rem 1.25rem !important;
           }
         }
       `}</style>

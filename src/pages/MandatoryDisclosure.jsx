@@ -13,7 +13,6 @@ import {
   BookOpen,
   GraduationCap,
   Sparkles,
-  Search,
   Layers,
   MapPin,
   Calendar,
@@ -25,7 +24,6 @@ import SectionHeader from '../components/SectionHeader';
 
 export const MandatoryDisclosure = () => {
   const [activeTab, setActiveTab] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [openSections, setOpenSections] = useState({
     general: true,
     documents: true,
@@ -50,23 +48,21 @@ export const MandatoryDisclosure = () => {
     { id: 'infrastructure', title: 'Infrastructure', count: '15 Classrooms', icon: ShieldCheck }
   ];
 
-  // Filtering for documents
-  const filteredDocs = mandatoryDisclosureData.documents.filter((d) =>
-    searchQuery === ''
-      ? true
-      : d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        d.authority.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const showGeneral = activeTab === 'all' || activeTab === 'general';
+  const showDocuments = activeTab === 'all' || activeTab === 'documents';
+  const showAcademics = activeTab === 'all' || activeTab === 'academics';
+  const showStaff = activeTab === 'all' || activeTab === 'staff';
+  const showInfrastructure = activeTab === 'all' || activeTab === 'infrastructure';
 
   return (
     <div style={{ position: 'relative', overflowX: 'hidden' }}>
       {/* ==========================================================================
-          1. STATUTORY EXECUTIVE HEADER (Deep Plum #21162E)
+          1. STATUTORY EXECUTIVE HEADER (Deep Forest Green)
           ========================================================================== */}
       <section
         className="section-plum"
         style={{
-          padding: '6.5rem 0 4.5rem',
+          padding: '4.25rem 0 3.25rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -75,12 +71,12 @@ export const MandatoryDisclosure = () => {
         <div className="ambient-glow-lavender" style={{ top: '-160px', right: '-120px' }} />
         <div className="ambient-glow-coral" style={{ bottom: '-150px', left: '-150px' }} />
 
-        <div className="container" style={{ maxWidth: '920px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            style={{ marginBottom: '1.25rem', display: 'inline-block' }}
+            style={{ marginBottom: '1.15rem', display: 'inline-block' }}
           >
             <span className="badge-dark-yellow">
               <ShieldCheck size={15} color="var(--yellow-sunshine)" />
@@ -93,12 +89,12 @@ export const MandatoryDisclosure = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{
-              fontSize: 'clamp(2.4rem, 4.6vw, 3.6rem)',
+              fontSize: 'clamp(2.3rem, 4.4vw, 3.5rem)',
               color: 'var(--cream-warm)',
               fontWeight: 800,
               lineHeight: 1.18,
               letterSpacing: '-0.025em',
-              marginBottom: '1.25rem'
+              marginBottom: '1rem'
             }}
           >
             Official Statutory Records & Compliances
@@ -110,47 +106,14 @@ export const MandatoryDisclosure = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             style={{
               color: 'var(--text-light-muted)',
-              fontSize: '1.15rem',
+              fontSize: '1.12rem',
               lineHeight: 1.7,
-              maxWidth: '740px',
-              margin: '0 auto 2.5rem'
+              maxWidth: '780px',
+              margin: '0 auto'
             }}
           >
             Statutory records, government recognitions, architectural parameters, and academic oversight in full compliance with the Central Board of Secondary Education.
           </motion.p>
-
-          {/* Search / Filter Bar */}
-          <div
-            style={{
-              maxWidth: '560px',
-              margin: '0 auto',
-              position: 'relative'
-            }}
-          >
-            <Search
-              size={18}
-              color="var(--lavender-soft)"
-              style={{ position: 'absolute', left: '1.25rem', top: '50%', transform: 'translateY(-50%)' }}
-            />
-            <input
-              type="text"
-              placeholder="Search compliance certificates, metrics, or governance..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.95rem 1.25rem 0.95rem 3.25rem',
-                borderRadius: '50px',
-                border: '1px solid rgba(185, 167, 255, 0.3)',
-                backgroundColor: 'rgba(255, 255, 255, 0.12)',
-                color: '#FFFFFF',
-                fontSize: '0.95rem',
-                outline: 'none',
-                backdropFilter: 'blur(10px)',
-                transition: 'all 0.25s'
-              }}
-            />
-          </div>
         </div>
       </section>
 
@@ -167,10 +130,8 @@ export const MandatoryDisclosure = () => {
       >
         <div className="container">
           <div
+            className="grid-4col"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1.25rem',
               textAlign: 'center'
             }}
           >
@@ -208,7 +169,7 @@ export const MandatoryDisclosure = () => {
           3. INTERACTIVE SECTION TABS & COMPLIANCE CARDS
           ========================================================================== */}
       <section className="section-padding section-cream">
-        <div className="container" style={{ maxWidth: '1120px' }}>
+        <div className="container">
           {/* Category Tabs */}
           <div
             style={{
@@ -216,7 +177,7 @@ export const MandatoryDisclosure = () => {
               flexWrap: 'wrap',
               gap: '0.75rem',
               justifyContent: 'center',
-              marginBottom: '3rem'
+              marginBottom: '2.25rem'
             }}
           >
             {navCategories.map((cat) => {
@@ -255,7 +216,7 @@ export const MandatoryDisclosure = () => {
             {/* ====================================================================
                 SECTION A: GENERAL INSTITUTIONAL INFORMATION
                 ==================================================================== */}
-            {(activeTab === 'all' || activeTab === 'general') && (
+            {showGeneral && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -270,7 +231,7 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('general')}
                   style={{
-                    padding: '1.5rem 2rem',
+                    padding: '1.35rem 2rem',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
@@ -312,7 +273,7 @@ export const MandatoryDisclosure = () => {
                     <div
                       style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                         gap: '1.25rem'
                       }}
                     >
@@ -343,7 +304,7 @@ export const MandatoryDisclosure = () => {
             {/* ====================================================================
                 SECTION B: COMPLIANCE DOCUMENTS & STATUTORY CERTIFICATES
                 ==================================================================== */}
-            {(activeTab === 'all' || activeTab === 'documents') && (
+            {showDocuments && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -396,28 +357,27 @@ export const MandatoryDisclosure = () => {
                 </div>
 
                 {openSections.documents && (
-                  <div style={{ padding: '2rem' }}>
+                  <div style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                       All statutory documents have been submitted to and vetted by the CBSE SARAS inspection committee. Certified original physical copies are maintained in the Principal's Office for public inspection.
                     </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                      {filteredDocs.map((doc, idx) => (
+                    <div className="grid-2col" style={{ gap: '1.15rem' }}>
+                      {mandatoryDisclosureData.documents.map((doc, idx) => (
                         <div
                           key={doc.id}
                           style={{
-                            padding: '1.25rem 1.5rem',
+                            padding: '1.25rem 1.35rem',
                             backgroundColor: 'var(--cream-warm)',
                             borderRadius: '16px',
                             border: '1px solid var(--border-light)',
                             display: 'flex',
+                            flexDirection: 'column',
                             justifyContent: 'space-between',
-                            alignItems: 'center',
-                            flexWrap: 'wrap',
-                            gap: '1rem'
+                            gap: '0.85rem'
                           }}
                         >
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flex: 1, minWidth: '280px' }}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.9rem' }}>
                             <div
                               style={{
                                 width: '36px',
@@ -436,10 +396,10 @@ export const MandatoryDisclosure = () => {
                               0{idx + 1}
                             </div>
                             <div>
-                              <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                              <h4 style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0, lineHeight: 1.35 }}>
                                 {doc.title}
                               </h4>
-                              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.3rem', lineHeight: 1.45 }}>
                                 <strong>Authority:</strong> {doc.authority} · <em>{doc.note}</em>
                               </div>
                             </div>
@@ -451,16 +411,16 @@ export const MandatoryDisclosure = () => {
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.4rem',
-                                backgroundColor: 'rgba(56, 161, 105, 0.12)',
-                                color: '#1C5B39',
-                                border: '1px solid rgba(56, 161, 105, 0.3)',
-                                padding: '0.4rem 0.95rem',
+                                backgroundColor: 'rgba(27, 107, 46, 0.12)',
+                                color: '#0A3612',
+                                border: '1px solid rgba(27, 107, 46, 0.3)',
+                                padding: '0.38rem 0.9rem',
                                 borderRadius: '50px',
-                                fontSize: '0.82rem',
+                                fontSize: '0.8rem',
                                 fontWeight: 700
                               }}
                             >
-                              <CheckCircle2 size={15} color="#38A169" />
+                              <CheckCircle2 size={15} color="#1B6B2E" />
                               <span>{doc.status}</span>
                             </span>
                           </div>
@@ -494,7 +454,7 @@ export const MandatoryDisclosure = () => {
             {/* ====================================================================
                 SECTION C: ACADEMICS, FEES & COMMITTEES
                 ==================================================================== */}
-            {(activeTab === 'all' || activeTab === 'academics') && (
+            {showAcademics && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -553,11 +513,9 @@ export const MandatoryDisclosure = () => {
                     </h4>
 
                     <div
+                      className="grid-4col"
                       style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-                        gap: '1.25rem',
-                        marginBottom: '2.5rem'
+                        marginBottom: '2.25rem'
                       }}
                     >
                       {mandatoryDisclosureData.academicsAndCommittees.feeStructure.map((fee, i) => (
@@ -585,13 +543,7 @@ export const MandatoryDisclosure = () => {
                       2. Statutory Oversight Bodies
                     </h4>
 
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                        gap: '1.5rem'
-                      }}
-                    >
+                    <div className="grid-2col">
                       <div
                         style={{
                           padding: '1.5rem',
@@ -638,7 +590,7 @@ export const MandatoryDisclosure = () => {
             {/* ====================================================================
                 SECTION D: STAFFING & RATIOS
                 ==================================================================== */}
-            {(activeTab === 'all' || activeTab === 'staff') && (
+            {showStaff && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -692,13 +644,7 @@ export const MandatoryDisclosure = () => {
 
                 {openSections.staff && (
                   <div style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-                        gap: '1.25rem'
-                      }}
-                    >
+                    <div className="grid-4col">
                       <div style={{ padding: '1.25rem', backgroundColor: 'var(--cream-warm)', borderRadius: '16px', border: '1px solid var(--border-light)' }}>
                         <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                           Principal
@@ -743,7 +689,7 @@ export const MandatoryDisclosure = () => {
             {/* ====================================================================
                 SECTION E: INFRASTRUCTURE & SAFETY PARAMETERS
                 ==================================================================== */}
-            {(activeTab === 'all' || activeTab === 'infrastructure') && (
+            {showInfrastructure && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -797,13 +743,7 @@ export const MandatoryDisclosure = () => {
 
                 {openSections.infrastructure && (
                   <div style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
-                        gap: '1.25rem'
-                      }}
-                    >
+                    <div className="grid-3col">
                       {mandatoryDisclosureData.infrastructureDetails.map((infra, idx) => (
                         <div
                           key={idx}
