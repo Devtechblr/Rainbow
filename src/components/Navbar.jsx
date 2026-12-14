@@ -1,19 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail, ChevronRight, GraduationCap, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Phone, Mail, ChevronRight, GraduationCap, Sparkles, Home, Info, FileCheck, Images } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerTop, setDrawerTop] = useState(72);
+  const headerRef = useRef(null);
   const location = useLocation();
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About Us', path: '/about' },
-    { name: 'Mandatory Disclosure', path: '/mandatory-disclosure' },
-    { name: 'Gallery', path: '/gallery' },
-    { name: 'Admissions', path: '/admissions' }
+    { name: 'Home', path: '/', icon: Home },
+    { name: 'About Us', path: '/about', icon: Info },
+    { name: 'Mandatory Disclosure', path: '/mandatory-disclosure', icon: FileCheck },
+    { name: 'Gallery', path: '/gallery', icon: Images },
+    { name: 'Admissions', path: '/admissions', icon: GraduationCap }
   ];
 
   useEffect(() => {
@@ -33,6 +36,25 @@ export const Navbar = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
+
+  // Keep mobile drawer aligned right below the sticky header
+  useEffect(() => {
+    const updateDrawerTop = () => {
+      if (headerRef.current) {
+        const rect = headerRef.current.getBoundingClientRect();
+        setDrawerTop(Math.max(0, Math.round(rect.bottom)));
+      }
+    };
+    if (mobileMenuOpen) {
+      updateDrawerTop();
+      window.addEventListener('resize', updateDrawerTop);
+      window.addEventListener('scroll', updateDrawerTop, { passive: true });
+    }
+    return () => {
+      window.removeEventListener('resize', updateDrawerTop);
+      window.removeEventListener('scroll', updateDrawerTop);
+    };
+  }, [mobileMenuOpen]);
 
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
@@ -74,6 +96,7 @@ export const Navbar = () => {
           {/* Left: Admissions & CBSE Affiliation info */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <span
+              className="top-admissions-badge"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -91,7 +114,8 @@ export const Navbar = () => {
                 lineHeight: 1.2
               }}
             >
-              <Sparkles size={11} />
+              <span className="top-admissions-pulse" aria-hidden="true" />
+              <Sparkles size={11} className="top-admissions-sparkle" />
               <span>Admissions Open 2026–27</span>
             </span>
             <span
@@ -123,6 +147,7 @@ export const Navbar = () => {
           >
             <a
               href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+              className="top-phone-link"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#FFFFFF', transition: 'color 0.2s' }}
             >
               <Phone size={12} style={{ color: 'var(--coral-vibrant)' }} />
@@ -146,6 +171,7 @@ export const Navbar = () => {
 
       {/* Main Sticky Header with Warm Ivory background */}
       <header
+        ref={headerRef}
         className="main-header"
         style={{
           position: 'sticky',
@@ -268,131 +294,330 @@ export const Navbar = () => {
             </Link>
           </nav>
 
-          {/* Mobile Hamburger Toggle */}
+          {/* Mobile Hamburger Toggle — Premium Golden Signature Button */}
           <button
             type="button"
-            className="mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className={`mobile-toggle ${mobileMenuOpen ? 'is-open' : ''}`}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-            style={{
-              display: 'none',
-              padding: '0.5rem',
-              color: 'var(--plum-deep)',
-              cursor: 'pointer',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(10, 54, 18, 0.06)'
-            }}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
           >
-            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            <span className="signature-burger" aria-hidden="true">
+              <span className="signature-line signature-line-top" />
+              <span className="signature-line signature-line-mid" />
+              <span className="signature-line signature-line-bot" />
+            </span>
           </button>
         </div>
       </header>
 
       {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div
-          className="mobile-drawer-overlay"
-          style={{
-            position: 'fixed',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(6, 34, 11, 0.72)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 980
-          }}
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            className="mobile-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
             style={{
-              backgroundColor: 'var(--cream-warm)',
-              width: '100%',
-              maxHeight: 'calc(100vh - 70px)',
-              overflowY: 'auto',
-              padding: '1.5rem 1.25rem 2rem',
-              boxShadow: '0 20px 40px rgba(6, 34, 11, 0.3)',
-              borderBottom: '3px solid var(--coral-vibrant)'
+              position: 'fixed',
+              top: `${drawerTop}px`,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(6, 34, 11, 0.68)',
+              backdropFilter: 'blur(8px)',
+              zIndex: 980
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => setMobileMenuOpen(false)}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', marginBottom: '1.5rem' }}>
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '0.8rem 1rem',
-                      borderRadius: '10px',
-                      fontFamily: 'var(--font-heading)',
-                      fontWeight: isActive ? 700 : 600,
-                      fontSize: '0.96rem',
-                      color: isActive ? 'var(--coral-vibrant)' : 'var(--text-dark)',
-                      backgroundColor: isActive ? 'rgba(196, 125, 20, 0.12)' : 'transparent',
-                      textDecoration: 'none'
-                    }}
-                  >
-                    <span>{link.name}</span>
-                    <ChevronRight size={17} color={isActive ? 'var(--coral-vibrant)' : 'var(--text-muted)'} />
-                  </Link>
-                );
-              })}
-            </div>
+            <motion.div
+              className="mobile-drawer-panel"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                backgroundColor: '#FAF9F6',
+                width: '100%',
+                maxHeight: `calc(100vh - ${drawerTop}px)`,
+                overflowY: 'auto',
+                padding: '1rem 1.15rem 1.35rem',
+                boxShadow: '0 20px 40px rgba(6, 34, 11, 0.28)',
+                borderBottom: '3px solid #C6831B'
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <nav aria-label="Mobile Navigation" style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '1.1rem' }}>
+                {navLinks.map((link) => {
+                  const isActive = location.pathname === link.path;
+                  const IconComp = link.icon;
+                  return (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`mobile-nav-item ${isActive ? 'is-active' : ''}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '0.68rem 0.85rem',
+                        borderRadius: '8px',
+                        borderLeft: isActive ? '3px solid #C6831B' : '3px solid transparent',
+                        fontFamily: 'var(--font-heading)',
+                        fontWeight: isActive ? 700 : 500,
+                        fontSize: '0.94rem',
+                        color: isActive ? '#0D3B1E' : 'var(--text-dark)',
+                        backgroundColor: isActive ? 'rgba(198, 131, 27, 0.1)' : 'transparent',
+                        textDecoration: 'none',
+                        transition: 'background-color 0.2s ease, color 0.2s ease'
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem' }}>
+                        <IconComp
+                          size={16}
+                          color={isActive ? '#C6831B' : '#536857'}
+                          style={{ flexShrink: 0 }}
+                        />
+                        <span>{link.name}</span>
+                      </span>
+                      <ChevronRight size={16} color={isActive ? '#C6831B' : 'rgba(13, 59, 30, 0.35)'} />
+                    </Link>
+                  );
+                })}
+              </nav>
 
-            {/* Mobile Action: Single Apply Now button */}
-            <div style={{ borderTop: '1px solid rgba(10, 54, 18, 0.1)', paddingTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <Link
-                to="/apply"
-                onClick={() => setMobileMenuOpen(false)}
-                className="btn-coral"
-                style={{ width: '100%', textAlign: 'center', justifyContent: 'center', padding: '0.85rem 1.5rem' }}
+              {/* Mobile Actions: Anchored with subtle divider */}
+              <div
+                style={{
+                  borderTop: '1px solid rgba(13, 59, 30, 0.1)',
+                  paddingTop: '1rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem'
+                }}
               >
-                <GraduationCap size={18} />
-                <span>Apply Now (Session 2026–27)</span>
-              </Link>
+                <Link
+                  to="/apply"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="btn-coral"
+                  style={{
+                    width: '100%',
+                    textAlign: 'center',
+                    justifyContent: 'center',
+                    padding: '0.82rem 1.25rem',
+                    backgroundColor: '#C6831B',
+                    borderColor: '#C6831B',
+                    color: '#FFFFFF'
+                  }}
+                >
+                  <GraduationCap size={18} />
+                  <span>Apply Now (Session 2026–27)</span>
+                </Link>
 
-              <a
-                href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
-                className="btn-plum"
-                style={{ width: '100%', textAlign: 'center', justifyContent: 'center', padding: '0.85rem 1.5rem' }}
-              >
-                <Phone size={15} />
-                <span>Call Admissions: {schoolInfo.contact.phones[0]}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+                <a
+                  href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+                  className="mobile-secondary-call-btn"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.55rem',
+                    width: '100%',
+                    padding: '0.78rem 1.25rem',
+                    borderRadius: '9999px',
+                    border: '1.5px solid #0D3B1E',
+                    backgroundColor: 'transparent',
+                    color: '#0D3B1E',
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    textDecoration: 'none',
+                    transition: 'background-color 0.2s ease'
+                  }}
+                >
+                  <Phone size={15} />
+                  <span>Call Admissions: {schoolInfo.contact.phones[0]}</span>
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Responsive Header CSS */}
       <style>{`
-        .mobile-drawer-overlay {
-          top: 72px;
+        .top-admissions-pulse {
+          display: none;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: var(--yellow-sunshine);
+          box-shadow: 0 0 0 0 rgba(242, 202, 82, 0.7);
+          animation: admissionsPulse 1.8s infinite;
+          flex-shrink: 0;
+        }
+        @keyframes admissionsPulse {
+          0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.45;
+            transform: scale(0.8);
+          }
+        }
+        .mobile-toggle {
+          display: none;
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          border-radius: 12px;
+          background-color: var(--plum-deep);
+          border: 1.5px solid rgba(242, 202, 82, 0.48);
+          box-shadow: 0 4px 14px rgba(10, 54, 18, 0.18);
+          cursor: pointer;
+          flex-shrink: 0;
+          touch-action: manipulation;
+          -webkit-tap-highlight-color: transparent;
+          transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .mobile-toggle:hover,
+        .mobile-toggle:focus-visible {
+          border-color: var(--yellow-sunshine);
+          box-shadow: 0 6px 18px rgba(10, 54, 18, 0.26), 0 0 0 3px rgba(242, 202, 82, 0.18);
+        }
+        .mobile-toggle.is-open {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: rgba(13, 59, 30, 0.08);
+          border: 1.5px solid rgba(13, 59, 30, 0.22);
+          box-shadow: none;
+        }
+        .mobile-toggle.is-open .signature-line {
+          background: #0D3B1E;
+        }
+        .signature-burger {
+          position: relative;
+          width: 20px;
+          height: 16px;
+          display: block;
+        }
+        .signature-line {
+          position: absolute;
+          right: 0;
+          height: 2px;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #DFB54B 0%, #F7DB7A 100%);
+          transform-origin: center;
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                      opacity 0.22s ease,
+                      width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .signature-line-top {
+          top: 0;
+          width: 20px;
+        }
+        .signature-line-mid {
+          top: 7px;
+          width: 13px;
+        }
+        .signature-line-bot {
+          top: 14px;
+          width: 17px;
+        }
+        .mobile-toggle.is-open .signature-line-top {
+          width: 20px;
+          transform: translateY(7px) rotate(45deg);
+        }
+        .mobile-toggle.is-open .signature-line-mid {
+          opacity: 0;
+          transform: scaleX(0.2);
+        }
+        .mobile-toggle.is-open .signature-line-bot {
+          width: 20px;
+          transform: translateY(-7px) rotate(-45deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .mobile-toggle,
+          .signature-line {
+            transition-duration: 0.01ms !important;
+          }
         }
         @media (max-width: 1080px) {
           .desktop-nav {
             display: none !important;
           }
-          .mobile-toggle {
+          .top-admissions-pulse {
+          display: none;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: var(--yellow-sunshine);
+          box-shadow: 0 0 0 0 rgba(242, 202, 82, 0.7);
+          animation: admissionsPulse 1.8s infinite;
+          flex-shrink: 0;
+        }
+        @keyframes admissionsPulse {
+          0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.45;
+            transform: scale(0.8);
+          }
+        }
+        .mobile-toggle {
             display: flex !important;
             align-items: center;
             justify-content: center;
           }
         }
         @media (max-width: 768px) {
+          .top-bar-container {
+            padding-top: 0.32rem !important;
+            padding-bottom: 0.32rem !important;
+            gap: 0.35rem 0.65rem !important;
+          }
+          .top-admissions-badge {
+            padding: 0.16rem 0.52rem !important;
+            font-size: 0.65rem !important;
+            gap: 0.35rem !important;
+          }
+          .top-admissions-pulse {
+            display: inline-block;
+          }
+          .top-admissions-sparkle {
+            display: none;
+          }
+          .top-phone-link {
+            font-size: 0.72rem !important;
+            gap: 0.28rem !important;
+          }
+          .header-logo-link {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+          }
           .header-container {
             height: 70px !important;
           }
           .header-official-logo {
             height: 84px !important;
           }
-          .mobile-drawer-overlay {
-            top: 70px !important;
+          .hide-mobile {
+            display: none !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .hide-sm {
+            display: none !important;
           }
         }
         @media (max-width: 480px) {
@@ -401,15 +626,6 @@ export const Navbar = () => {
           }
           .header-official-logo {
             height: 76px !important;
-          }
-          .mobile-drawer-overlay {
-            top: 64px !important;
-          }
-          .hide-sm {
-            display: none !important;
-          }
-          .hide-mobile {
-            display: none !important;
           }
         }
         @media (max-width: 360px) {

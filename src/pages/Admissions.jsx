@@ -81,7 +81,7 @@ export const Admissions = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{
-              fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
+              fontSize: 'clamp(1.85rem, 4.8vw, 3.8rem)',
               color: 'var(--cream-warm)',
               fontWeight: 800,
               lineHeight: 1.15,
@@ -144,7 +144,7 @@ export const Admissions = () => {
 
           {/* Stepper Progress Bar & Stage Cards - Full Width 4 Columns */}
           <div
-            className="grid-4col"
+            className="grid-4col admissions-steps-grid"
             style={{
               marginBottom: '2rem',
               alignItems: 'stretch'
@@ -241,20 +241,21 @@ export const Admissions = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3 }}
+              className="admissions-spotlight-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(2rem, 3.5vw, 2.75rem)',
+                padding: 'clamp(1.35rem, 3.5vw, 2.75rem)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 flexWrap: 'wrap',
-                gap: '2rem'
+                gap: 'clamp(1.25rem, 3vw, 2rem)'
               }}
             >
-              <div style={{ flex: 1, minWidth: '300px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 260px)' }}>
                 <span className="badge-coral" style={{ marginBottom: '0.85rem' }}>
                   Stage 0{activeStepIndex + 1} Deep Dive
                 </span>
@@ -294,12 +295,13 @@ export const Admissions = () => {
           >
             {/* Left: Age Eligibility Explorer */}
             <div
+              className="admissions-panel-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.5rem, 3.5vw, 2.5rem)'
+                padding: 'clamp(1.25rem, 3.5vw, 2.5rem)'
               }}
             >
               <span className="badge-yellow" style={{ marginBottom: '1rem' }}>
@@ -374,12 +376,13 @@ export const Admissions = () => {
 
             {/* Right: Interactive Document Checklist Tracker */}
             <div
+              className="admissions-panel-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
                 border: '1px solid var(--border-light)',
                 boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.5rem, 3.5vw, 2.5rem)'
+                padding: 'clamp(1.25rem, 3.5vw, 2.5rem)'
               }}
             >
               <div>
@@ -518,7 +521,7 @@ export const Admissions = () => {
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     style={{
                       width: '100%',
-                      padding: '1.35rem 1.6rem',
+                      padding: 'clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 1.6rem)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -530,14 +533,14 @@ export const Admissions = () => {
                       transition: 'background-color 0.2s'
                     }}
                   >
-                    <span style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-dark)' }}>
+                    <span style={{ fontSize: 'clamp(0.95rem, 2vw, 1.05rem)', fontWeight: 800, color: 'var(--text-dark)' }}>
                       {faq.q}
                     </span>
-                    {isOpen ? <ChevronUp size={22} color="var(--coral-vibrant)" /> : <ChevronDown size={22} color="var(--text-dark)" />}
+                    {isOpen ? <ChevronUp size={22} color="var(--coral-vibrant)" style={{ flexShrink: 0 }} /> : <ChevronDown size={22} color="var(--text-dark)" style={{ flexShrink: 0 }} />}
                   </button>
 
                   {isOpen && (
-                    <div style={{ padding: '1.35rem 1.6rem', borderTop: '1px solid var(--border-light)', color: 'var(--text-body)', fontSize: '0.98rem', lineHeight: 1.7 }}>
+                    <div style={{ padding: 'clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 1.6rem)', borderTop: '1px solid var(--border-light)', color: 'var(--text-body)', fontSize: '0.96rem', lineHeight: 1.7 }}>
                       {faq.a}
                     </div>
                   )}
@@ -557,7 +560,7 @@ export const Admissions = () => {
           <div
             className="card-plum editorial-split-reverse"
             style={{
-              padding: 'clamp(2rem, 4vw, 3.5rem)',
+              padding: 'clamp(1.35rem, 4vw, 3.5rem)',
               borderTop: '4px solid var(--yellow-sunshine)',
               alignItems: 'center'
             }}
@@ -589,6 +592,30 @@ export const Admissions = () => {
           </div>
         </div>
       </section>
+      <style>{`
+        @media (max-width: 767px) {
+          .admissions-steps-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.65rem !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .admissions-steps-grid button {
+            padding: 0.9rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .admissions-steps-grid h3 {
+            font-size: 0.96rem !important;
+          }
+          .admissions-steps-grid p {
+            font-size: 0.78rem !important;
+            line-height: 1.4 !important;
+          }
+          .admissions-spotlight-card,
+          .admissions-panel-card {
+            border-radius: 18px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

@@ -26,10 +26,11 @@ export const AcademicJourney = () => {
 
   return (
     <div
+      className="academic-journey-card"
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: '16px',
-        padding: '2.5rem',
+        padding: 'clamp(1.15rem, 3vw, 2.5rem)',
         border: '1px solid rgba(16, 43, 73, 0.08)',
         boxShadow: 'var(--shadow-md)'
       }}
@@ -38,6 +39,7 @@ export const AcademicJourney = () => {
       <div style={{ position: 'relative', marginBottom: '2.5rem' }}>
         {/* Connecting Progress Line */}
         <div
+          className="journey-progress-line"
           style={{
             position: 'absolute',
             top: '24px',
@@ -52,6 +54,7 @@ export const AcademicJourney = () => {
 
         {/* Milestone Steps */}
         <div
+          className="journey-steps-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
@@ -129,11 +132,11 @@ export const AcademicJourney = () => {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '2.5rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(1.25rem, 3vw, 2.5rem)',
           alignItems: 'center',
           backgroundColor: 'var(--cream-warm)',
-          padding: '2.25rem',
+          padding: 'clamp(1.15rem, 3vw, 2.25rem)',
           borderRadius: '12px',
           border: '1px solid rgba(33, 22, 46, 0.08)'
         }}
@@ -186,7 +189,7 @@ export const AcademicJourney = () => {
         <div>
           <div
             style={{
-              height: '320px',
+              height: 'clamp(220px, 42vw, 320px)',
               borderRadius: '12px',
               overflow: 'hidden',
               boxShadow: 'var(--shadow-md)',
@@ -202,6 +205,18 @@ export const AcademicJourney = () => {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .journey-progress-line {
+            display: none;
+          }
+          .journey-steps-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.85rem 0.5rem !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

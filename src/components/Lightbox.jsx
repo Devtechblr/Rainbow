@@ -1,8 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext }) => {
+  const touchStartX = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -15,9 +17,28 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     };
   }, [onClose, onPrev, onNext]);
+
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartX.current = e.touches[0].clientX;
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || !e.changedTouches?.length) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX > 0) {
+        onPrev();
+      } else {
+        onNext();
+      }
+    }
+  };
 
   if (!item) return null;
 
@@ -28,6 +49,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
+        className="lightbox-overlay"
         style={{
           position: 'fixed',
           inset: 0,
@@ -41,12 +63,15 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
           padding: '1.5rem'
         }}
         onClick={onClose}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         role="dialog"
         aria-modal="true"
         aria-label="Campus Photo Lightbox"
       >
         {/* Top Control Bar with Image Counter */}
         <div
+          className="lightbox-top-bar"
           style={{
             position: 'absolute',
             top: '1.5rem',
@@ -92,6 +117,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
 
         {/* Previous Button */}
         <button
+          className="lightbox-nav-btn lightbox-prev-btn"
           onClick={(e) => {
             e.stopPropagation();
             onPrev();
@@ -123,6 +149,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
 
         {/* Next Button */}
         <button
+          className="lightbox-nav-btn lightbox-next-btn"
           onClick={(e) => {
             e.stopPropagation();
             onNext();
@@ -159,7 +186,9 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.96, opacity: 0 }}
           transition={{ duration: 0.25 }}
+          className="lightbox-content"
           style={{
+            width: '100%',
             maxWidth: '960px',
             maxHeight: '84vh',
             display: 'flex',
@@ -186,6 +215,7 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
           </div>
 
           <div
+            className="lightbox-caption"
             style={{
               padding: '1.25rem 1.75rem',
               backgroundColor: '#0A3612',
@@ -232,6 +262,51 @@ export const Lightbox = ({ item, total, currentIndex, onClose, onPrev, onNext })
             </p>
           </div>
         </motion.div>
+
+        <style>{`
+          @media (max-width: 640px) {
+            .lightbox-overlay {
+              padding: 0.75rem !important;
+              max-width: 100% !important;
+              overflow: hidden !important;
+            }
+            .lightbox-top-bar {
+              top: 0.75rem !important;
+              left: 0.75rem !important;
+              right: 0.75rem !important;
+              gap: 0.5rem !important;
+            }
+            .lightbox-nav-btn {
+              width: 38px !important;
+              height: 38px !important;
+              top: auto !important;
+              bottom: 0.75rem !important;
+              transform: none !important;
+            }
+            .lightbox-prev-btn {
+              left: 0.75rem !important;
+            }
+            .lightbox-next-btn {
+              right: 0.75rem !important;
+            }
+            .lightbox-content {
+              max-height: 72vh !important;
+              margin-bottom: 2.75rem !important;
+              max-width: 100% !important;
+            }
+            .lightbox-caption {
+              padding: 0.9rem 1rem !important;
+            }
+            .lightbox-caption h3 {
+              font-size: 1rem !important;
+              overflow-wrap: break-word;
+            }
+            .lightbox-caption p {
+              font-size: 0.82rem !important;
+              overflow-wrap: break-word;
+            }
+          }
+        `}</style>
       </motion.div>
     </AnimatePresence>
   );

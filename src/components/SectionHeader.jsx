@@ -54,7 +54,7 @@ export const SectionHeader = ({
       {title && (
         <h2
           style={{
-            fontSize: 'clamp(2rem, 3.8vw, 2.75rem)',
+            fontSize: 'clamp(1.65rem, 4.2vw, 2.75rem)',
             color: light ? 'var(--cream-warm)' : 'var(--text-dark)',
             fontWeight: 800,
             lineHeight: 1.2,

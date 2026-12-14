@@ -79,7 +79,7 @@ export const AboutUs = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{
-              fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
+              fontSize: 'clamp(1.85rem, 4.8vw, 3.8rem)',
               color: 'var(--cream-warm)',
               fontWeight: 800,
               lineHeight: 1.15,
@@ -129,10 +129,11 @@ export const AboutUs = () => {
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ duration: 0.25 }}
+              className="about-vision-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
-                padding: 'clamp(2rem, 3.5vw, 2.75rem)',
+                padding: 'clamp(1.35rem, 3.5vw, 2.75rem)',
                 borderTop: '6px solid var(--coral-vibrant)',
                 borderLeft: '1px solid var(--border-light)',
                 borderRight: '1px solid var(--border-light)',
@@ -230,10 +231,11 @@ export const AboutUs = () => {
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ duration: 0.25 }}
+              className="about-vision-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
-                padding: 'clamp(2rem, 3.5vw, 2.75rem)',
+                padding: 'clamp(1.35rem, 3.5vw, 2.75rem)',
                 borderTop: '6px solid var(--lavender-soft)',
                 borderLeft: '1px solid var(--border-light)',
                 borderRight: '1px solid var(--border-light)',
@@ -368,7 +370,7 @@ export const AboutUs = () => {
             </div>
 
             {/* Extended 5-Column Milestone Selector Track */}
-            <div className="grid-5col">
+            <div className="grid-5col about-milestones-grid">
               {schoolMilestones.map((m, idx) => {
                 const isActive = activeMilestoneIndex === idx;
                 const rainbowColor = rainbowColors[idx % rainbowColors.length];
@@ -461,7 +463,7 @@ export const AboutUs = () => {
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
-                padding: 'clamp(2rem, 3.5vw, 3rem)',
+                padding: 'clamp(1.35rem, 3.5vw, 3rem)',
                 border: '1px solid var(--border-light)',
                 borderLeft: `8px solid ${rainbowColors[activeMilestoneIndex % rainbowColors.length].hex}`,
                 boxShadow: 'var(--shadow-lg)',
@@ -625,7 +627,7 @@ export const AboutUs = () => {
             }}
           >
             {/* Left: Interactive Principle Selector Track */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <div className="about-principles-track" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {visionMission.coreValues.map((v, i) => {
                 const isActive = activePrincipleIndex === i;
                 const IconComp = principleIcons[i] || Lightbulb;
@@ -706,7 +708,7 @@ export const AboutUs = () => {
                   backdropFilter: 'blur(20px)',
                   borderRadius: '28px',
                   border: '1px solid rgba(242, 202, 82, 0.28)',
-                  padding: 'clamp(2rem, 4vw, 3.25rem)',
+                  padding: 'clamp(1.35rem, 4vw, 3.25rem)',
                   boxShadow: 'var(--shadow-plum)',
                   position: 'relative',
                   display: 'flex',
@@ -811,7 +813,7 @@ export const AboutUs = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="editorial-split"
+              className="editorial-split about-leadership-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '28px',
@@ -823,6 +825,7 @@ export const AboutUs = () => {
               {/* Large Portrait Showcase */}
               <div style={{ textAlign: 'center' }}>
                 <div
+                  className="about-portrait-box"
                   style={{
                     width: '100%',
                     maxWidth: '340px',
@@ -868,7 +871,7 @@ export const AboutUs = () => {
 
               {/* Founder Editorial Narrative */}
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                   <span className="badge-coral">
                     Founder's Address
                   </span>
@@ -897,7 +900,7 @@ export const AboutUs = () => {
                     lineHeight: 1.8,
                     fontStyle: 'italic',
                     borderLeft: '4px solid var(--coral-vibrant)',
-                    paddingLeft: '1.5rem',
+                    paddingLeft: 'clamp(0.9rem, 2.5vw, 1.5rem)',
                     margin: '0 0 1.75rem 0'
                   }}
                 >
@@ -931,7 +934,7 @@ export const AboutUs = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="editorial-split-reverse"
+              className="editorial-split-reverse about-leadership-card"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '28px',
@@ -942,7 +945,7 @@ export const AboutUs = () => {
             >
               {/* Principal Editorial Narrative */}
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                   <span className="badge-lavender">
                     Principal's Desk
                   </span>
@@ -971,7 +974,7 @@ export const AboutUs = () => {
                     lineHeight: 1.8,
                     fontStyle: 'italic',
                     borderLeft: '4px solid var(--lavender-soft)',
-                    paddingLeft: '1.5rem',
+                    paddingLeft: 'clamp(0.9rem, 2.5vw, 1.5rem)',
                     margin: '0 0 1.75rem 0'
                   }}
                 >
@@ -1001,6 +1004,7 @@ export const AboutUs = () => {
               {/* Large Portrait Showcase */}
               <div style={{ textAlign: 'center' }}>
                 <div
+                  className="about-portrait-box"
                   style={{
                     width: '100%',
                     maxWidth: '340px',
@@ -1060,7 +1064,7 @@ export const AboutUs = () => {
             subtitle="Genuine honors recognizing our pedagogical commitments and community contributions."
           />
 
-          <div className="grid-3col">
+          <div className="grid-3col about-awards-grid">
             {verifiedAwards.map((award, i) => (
               <motion.div
                 key={i}
@@ -1114,7 +1118,7 @@ export const AboutUs = () => {
           <div
             className="card-plum editorial-split-reverse"
             style={{
-              padding: 'clamp(2rem, 4vw, 3.5rem)',
+              padding: 'clamp(1.35rem, 4vw, 3.5rem)',
               borderTop: '4px solid var(--yellow-sunshine)',
               alignItems: 'center'
             }}
@@ -1140,6 +1144,61 @@ export const AboutUs = () => {
           </div>
         </div>
       </section>
+      <style>{`
+        @media (max-width: 767px) {
+          .about-vision-card {
+            border-radius: 18px !important;
+            padding: 1.25rem !important;
+          }
+          .about-milestones-grid {
+            display: flex !important;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 0.65rem !important;
+            scrollbar-width: none;
+            padding-bottom: 0.25rem;
+          }
+          .about-milestones-grid::-webkit-scrollbar,
+          .about-principles-track::-webkit-scrollbar {
+            display: none;
+          }
+          .about-milestones-grid button {
+            flex: 0 0 auto;
+            min-width: 132px;
+            padding: 0.85rem 0.9rem !important;
+            border-radius: 14px !important;
+            scroll-snap-align: start;
+          }
+          .about-principles-track {
+            flex-direction: row !important;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 0.65rem !important;
+            scrollbar-width: none;
+            padding-bottom: 0.25rem;
+          }
+          .about-principles-track button {
+            flex: 0 0 auto;
+            min-width: 215px;
+            max-width: 245px;
+            padding: 0.85rem 1rem !important;
+            border-radius: 14px !important;
+            scroll-snap-align: start;
+          }
+          .about-leadership-card {
+            border-radius: 18px !important;
+            padding: 1.15rem !important;
+          }
+          .about-portrait-box {
+            max-width: 280px !important;
+            height: 270px !important;
+            border-radius: 16px !important;
+          }
+          .about-awards-grid {
+            gap: 1rem !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

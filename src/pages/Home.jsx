@@ -406,7 +406,7 @@ export const Home = () => {
 
           {/* Interactive Zone Navigator Tabs - Extended 4-Column Horizontal Row */}
           <div
-            className="grid-4col"
+            className="grid-4col campus-zone-tabs"
             style={{
               marginBottom: '2rem'
             }}
@@ -491,6 +491,7 @@ export const Home = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.3 }}
+              className="campus-zone-stage"
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -653,6 +654,8 @@ export const Home = () => {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '0.35rem',
                           boxShadow: 'var(--shadow-xs)'
                         }}
                       >
@@ -714,7 +717,7 @@ export const Home = () => {
             subtitle="Academic rigor balanced with hands-on technological fluencies, sports conditioning, and creative expression."
           />
 
-          <div className="grid-4col">
+          <div className="grid-4col four-pillars-grid">
             {[
               {
                 num: '01',
@@ -771,7 +774,7 @@ export const Home = () => {
                     borderTop: `4px solid ${pillar.color}`
                   }}
                 >
-                  <div style={{ height: '210px', overflow: 'hidden', position: 'relative' }}>
+                  <div className="pillar-card-media" style={{ height: '210px', overflow: 'hidden', position: 'relative' }}>
                     <img
                       src={pillar.image}
                       alt={pillar.title}
@@ -802,7 +805,7 @@ export const Home = () => {
                     </span>
                   </div>
 
-                  <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <div className="pillar-card-body" style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                       <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-muted)', fontFamily: 'var(--font-heading)' }}>
                         {pillar.num}
@@ -897,7 +900,7 @@ export const Home = () => {
               </p>
 
               <div
-                className="grid-3col"
+                className="grid-3col home-desk-cards"
                 style={{
                   gap: '1rem'
                 }}
@@ -1017,17 +1020,20 @@ export const Home = () => {
           }
         }
 
-        /* Mobile & Tablet styles: Edge-to-edge centered 16:9 in-flow showcase */
+        /* Mobile & Tablet styles: Full-bleed background video matching desktop */
         @media (max-width: 768px) {
           .hero-desktop-video-backdrop {
-            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
           }
           .hero-section {
-            padding: 3.5rem 0 3.5rem !important;
+            padding: 3rem 0 4.75rem !important;
             min-height: auto !important;
-          }
-          .hero-top-content {
-            order: 1;
           }
           .hero-headline {
             font-size: 2rem !important;
@@ -1040,38 +1046,41 @@ export const Home = () => {
             margin-bottom: 1.5rem !important;
           }
           .hero-video-container {
-            order: 2;
-            position: relative;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            margin: 0 0 1.75rem;
-            border-radius: 0;
+            height: 100%;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
-            border-top: 1px solid rgba(242, 202, 82, 0.35);
-            border-bottom: 1px solid rgba(242, 202, 82, 0.35);
+            z-index: 0;
             background-color: #06220B;
           }
           .hero-main-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             width: 100%;
             height: 100%;
+            min-width: 100%;
+            min-height: 100%;
             object-fit: cover;
             object-position: center;
+            z-index: 0;
             display: block;
-          }
-          .hero-bottom-content {
-            order: 3;
           }
           .hero-video-controls {
             position: absolute;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
+            bottom: 14px;
+            left: 16px;
+            right: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 3;
+            z-index: 5;
             pointer-events: auto;
+          }
+          .hero-buttons-wrapper {
+            margin-bottom: 1.75rem !important;
           }
           .hero-metrics-strip {
             padding: 1rem !important;
@@ -1080,7 +1089,50 @@ export const Home = () => {
           }
         }
 
+        @media (max-width: 767px) {
+          .hero-metrics-strip {
+            padding: 0.75rem !important;
+            border-radius: 16px !important;
+            gap: 0.5rem !important;
+          }
+          .campus-zone-tabs {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.65rem !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .campus-zone-tabs button {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
+            padding: 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .campus-zone-stage {
+            border-radius: 18px !important;
+            padding: 1.15rem !important;
+          }
+          .four-pillars-grid {
+            gap: 1rem !important;
+          }
+          .pillar-card-media {
+            height: 175px !important;
+          }
+          .pillar-card-body {
+            padding: 1.15rem !important;
+          }
+          .home-desk-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.65rem !important;
+          }
+          .home-desk-cards > div:last-child {
+            grid-column: span 2;
+          }
+        }
+
         @media (max-width: 480px) {
+          .hero-headline {
+            font-size: 1.75rem !important;
+          }
           .hero-buttons-wrapper {
             flex-direction: column !important;
             width: 100%;

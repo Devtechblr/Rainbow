@@ -89,7 +89,7 @@ export const MandatoryDisclosure = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{
-              fontSize: 'clamp(2.3rem, 4.4vw, 3.5rem)',
+              fontSize: 'clamp(1.85rem, 4.4vw, 3.5rem)',
               color: 'var(--cream-warm)',
               fontWeight: 800,
               lineHeight: 1.18,
@@ -130,7 +130,7 @@ export const MandatoryDisclosure = () => {
       >
         <div className="container">
           <div
-            className="grid-4col"
+            className="grid-4col disclosure-summary-grid"
             style={{
               textAlign: 'center'
             }}
@@ -172,6 +172,7 @@ export const MandatoryDisclosure = () => {
         <div className="container">
           {/* Category Tabs */}
           <div
+            className="disclosure-category-tabs"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -220,6 +221,7 @@ export const MandatoryDisclosure = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="disclosure-section-card"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '24px',
@@ -231,12 +233,13 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('general')}
                   style={{
-                    padding: '1.35rem 2rem',
+                    padding: 'clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 2rem)',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '0.75rem',
                     cursor: 'pointer'
                   }}
                 >
@@ -260,7 +263,7 @@ export const MandatoryDisclosure = () => {
                       <span className="badge-coral" style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>
                         Section A
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.35rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                         General Institutional Information
                       </h3>
                     </div>
@@ -308,6 +311,7 @@ export const MandatoryDisclosure = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="disclosure-section-card"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '24px',
@@ -319,12 +323,13 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('documents')}
                   style={{
-                    padding: '1.5rem 2rem',
+                    padding: 'clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem)',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '0.75rem',
                     cursor: 'pointer'
                   }}
                 >
@@ -348,7 +353,7 @@ export const MandatoryDisclosure = () => {
                       <span className="badge-lavender" style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>
                         Section B
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.35rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                         Documents & Statutory Compliance Certificates
                       </h3>
                     </div>
@@ -432,13 +437,13 @@ export const MandatoryDisclosure = () => {
                     <div
                       style={{
                         marginTop: '2rem',
-                        padding: '1.25rem 1.5rem',
+                        padding: 'clamp(1rem, 2.5vw, 1.25rem) clamp(1rem, 3vw, 1.5rem)',
                         backgroundColor: '#FFFFFF',
                         border: '2px solid var(--yellow-sunshine)',
                         borderRadius: '16px',
                         display: 'flex',
-                        alignItems: 'center',
-                        gap: '1rem'
+                        alignItems: 'flex-start',
+                        gap: '0.85rem'
                       }}
                     >
                       <ShieldCheck size={28} color="#8C6500" style={{ flexShrink: 0 }} />
@@ -458,6 +463,7 @@ export const MandatoryDisclosure = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="disclosure-section-card"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '24px',
@@ -469,12 +475,13 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('academics')}
                   style={{
-                    padding: '1.5rem 2rem',
+                    padding: 'clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem)',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '0.75rem',
                     cursor: 'pointer'
                   }}
                 >
@@ -498,7 +505,7 @@ export const MandatoryDisclosure = () => {
                       <span className="badge-yellow" style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>
                         Section C
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.35rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                         Fee Structure, Academic Calendar & Committees
                       </h3>
                     </div>
@@ -594,6 +601,7 @@ export const MandatoryDisclosure = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="disclosure-section-card"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '24px',
@@ -605,12 +613,13 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('staff')}
                   style={{
-                    padding: '1.5rem 2rem',
+                    padding: 'clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem)',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '0.75rem',
                     cursor: 'pointer'
                   }}
                 >
@@ -634,7 +643,7 @@ export const MandatoryDisclosure = () => {
                       <span className="badge-coral" style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>
                         Section D
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.35rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                         Teaching Faculty & Teacher-Student Ratio
                       </h3>
                     </div>
@@ -693,6 +702,7 @@ export const MandatoryDisclosure = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="disclosure-section-card"
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '24px',
@@ -704,12 +714,13 @@ export const MandatoryDisclosure = () => {
                 <div
                   onClick={() => toggleSection('infrastructure')}
                   style={{
-                    padding: '1.5rem 2rem',
+                    padding: 'clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem)',
                     backgroundColor: 'var(--cream-warm)',
                     borderBottom: '1px solid var(--border-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '0.75rem',
                     cursor: 'pointer'
                   }}
                 >
@@ -733,7 +744,7 @@ export const MandatoryDisclosure = () => {
                       <span className="badge-lavender" style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>
                         Section E
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.35rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
                         Campus Infrastructure & Safety Parameters
                       </h3>
                     </div>
@@ -784,6 +795,39 @@ export const MandatoryDisclosure = () => {
           </div>
         </div>
       </section>
+      <style>{`
+        @media (max-width: 767px) {
+          .disclosure-summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.65rem !important;
+          }
+          .disclosure-summary-grid > div {
+            padding: 0.85rem 0.75rem !important;
+            border-radius: 14px !important;
+          }
+          .disclosure-category-tabs {
+            flex-wrap: nowrap !important;
+            overflow-x: auto;
+            justify-content: flex-start !important;
+            scrollbar-width: none;
+            padding-bottom: 0.25rem;
+            margin-bottom: 1.5rem !important;
+            gap: 0.5rem !important;
+          }
+          .disclosure-category-tabs::-webkit-scrollbar {
+            display: none;
+          }
+          .disclosure-category-tabs button {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 0.6rem 1rem !important;
+            font-size: 0.82rem !important;
+          }
+          .disclosure-section-card {
+            border-radius: 18px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

@@ -89,9 +89,9 @@ export const InteractiveCampus = () => {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '2.5rem',
-          padding: '2.5rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(1.25rem, 3vw, 2.5rem)',
+          padding: 'clamp(1.15rem, 3vw, 2.5rem)',
           alignItems: 'center'
         }}
       >
@@ -99,7 +99,7 @@ export const InteractiveCampus = () => {
         <div style={{ position: 'relative' }}>
           <div
             style={{
-              height: '340px',
+              height: 'clamp(220px, 45vw, 340px)',
               borderRadius: '12px',
               overflow: 'hidden',
               boxShadow: 'var(--shadow-md)',

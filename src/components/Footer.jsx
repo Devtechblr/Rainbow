@@ -1,9 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronRight, GraduationCap, Sparkles } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronRight, ChevronDown, GraduationCap } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 
 export const Footer = () => {
+  const [openSections, setOpenSections] = useState({
+    navigation: false,
+    stages: false,
+    contact: true
+  });
+
+  const toggleSection = (key) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [key]: !prev[key]
+    }));
+  };
+
   return (
     <footer
       style={{
@@ -30,10 +43,11 @@ export const Footer = () => {
           }}
         >
           {/* Col 1: Complete Official Logo & School Heritage */}
-          <div style={{ maxWidth: '430px' }}>
-            <div style={{ marginBottom: '1.25rem' }}>
+          <div className="footer-brand-col" style={{ maxWidth: '430px' }}>
+            <div className="footer-logo-wrap" style={{ marginBottom: '1.25rem' }}>
               <Link to="/" style={{ display: 'inline-block' }}>
                 <div
+                  className="footer-logo-box"
                   style={{
                     backgroundColor: '#FFFFFF',
                     padding: '0.5rem 0.85rem',
@@ -45,6 +59,7 @@ export const Footer = () => {
                   <img
                     src="/images/school/official-ria-logo.jpg"
                     alt="Rainbow Innovative Academy"
+                    className="footer-logo-img"
                     style={{
                       height: '46px',
                       width: 'auto',
@@ -57,11 +72,12 @@ export const Footer = () => {
               </Link>
             </div>
 
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.65, marginBottom: '1.25rem' }}>
+            <p className="footer-brand-desc" style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.65, marginBottom: '1.25rem' }}>
               A premier CBSE-affiliated co-educational day school in Konadasapura, Bengaluru. Nurturing academic excellence, creative discovery, and ethical leadership from Early Years through Class 10.
             </p>
 
             <div
+              className="footer-cbse-box"
               style={{
                 padding: '0.85rem 1.15rem',
                 backgroundColor: 'rgba(242, 202, 82, 0.1)',
@@ -82,21 +98,34 @@ export const Footer = () => {
           </div>
 
           {/* Col 2: Institutional Navigation */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                color: 'var(--yellow-sunshine)',
-                letterSpacing: '0.06em',
-                marginBottom: '1.25rem',
-                textTransform: 'uppercase'
-              }}
+          <div className="footer-accordion-section">
+            <button
+              type="button"
+              className="footer-accordion-btn"
+              onClick={() => toggleSection('navigation')}
+              aria-expanded={openSections.navigation}
             >
-              Navigation
-            </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+              <h4
+                className="footer-heading"
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  color: 'var(--yellow-sunshine)',
+                  letterSpacing: '0.06em',
+                  marginBottom: '1.25rem',
+                  textTransform: 'uppercase'
+                }}
+              >
+                Navigation
+              </h4>
+              <ChevronDown
+                size={18}
+                className={`footer-accordion-chevron ${openSections.navigation ? 'is-rotated' : ''}`}
+              />
+            </button>
+            <div className={`footer-accordion-panel ${openSections.navigation ? 'is-open' : ''}`}>
+              <ul className="footer-nav-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {[
                 { name: 'Home', path: '/' },
                 { name: 'About Us & Heritage', path: '/about' },
@@ -131,24 +160,38 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
 
           {/* Col 3: Academic Stages (Short & Concise) */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                color: 'var(--yellow-sunshine)',
-                letterSpacing: '0.06em',
-                marginBottom: '1.25rem',
-                textTransform: 'uppercase'
-              }}
+          <div className="footer-accordion-section">
+            <button
+              type="button"
+              className="footer-accordion-btn"
+              onClick={() => toggleSection('stages')}
+              aria-expanded={openSections.stages}
             >
-              Academic Stages
-            </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <h4
+                className="footer-heading"
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  color: 'var(--yellow-sunshine)',
+                  letterSpacing: '0.06em',
+                  marginBottom: '1.25rem',
+                  textTransform: 'uppercase'
+                }}
+              >
+                Academic Stages
+              </h4>
+              <ChevronDown
+                size={18}
+                className={`footer-accordion-chevron ${openSections.stages ? 'is-rotated' : ''}`}
+              />
+            </button>
+            <div className={`footer-accordion-panel ${openSections.stages ? 'is-open' : ''}`}>
+              <ul className="footer-stages-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
                 { title: 'Early Years (Pre-Nursery – UKG)', desc: 'Montessori & Sensory Play-Way Discovery' },
                 { title: 'Primary Stage (Classes 1 to 5)', desc: 'Smart Class & Foundational Competencies' },
@@ -161,24 +204,38 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
 
           {/* Col 4: Verified Contact */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                color: 'var(--yellow-sunshine)',
-                letterSpacing: '0.06em',
-                marginBottom: '1.25rem',
-                textTransform: 'uppercase'
-              }}
+          <div className="footer-accordion-section">
+            <button
+              type="button"
+              className="footer-accordion-btn"
+              onClick={() => toggleSection('contact')}
+              aria-expanded={openSections.contact}
             >
-              Campus Desk
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
+              <h4
+                className="footer-heading"
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  color: 'var(--yellow-sunshine)',
+                  letterSpacing: '0.06em',
+                  marginBottom: '1.25rem',
+                  textTransform: 'uppercase'
+                }}
+              >
+                Campus Desk
+              </h4>
+              <ChevronDown
+                size={18}
+                className={`footer-accordion-chevron ${openSections.contact ? 'is-rotated' : ''}`}
+              />
+            </button>
+            <div className={`footer-accordion-panel ${openSections.contact ? 'is-open' : ''}`}>
+              <div className="footer-contact-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
                 <MapPin size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
                 <span style={{ color: 'var(--text-light-muted)', lineHeight: 1.5 }}>
@@ -202,7 +259,7 @@ export const Footer = () => {
                 <Mail size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
                 <a
                   href={`mailto:${schoolInfo.contact.email}`}
-                  style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s' }}
+                  style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s', overflowWrap: 'anywhere' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-light-muted)')}
                 >
@@ -231,11 +288,13 @@ export const Footer = () => {
                 </Link>
               </div>
             </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div
+          className="footer-bottom-bar"
           style={{
             borderTop: '1px solid rgba(242, 202, 82, 0.16)',
             paddingTop: '1.75rem',
@@ -251,7 +310,7 @@ export const Footer = () => {
           <div>
             © {new Date().getFullYear()} Rainbow Innovative Academy. Governed by RIA Educational Trust. All rights reserved.
           </div>
-          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.65rem 1.15rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <Link to="/mandatory-disclosure" style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s' }}>
               Mandatory Disclosure
             </Link>
@@ -268,24 +327,111 @@ export const Footer = () => {
       </div>
 
       <style>{`
+        .footer-accordion-btn {
+          display: block;
+          width: 100%;
+          text-align: left;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: default;
+          pointer-events: none;
+        }
+        .footer-accordion-chevron {
+          display: none;
+        }
+        .footer-accordion-panel {
+          display: block;
+        }
         @media (max-width: 1024px) {
           .footer-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 2.25rem !important;
           }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 767px) {
           .footer-container {
-            padding: 2.75rem 1.15rem 1.5rem !important;
+            padding: 1.75rem 1.15rem 1.25rem !important;
           }
           .footer-grid {
             grid-template-columns: minmax(0, 1fr) !important;
-            gap: 2rem !important;
+            gap: 0.5rem !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .footer-brand-col {
+            max-width: 100% !important;
+            padding-bottom: 0.65rem;
+          }
+          .footer-logo-wrap {
+            margin-bottom: 0.75rem !important;
+          }
+          .footer-logo-box {
+            padding: 0.35rem 0.65rem !important;
+            border-radius: 10px !important;
+          }
+          .footer-logo-img {
+            height: 36px !important;
+          }
+          .footer-brand-desc {
+            font-size: 0.84rem !important;
+            line-height: 1.5 !important;
+            margin-bottom: 0.75rem !important;
+          }
+          .footer-cbse-box {
+            padding: 0.6rem 0.85rem !important;
+            font-size: 0.78rem !important;
+          }
+          .footer-accordion-section {
+            border-top: 1px solid rgba(242, 202, 82, 0.14);
+          }
+          .footer-accordion-btn {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 0.15rem;
+            min-height: 44px;
+            cursor: pointer;
+            pointer-events: auto;
+          }
+          .footer-heading {
+            margin-bottom: 0 !important;
+            font-size: 0.88rem !important;
+          }
+          .footer-accordion-chevron {
+            display: block !important;
+            color: var(--yellow-sunshine);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+          }
+          .footer-accordion-chevron.is-rotated {
+            transform: rotate(180deg);
+          }
+          .footer-accordion-panel {
+            display: none;
+            padding: 0.15rem 0.15rem 0.85rem;
+          }
+          .footer-accordion-panel.is-open {
+            display: block;
+          }
+          .footer-nav-list {
+            gap: 0.5rem !important;
+          }
+          .footer-stages-list {
+            gap: 0.55rem !important;
+          }
+          .footer-contact-list {
+            gap: 0.6rem !important;
+            font-size: 0.84rem !important;
+          }
+          .footer-bottom-bar {
+            padding-top: 1rem !important;
+            gap: 0.6rem !important;
+            font-size: 0.78rem !important;
           }
         }
         @media (max-width: 380px) {
           .footer-container {
-            padding: 2.25rem 0.95rem 1.25rem !important;
+            padding: 1.5rem 0.95rem 1.1rem !important;
           }
         }
       `}</style>

@@ -170,7 +170,7 @@ export const ApplyNow = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{
-              fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
+              fontSize: 'clamp(1.85rem, 4.8vw, 3.8rem)',
               color: 'var(--cream-warm)',
               fontWeight: 800,
               lineHeight: 1.15,
@@ -247,7 +247,7 @@ export const ApplyNow = () => {
                     <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-dark)', margin: '0 0 0.2rem' }}>
                       Email
                     </h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0 }}>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0, overflowWrap: 'anywhere' }}>
                       {schoolInfo.contact.email}
                     </p>
                   </div>
@@ -273,7 +273,7 @@ export const ApplyNow = () => {
                   overflow: 'hidden',
                   border: '1px solid var(--border-light)',
                   boxShadow: 'var(--shadow-sm)',
-                  height: '320px'
+                  height: 'clamp(220px, 45vw, 320px)'
                 }}
               >
                 <iframe

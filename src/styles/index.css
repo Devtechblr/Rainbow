@@ -387,6 +387,22 @@ button {
   white-space: nowrap;
 }
 
+@media (max-width: 600px) {
+  .badge-coral,
+  .badge-lavender,
+  .badge-yellow,
+  .badge-dark-lavender,
+  .badge-dark-coral,
+  .badge-dark-yellow {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.85rem;
+    max-width: 100%;
+  }
+}
+
 /* ==========================================================================
    BUTTONS
    ========================================================================== */
@@ -580,15 +596,18 @@ button {
   position: relative;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
+  .card-cream,
   .card-plum {
-    padding: 1.5rem 1.25rem;
+    border-radius: 18px;
+    padding: 1.25rem 1.15rem;
   }
 }
 
 @media (max-width: 380px) {
+  .card-cream,
   .card-plum {
-    padding: 1.25rem 1rem;
+    padding: 1.1rem 0.95rem;
   }
 }
 
@@ -599,9 +618,12 @@ button {
   .btn-yellow,
   .btn-outline-white,
   .btn-outline-coral {
-    padding: 0.85rem 1.4rem;
-    font-size: 0.92rem;
+    padding: 0.82rem 1.25rem;
+    font-size: 0.9rem;
     max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
   }
 }
 
