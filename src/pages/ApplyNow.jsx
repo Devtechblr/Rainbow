@@ -144,7 +144,7 @@ export const ApplyNow = () => {
       <section
         className="section-plum"
         style={{
-          padding: '4.25rem 0 3.25rem',
+          padding: '6.75rem 0 3.25rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'

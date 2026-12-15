@@ -714,3 +714,111 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE CARD CAROUSEL (< 768px ONLY — Desktop >= 768px Untouched)
+   ========================================================================== */
+.mobile-carousel-controls {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-carousel-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.9rem !important;
+    padding: 0.25rem 1rem 0.75rem;
+    margin: 0 -1rem;
+    align-items: stretch;
+  }
+  .mobile-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-carousel-track > * {
+    flex: 0 0 85% !important;
+    min-width: 85% !important;
+    scroll-snap-align: center;
+    height: auto;
+    align-self: stretch;
+  }
+  @media (min-width: 481px) {
+    .mobile-carousel-track > * {
+      flex: 0 0 70% !important;
+      min-width: 70% !important;
+    }
+  }
+  .mobile-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding: 0 0.25rem;
+  }
+  .mobile-carousel-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid rgba(13, 59, 30, 0.2);
+    color: #0D3B1E;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+  }
+  .mobile-carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .mobile-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+  }
+  .mobile-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 9999px;
+    border: none;
+    background-color: rgba(13, 59, 30, 0.25);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+  .mobile-carousel-dot.is-active {
+    width: 24px;
+    background-color: #C6831B;
+  }
+  .mobile-carousel-counter {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #536857;
+    white-space: nowrap;
+  }
+
+  /* Dark-section theme (e.g. Home Four Pillars) */
+  .mobile-carousel-wrapper.is-dark .mobile-carousel-arrow {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(242, 202, 82, 0.35);
+    color: #FAF9F6;
+  }
+  .mobile-carousel-wrapper.is-dark .mobile-carousel-dot {
+    background-color: rgba(250, 249, 246, 0.3);
+  }
+  .mobile-carousel-wrapper.is-dark .mobile-carousel-dot.is-active {
+    background-color: #C6831B;
+  }
+  .mobile-carousel-wrapper.is-dark .mobile-carousel-counter {
+    color: #D5E1D7;
+  }
+}

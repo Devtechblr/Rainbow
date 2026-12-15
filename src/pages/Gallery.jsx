@@ -488,7 +488,7 @@ export const Gallery = () => {
           background-color: var(--plum-dark);
           color: var(--cream-warm);
           overflow: hidden;
-          padding: clamp(3rem, 5.5vw, 4.5rem) 0;
+          padding: clamp(5.75rem, 8.5vw, 7.25rem) 0 clamp(3rem, 5vw, 4.25rem);
         }
         .gallery-hero-bg {
           position: absolute;

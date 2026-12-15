@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -18,20 +18,33 @@ import {
   Lightbulb,
   BookOpen,
   Quote,
-  ChevronRight
+  ChevronRight,
+  Trophy,
+  Leaf,
+  Star
 } from 'lucide-react';
 import {
   schoolInfo,
   leadership,
   visionMission,
-  verifiedAwards,
   schoolMilestones
 } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
+import MobileCardCarousel from '../components/MobileCardCarousel';
 
 export const AboutUs = () => {
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(schoolMilestones.length - 1);
   const [activePrincipleIndex, setActivePrincipleIndex] = useState(0);
+  const milestonesTrackRef = useRef(null);
+
+  useEffect(() => {
+    const track = milestonesTrackRef.current;
+    if (!track || track.scrollWidth <= track.clientWidth) return;
+    const activeCard = track.children[activeMilestoneIndex];
+    if (!activeCard) return;
+    const targetLeft = activeCard.offsetLeft - (track.clientWidth - activeCard.clientWidth) / 2;
+    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [activeMilestoneIndex]);
 
   // Logo-inspired palette mapping for the 5 milestones
   const rainbowColors = [
@@ -52,7 +65,7 @@ export const AboutUs = () => {
       <section
         className="section-plum"
         style={{
-          padding: '4.5rem 0 3.5rem',
+          padding: '7rem 0 3.5rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -370,10 +383,11 @@ export const AboutUs = () => {
             </div>
 
             {/* Extended 5-Column Milestone Selector Track */}
-            <div className="grid-5col about-milestones-grid">
+            <div ref={milestonesTrackRef} className="grid-5col about-milestones-grid">
               {schoolMilestones.map((m, idx) => {
                 const isActive = activeMilestoneIndex === idx;
-                const rainbowColor = rainbowColors[idx % rainbowColors.length];
+                const activeGold = '#D99B26';
+                const activeGoldGlow = 'rgba(217, 155, 38, 0.35)';
                 return (
                   <button
                     key={idx}
@@ -382,14 +396,15 @@ export const AboutUs = () => {
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'center',
+                      justifyContent: 'center',
                       padding: '1.25rem 1rem',
                       borderRadius: '18px',
                       backgroundColor: isActive ? 'var(--plum-deep)' : '#FFFFFF',
                       color: isActive ? '#FFFFFF' : 'var(--text-dark)',
                       border: '2px solid',
-                      borderColor: isActive ? rainbowColor.hex : 'var(--border-light)',
+                      borderColor: isActive ? activeGold : 'var(--border-light)',
                       boxShadow: isActive
-                        ? `0 12px 28px ${rainbowColor.glow}`
+                        ? `0 12px 28px ${activeGoldGlow}`
                         : 'var(--shadow-xs)',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
@@ -397,14 +412,14 @@ export const AboutUs = () => {
                       overflow: 'hidden'
                     }}
                   >
-                    {/* Top Rainbow Pill Indicator */}
+                    {/* Top Gold Indicator */}
                     <div
                       style={{
                         width: '12px',
                         height: '12px',
                         borderRadius: '50%',
-                        backgroundColor: rainbowColor.hex,
-                        boxShadow: `0 0 10px ${rainbowColor.hex}`,
+                        backgroundColor: activeGold,
+                        boxShadow: `0 0 10px ${activeGold}`,
                         marginBottom: '0.65rem'
                       }}
                     />
@@ -424,7 +439,7 @@ export const AboutUs = () => {
                       style={{
                         fontSize: '0.8rem',
                         fontWeight: 700,
-                        color: isActive ? rainbowColor.hex : 'var(--text-muted)',
+                        color: isActive ? activeGold : 'var(--text-muted)',
                         textAlign: 'center',
                         lineHeight: 1.3,
                         marginTop: '0.25rem'
@@ -442,7 +457,7 @@ export const AboutUs = () => {
                           left: 0,
                           right: 0,
                           height: '4px',
-                          backgroundColor: rainbowColor.hex
+                          backgroundColor: activeGold
                         }}
                       />
                     )}
@@ -564,36 +579,40 @@ export const AboutUs = () => {
                     </div>
 
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
-                      <button
-                        onClick={() => setActiveMilestoneIndex((prev) => (prev > 0 ? prev - 1 : schoolMilestones.length - 1))}
-                        style={{
-                          padding: '0.45rem 1rem',
-                          borderRadius: '8px',
-                          backgroundColor: '#FFFFFF',
-                          border: '1px solid var(--border-medium)',
-                          color: 'var(--text-dark)',
-                          fontSize: '0.82rem',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        Previous
-                      </button>
-                      <button
-                        onClick={() => setActiveMilestoneIndex((prev) => (prev < schoolMilestones.length - 1 ? prev + 1 : 0))}
-                        style={{
-                          padding: '0.45rem 1rem',
-                          borderRadius: '8px',
-                          backgroundColor: 'var(--plum-deep)',
-                          border: 'none',
-                          color: '#FFFFFF',
-                          fontSize: '0.82rem',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        Next Milestone
-                      </button>
+                      {activeMilestoneIndex > 0 && (
+                        <button
+                          onClick={() => setActiveMilestoneIndex((prev) => prev - 1)}
+                          style={{
+                            padding: '0.45rem 1rem',
+                            borderRadius: '8px',
+                            backgroundColor: '#FFFFFF',
+                            border: '1px solid var(--border-medium)',
+                            color: 'var(--text-dark)',
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Previous
+                        </button>
+                      )}
+                      {activeMilestoneIndex < schoolMilestones.length - 1 && (
+                        <button
+                          onClick={() => setActiveMilestoneIndex((prev) => prev + 1)}
+                          style={{
+                            padding: '0.45rem 1rem',
+                            borderRadius: '8px',
+                            backgroundColor: 'var(--plum-deep)',
+                            border: 'none',
+                            color: '#FFFFFF',
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Next Milestone
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1053,9 +1072,18 @@ export const AboutUs = () => {
       </section>
 
       {/* ==========================================================================
-          6. VERIFIED AWARDS & RECOGNITION (Wide 3-Column Editorial Grid, Subtle Green Tint)
+          6. VERIFIED AWARDS & RECOGNITION (Deep Forest Green & Warm Gold 3x2 Grid)
           ========================================================================== */}
-      <section className="section-padding section-sage">
+      <section
+        className="section-padding"
+        style={{
+          backgroundColor: '#FAF9F6',
+          backgroundImage:
+            'linear-gradient(to right, rgba(13, 59, 30, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(13, 59, 30, 0.04) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+          position: 'relative'
+        }}
+      >
         <div className="container">
           <SectionHeader
             badge="ACHIEVEMENTS"
@@ -1064,49 +1092,178 @@ export const AboutUs = () => {
             subtitle="Genuine honors recognizing our pedagogical commitments and community contributions."
           />
 
-          <div className="grid-3col about-awards-grid">
-            {verifiedAwards.map((award, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ y: -6 }}
-                className="card-cream"
-                style={{
-                  padding: '2rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  borderTop: '4px solid var(--coral-vibrant)'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <Award size={28} color="var(--coral-vibrant)" />
-                  <span
+          <MobileCardCarousel
+            className="grid-3col about-awards-grid"
+            label="Institutional Accolades"
+          >
+            {[
+              {
+                tag: 'ACADEMIC EXCELLENCE',
+                title: 'Best School in Academic Excellence 2024',
+                description: 'Recognized for outstanding scholastic standards and learning outcomes.',
+                badgeYear: '2024',
+                icon: Award
+              },
+              {
+                tag: 'CERTIFICATION',
+                title: 'ISO 9001:2015 Certified Institution',
+                description: 'Setting international benchmarks in educational quality management.',
+                icon: ShieldCheck
+              },
+              {
+                tag: 'TECHNOLOGY & INNOVATION',
+                title: 'Digital School & Smart Learning Award',
+                description: 'Honored for pioneering digital classroom integration and smart learning.',
+                icon: Trophy
+              },
+              {
+                tag: 'HOLISTIC DEVELOPMENT',
+                title: 'Outstanding Co-Curricular Programs',
+                description: 'Acclaimed for comprehensive arts, sports, and leadership initiatives.',
+                icon: Star
+              },
+              {
+                tag: 'ENVIRONMENTAL LEADERSHIP',
+                title: 'Green School Eco-Initiative',
+                description: 'Awarded for campus sustainability, conservation, and eco-awareness.',
+                icon: Leaf
+              },
+              {
+                tag: 'SOCIAL IMPACT',
+                title: 'Community Outreach & Service Honor',
+                description: 'Lauded for civic engagement, community partnerships, and service.',
+                icon: Heart
+              }
+            ].map((accolade, i) => {
+              const IconComp = accolade.icon;
+              return (
+                <motion.div
+                  key={i}
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="accolade-card"
+                  style={{
+                    backgroundColor: '#0D3B1E',
+                    backgroundImage:
+                      'radial-gradient(circle at 92% 12%, rgba(198, 131, 27, 0.18) 0%, transparent 48%), radial-gradient(circle at 8% 92%, rgba(242, 202, 82, 0.1) 0%, transparent 45%)',
+                    borderRadius: '16px',
+                    padding: '1.85rem',
+                    border: '1px solid rgba(198, 131, 27, 0.62)',
+                    boxShadow: '0 14px 32px rgba(13, 59, 30, 0.18), 0 4px 14px rgba(198, 131, 27, 0.16)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                >
+                  {/* Subtle Organic Geometric Pattern Overlay */}
+                  <div
+                    aria-hidden="true"
                     style={{
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      color: 'var(--plum-deep)',
-                      backgroundColor: 'var(--cream-warm)',
-                      padding: '0.2rem 0.65rem',
-                      borderRadius: '50px'
+                      position: 'absolute',
+                      right: '-24px',
+                      bottom: '-24px',
+                      width: '120px',
+                      height: '120px',
+                      borderRadius: '50%',
+                      border: '1px solid rgba(242, 202, 82, 0.12)',
+                      boxShadow: 'inset 0 0 0 14px rgba(198, 131, 27, 0.05)',
+                      pointerEvents: 'none'
+                    }}
+                  />
+
+                  {/* Card Header: Tag Pill Left + Gold Medal/Badge Icon Right */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      marginBottom: '1.25rem',
+                      position: 'relative',
+                      zIndex: 1
                     }}
                   >
-                    {award.year}
-                  </span>
-                </div>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.07em',
+                        textTransform: 'uppercase',
+                        color: '#FFFFFF',
+                        backgroundColor: 'rgba(198, 131, 27, 0.28)',
+                        border: '1px solid rgba(242, 202, 82, 0.38)',
+                        padding: '0.28rem 0.7rem',
+                        borderRadius: '9999px'
+                      }}
+                    >
+                      {accolade.tag}
+                    </span>
 
-                <h4 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '0.4rem' }}>
-                  {award.title}
-                </h4>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: accolade.badgeYear ? '0.35rem 0.65rem' : '0.45rem',
+                        borderRadius: '9999px',
+                        backgroundColor: 'rgba(242, 202, 82, 0.14)',
+                        border: '1px solid rgba(242, 202, 82, 0.45)',
+                        color: '#F2CA52',
+                        flexShrink: 0
+                      }}
+                    >
+                      <IconComp size={20} color="#F2CA52" />
+                      {accolade.badgeYear && (
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-heading)',
+                            fontSize: '0.72rem',
+                            fontWeight: 800,
+                            color: '#F7DB7A',
+                            letterSpacing: '0.03em'
+                          }}
+                        >
+                          {accolade.badgeYear}
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
-                <div style={{ fontSize: '0.85rem', color: 'var(--coral-vibrant)', fontWeight: 600, marginBottom: '0.65rem' }}>
-                  {award.body}
-                </div>
+                  {/* Title */}
+                  <h4
+                    style={{
+                      fontSize: '1.2rem',
+                      fontWeight: 700,
+                      color: '#FFFFFF',
+                      lineHeight: 1.32,
+                      marginBottom: '0.65rem',
+                      position: 'relative',
+                      zIndex: 1
+                    }}
+                  >
+                    {accolade.title}
+                  </h4>
 
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: 1.6, margin: 0, marginTop: 'auto' }}>
-                  {award.significance}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+                  {/* Concise Pale Gold / Cream Description */}
+                  <p
+                    style={{
+                      fontSize: '0.9rem',
+                      color: '#E6DEC8',
+                      lineHeight: 1.6,
+                      margin: 0,
+                      marginTop: 'auto',
+                      position: 'relative',
+                      zIndex: 1
+                    }}
+                  >
+                    {accolade.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </MobileCardCarousel>
         </div>
       </section>
 
@@ -1163,11 +1320,13 @@ export const AboutUs = () => {
             display: none;
           }
           .about-milestones-grid button {
-            flex: 0 0 auto;
-            min-width: 132px;
-            padding: 0.85rem 0.9rem !important;
-            border-radius: 14px !important;
-            scroll-snap-align: start;
+            flex: 0 0 215px;
+            width: 215px;
+            min-height: 112px;
+            justify-content: center;
+            padding: 0.9rem 0.85rem !important;
+            border-radius: 16px !important;
+            scroll-snap-align: center;
           }
           .about-principles-track {
             flex-direction: row !important;
@@ -1194,8 +1353,10 @@ export const AboutUs = () => {
             height: 270px !important;
             border-radius: 16px !important;
           }
-          .about-awards-grid {
-            gap: 1rem !important;
+          .accolade-card {
+            min-height: 210px;
+            padding: 1.35rem !important;
+            border-radius: 16px !important;
           }
         }
       `}</style>

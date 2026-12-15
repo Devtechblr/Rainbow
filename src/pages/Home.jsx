@@ -12,20 +12,14 @@ import {
   MapPin,
   Calendar,
   CheckCircle2,
-  ShieldCheck,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  Compass
+  ShieldCheck
 } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
+import MobileCardCarousel from '../components/MobileCardCarousel';
 
 export const Home = () => {
   const [activeZone, setActiveZone] = useState('academic');
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
   // Guarantee mobile autoplay compliance and responsive playback
@@ -38,33 +32,12 @@ export const Home = () => {
       video.setAttribute('webkit-playsinline', 'true');
       const promise = video.play();
       if (promise !== undefined) {
-        promise
-          .then(() => setIsPlaying(true))
-          .catch(() => {
-            // Autoplay blocked by mobile battery/data saver policy
-            setIsPlaying(false);
-          });
+        promise.catch(() => {
+          // Autoplay blocked by mobile battery/data saver policy
+        });
       }
     }
   }, []);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
 
   const campusZones = [
     {
@@ -168,14 +141,14 @@ export const Home = () => {
         className="hero-section"
         style={{
           position: 'relative',
-          minHeight: '82vh',
+          minHeight: 'calc(100vh - 38px)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: 'var(--plum-deep)',
           color: 'var(--cream-warm)',
-          padding: '4.5rem 0 3.75rem',
+          padding: '6.5rem 0 3.75rem',
           overflow: 'hidden'
         }}
       >
@@ -212,94 +185,44 @@ export const Home = () => {
             <div className="ambient-glow-coral" style={{ top: '-100px', right: '-100px', zIndex: 1 }} />
             <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px', zIndex: 1 }} />
           </div>
-
-          {/* Video Interactive Controls & Overlay Info */}
-          <div className="hero-video-controls">
-            <span className="hero-video-badge">
-              <span className="pulse-dot" />
-              Aerial Campus Tour
-            </span>
-
-            <div style={{ display: 'flex', gap: '0.45rem' }}>
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                className="hero-video-btn"
-              >
-                {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-              </button>
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                className="hero-video-btn"
-              >
-                {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-              </button>
-            </div>
-          </div>
         </div>
+
+        {/* Soft Radial Contrast Vignette behind Center Hero Text */}
+        <div className="hero-center-vignette" aria-hidden="true" />
 
         {/* Hero Top Content Layer */}
         <div className="container hero-top-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '1040px' }}>
-          {/* Top Admissions Badge (Affiliation strictly kept in top info bar) */}
+          {/* Refined Frosted Glass Admissions Pill Badge */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             style={{ marginBottom: '1.25rem', display: 'inline-block' }}
           >
-            <span className="badge-dark-yellow">
-              <Sparkles size={14} color="var(--yellow-sunshine)" />
+            <span className="hero-admissions-pill">
+              <Sparkles size={13} color="#F3C669" style={{ flexShrink: 0 }} />
               <span>Admissions Open for Session 2026–2027 · Bengaluru</span>
+              <Sparkles size={13} color="#F3C669" style={{ flexShrink: 0 }} />
             </span>
           </motion.div>
 
-          {/* Animated Oversized Headline */}
+          {/* Editorial Serif + Metallic Gold Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="hero-headline"
-            style={{
-              fontSize: 'clamp(2.1rem, 5.2vw, 4.2rem)',
-              fontWeight: 800,
-              color: 'var(--cream-warm)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.03em',
-              marginBottom: '1.25rem',
-              textShadow: '0 4px 30px rgba(0, 0, 0, 0.5)'
-            }}
           >
-            Igniting Curiosity.{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #F7DB7A 0%, #E5A429 55%, #C47D14 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                display: 'inline-block'
-              }}
-            >
-              Inspiring Character.
-            </span>
+            <span className="hero-headline-line1">Igniting Curiosity.</span>
+            <span className="hero-headline-line2">Inspiring Character.</span>
           </motion.h1>
 
-          {/* Concise Supporting Statement */}
+          {/* Clean Sans-Serif Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="hero-subtext"
-            style={{
-              fontSize: 'clamp(0.98rem, 1.4vw, 1.2rem)',
-              color: 'var(--text-light-muted)',
-              lineHeight: 1.65,
-              marginBottom: '2rem',
-              maxWidth: '680px',
-              margin: '0 auto 2rem',
-              fontWeight: 400
-            }}
           >
             A premier CBSE day school in Konadasapura, Bengaluru. Bridging rigorous academic excellence with hands-on discovery from Nursery to Class 10.
           </motion.p>
@@ -308,7 +231,7 @@ export const Home = () => {
         {/* Hero Bottom Content Layer */}
         <div className="container hero-bottom-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
 
-          {/* Primary Action Buttons */}
+          {/* Upgraded CTA Button Pair */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -320,74 +243,58 @@ export const Home = () => {
               justifyContent: 'center',
               gap: '1rem',
               flexWrap: 'wrap',
-              marginBottom: '2.5rem'
+              marginBottom: '1rem'
             }}
           >
-            <Link
-              to="/apply"
-              className="btn-coral"
-              style={{
-                padding: '0.9rem 2.2rem',
-                fontSize: '1rem',
-                gap: '0.65rem'
-              }}
-            >
+            <Link to="/apply" className="hero-cta-primary">
               <GraduationCap size={19} />
               <span>Apply for Admission 2026–27</span>
             </Link>
 
-            <Link
-              to="/gallery"
-              className="btn-outline-white"
-              style={{
-                padding: '0.9rem 1.85rem',
-                fontSize: '1rem',
-                gap: '0.65rem'
-              }}
-            >
+            <Link to="/gallery" className="hero-cta-secondary">
               <span>Explore Campus Life</span>
               <ArrowRight size={17} />
             </Link>
           </motion.div>
-
-          {/* Quick Metrics Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="hero-metrics-strip"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem',
-              backgroundColor: 'rgba(6, 34, 11, 0.80)',
-              backdropFilter: 'blur(16px)',
-              padding: '1.25rem 1.5rem',
-              borderRadius: '20px',
-              border: '1px solid rgba(242, 202, 82, 0.25)',
-              boxShadow: 'var(--shadow-plum)'
-            }}
-          >
-            {[
-              { label: 'Campus Area', val: '4,000+ Sq. M', sub: 'Lush Green Grounds' },
-              { label: 'Faculty Ratio', val: '1:25 Optimal', sub: 'Individual Attention' },
-              { label: 'Curriculum', val: 'Nursery to 10', sub: 'CBSE Secondary' },
-              { label: 'Infrastructure', val: '100% Digital', sub: 'Smart Touchscreens' }
-            ].map((stat, i) => (
-              <div key={i} style={{ textAlign: 'center', padding: '0.4rem' }}>
-                <div style={{ color: 'var(--yellow-sunshine)', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
-                  {stat.label}
-                </div>
-                <div style={{ color: '#FFFFFF', fontSize: '1.22rem', fontWeight: 800, margin: '0.15rem 0' }}>
-                  {stat.val}
-                </div>
-                <div style={{ color: 'var(--text-light-muted)', fontSize: '0.74rem' }}>
-                  {stat.sub}
-                </div>
-              </div>
-            ))}
-          </motion.div>
         </div>
+
+        {/* Option 4: Bottom-Left Anchor Strip + Bottom-Right Scroll Cue */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.4 }}
+          className="hero-bottom-anchor"
+        >
+          <div className="container hero-bottom-anchor-inner">
+            <div className="hero-bottom-stats">
+              {[
+                { val: '4,000+ Sq. M', label: 'Campus' },
+                { val: '1:25', label: 'Ratio' },
+                { val: 'Nursery–10', label: 'CBSE' },
+                { val: '100%', label: 'Smart' }
+              ].map((stat, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="hero-anchor-dot" aria-hidden="true" />}
+                  <span className="hero-anchor-stat">
+                    <strong>{stat.val}</strong> {stat.label}
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('campus-ecosystem');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="hero-scroll-cue"
+            >
+              <span>Scroll to explore</span>
+              <span className="hero-scroll-arrow" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </motion.div>
       </section>
 
       {/* ==========================================================================
@@ -395,7 +302,7 @@ export const Home = () => {
           (Creative redesign: Building photo removed to prevent repetition with
            the drone video; replaced with a dynamic, interactive Campus Navigator)
           ========================================================================== */}
-      <section className="section-padding section-cream" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section id="campus-ecosystem" className="section-padding section-cream" style={{ position: 'relative', overflow: 'hidden' }}>
         <div className="container">
           <SectionHeader
             badge="4,000+ SQ. METERS OF EXCELLENCE"
@@ -717,7 +624,11 @@ export const Home = () => {
             subtitle="Academic rigor balanced with hands-on technological fluencies, sports conditioning, and creative expression."
           />
 
-          <div className="grid-4col four-pillars-grid">
+          <MobileCardCarousel
+            className="grid-4col four-pillars-grid"
+            label="Campus Pillars"
+            theme="dark"
+          >
             {[
               {
                 num: '01',
@@ -853,7 +764,7 @@ export const Home = () => {
                 </motion.div>
               );
             })}
-          </div>
+          </MobileCardCarousel>
         </div>
       </section>
 
@@ -973,6 +884,185 @@ export const Home = () => {
 
       {/* Responsive Video & Hero Layout CSS */}
       <style>{`
+        /* Center Hero Typography, Vignette, Badge & CTA Redesign */
+        .hero-center-vignette {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            ellipse at center,
+            rgba(7, 31, 16, 0.65) 0%,
+            rgba(7, 31, 16, 0.25) 60%,
+            transparent 100%
+          );
+          z-index: 1;
+          pointer-events: none;
+        }
+        .hero-admissions-pill {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.55rem;
+          background: rgba(13, 59, 30, 0.65);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(198, 131, 27, 0.5);
+          color: #F7DB7A;
+          padding: 0.42rem 1.1rem;
+          border-radius: 9999px;
+          font-family: var(--font-heading);
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.09em;
+          text-transform: uppercase;
+          line-height: 1.3;
+          max-width: 100%;
+        }
+        .hero-headline {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(2.35rem, 5.2vw, 4.15rem);
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+          margin: 0 0 1rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .hero-headline-line1 {
+          font-style: italic;
+          font-weight: 600;
+          color: #FFFFFF;
+          text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+        .hero-headline-line2 {
+          font-style: normal;
+          font-weight: 700;
+          background: linear-gradient(90deg, #F5C76B 0%, #D69628 50%, #F5C76B 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.38));
+        }
+        .hero-subtext {
+          font-family: var(--font-body);
+          font-size: clamp(0.96rem, 1.3vw, 1.125rem);
+          color: rgba(255, 255, 255, 0.9);
+          line-height: 1.65;
+          max-width: 672px;
+          margin: 1rem auto 1.85rem;
+          font-weight: 400;
+        }
+        .hero-cta-primary {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.65rem;
+          padding: 0.9rem 2rem;
+          border-radius: 9999px;
+          background-color: #C6831B;
+          border: 1px solid #C6831B;
+          color: #FFFFFF;
+          font-family: var(--font-heading);
+          font-size: 0.98rem;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 10px 28px rgba(198, 131, 27, 0.45);
+          transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .hero-cta-primary:hover {
+          background-color: #B07214;
+          border-color: #B07214;
+          transform: translateY(-2px);
+          box-shadow: 0 14px 34px rgba(198, 131, 27, 0.55);
+        }
+        .hero-cta-secondary {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.65rem;
+          padding: 0.9rem 1.85rem;
+          border-radius: 9999px;
+          background-color: rgba(255, 255, 255, 0.12);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          color: #FFFFFF;
+          font-family: var(--font-heading);
+          font-size: 0.98rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+        }
+        .hero-cta-secondary:hover {
+          background-color: rgba(255, 255, 255, 0.2);
+          border-color: rgba(255, 255, 255, 0.55);
+          transform: translateY(-2px);
+        }
+
+        /* Option 4: Bottom-Left Anchor Strip + Bottom-Right Scroll Cue */
+        .hero-bottom-anchor {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 3;
+          padding: 2.5rem 0 1.45rem;
+          background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.25) 55%,
+            transparent 100%
+          );
+        }
+        .hero-bottom-anchor-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+        .hero-bottom-stats {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem 1rem;
+          font-size: 0.85rem;
+          color: rgba(255, 255, 255, 0.78);
+        }
+        .hero-anchor-stat strong {
+          color: #FFFFFF;
+          font-weight: 600;
+        }
+        .hero-anchor-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: #C6831B;
+          flex-shrink: 0;
+        }
+        .hero-scroll-cue {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          background: none;
+          border: none;
+          padding: 0.25rem 0;
+          color: rgba(255, 255, 255, 0.82);
+          font-size: 0.8rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+        .hero-scroll-cue:hover {
+          color: #FFFFFF;
+        }
+        .hero-scroll-arrow {
+          display: inline-block;
+          animation: heroScrollFloat 1.8s ease-in-out infinite;
+        }
+        @keyframes heroScrollFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(3px); }
+        }
+
         /* Desktop styles: Video acts as centered full-width edge-to-edge backdrop */
         @media (min-width: 769px) {
           .hero-desktop-video-backdrop {
@@ -1004,20 +1094,6 @@ export const Home = () => {
             object-position: center;
             z-index: 0;
           }
-          .hero-video-controls {
-            position: absolute;
-            bottom: 24px;
-            right: 28px;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: rgba(10, 54, 18, 0.78);
-            backdrop-filter: blur(8px);
-            padding: 0.4rem 0.75rem;
-            border-radius: 50px;
-            border: 1px solid rgba(242, 202, 82, 0.3);
-          }
         }
 
         /* Mobile & Tablet styles: Full-bleed background video matching desktop */
@@ -1032,8 +1108,10 @@ export const Home = () => {
             pointer-events: none;
           }
           .hero-section {
-            padding: 3rem 0 4.75rem !important;
-            min-height: auto !important;
+            padding: 2.25rem 0 1.75rem !important;
+            min-height: calc(100vh - 102px) !important;
+            min-height: calc(100svh - 102px) !important;
+            justify-content: center !important;
           }
           .hero-headline {
             font-size: 2rem !important;
@@ -1068,33 +1146,28 @@ export const Home = () => {
             z-index: 0;
             display: block;
           }
-          .hero-video-controls {
-            position: absolute;
-            bottom: 14px;
-            left: 16px;
-            right: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 5;
-            pointer-events: auto;
-          }
           .hero-buttons-wrapper {
             margin-bottom: 1.75rem !important;
           }
-          .hero-metrics-strip {
-            padding: 1rem !important;
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 0.75rem !important;
+          .hero-bottom-anchor {
+            position: relative;
+            padding: 1.25rem 0 0;
+            background: none;
+          }
+          .hero-bottom-anchor-inner {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
+          }
+          .hero-bottom-stats {
+            justify-content: center;
+            gap: 0.4rem 0.75rem;
+            font-size: 0.76rem;
           }
         }
 
         @media (max-width: 767px) {
-          .hero-metrics-strip {
-            padding: 0.75rem !important;
-            border-radius: 16px !important;
-            gap: 0.5rem !important;
-          }
           .campus-zone-tabs {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 0.65rem !important;
@@ -1130,6 +1203,10 @@ export const Home = () => {
         }
 
         @media (max-width: 480px) {
+          .hero-section {
+            min-height: calc(100vh - 96px) !important;
+            min-height: calc(100svh - 96px) !important;
+          }
           .hero-headline {
             font-size: 1.75rem !important;
           }
@@ -1142,56 +1219,8 @@ export const Home = () => {
             text-align: center;
             justify-content: center;
           }
-          .hero-metrics-strip {
-            grid-template-columns: repeat(2, 1fr) !important;
-          }
         }
 
-        /* Video controls styling */
-        .hero-video-btn {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          background: rgba(10, 54, 18, 0.88);
-          color: #FFFFFF;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 1px solid rgba(242, 202, 82, 0.35);
-          transition: all 0.2s;
-          cursor: pointer;
-        }
-        .hero-video-btn:hover {
-          background: var(--coral-vibrant);
-          color: #FFFFFF;
-        }
-        .hero-video-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          background: rgba(10, 54, 18, 0.88);
-          color: var(--yellow-sunshine);
-          border: 1px solid rgba(242, 202, 82, 0.35);
-          font-size: 0.72rem;
-          font-weight: 700;
-          padding: 0.25rem 0.65rem;
-          border-radius: 50px;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-          backdrop-filter: blur(6px);
-        }
-        .pulse-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background-color: var(--coral-vibrant);
-          display: inline-block;
-          animation: pulseAnim 1.6s infinite;
-        }
-        @keyframes pulseAnim {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.4; transform: scale(0.85); }
-        }
       `}</style>
     </div>
   );

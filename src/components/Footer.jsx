@@ -1,437 +1,341 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronRight, ChevronDown, GraduationCap } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 
+const footerLinksCol1 = [
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about' },
+  { name: 'Admissions', path: '/admissions' },
+  { name: 'Campus Life', path: '/campus-life' }
+];
+
+const footerLinksCol2 = [
+  { name: 'Mandatory Disclosure', path: '/mandatory-disclosure' },
+  { name: 'Apply Now', path: '/apply' },
+  { name: 'Enquiry & Visit', path: '/contact' },
+  { name: 'Gallery', path: '/gallery' }
+];
+
 export const Footer = () => {
-  const [openSections, setOpenSections] = useState({
-    navigation: false,
-    stages: false,
-    contact: true
-  });
-
-  const toggleSection = (key) => {
-    setOpenSections((prev) => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
-  };
-
   return (
-    <footer
-      style={{
-        backgroundColor: 'var(--plum-deep)',
-        color: 'var(--cream-warm)',
-        position: 'relative',
-        overflow: 'hidden',
-        borderTop: '1px solid rgba(242, 202, 82, 0.18)'
-      }}
-    >
-      {/* Brand Accent Line */}
-      <div className="brand-palette-line" />
-
-      {/* Main Footer Container */}
-      <div className="container footer-container" style={{ padding: '3.5rem 0 1.75rem' }}>
-        <div
-          className="footer-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(260px, 1.35fr) minmax(175px, 0.9fr) minmax(215px, 1.05fr) minmax(240px, 1.15fr)',
-            gap: 'clamp(1.75rem, 3vw, 3.25rem)',
-            marginBottom: '2.5rem',
-            alignItems: 'start'
-          }}
-        >
-          {/* Col 1: Complete Official Logo & School Heritage */}
-          <div className="footer-brand-col" style={{ maxWidth: '430px' }}>
-            <div className="footer-logo-wrap" style={{ marginBottom: '1.25rem' }}>
-              <Link to="/" style={{ display: 'inline-block' }}>
-                <div
-                  className="footer-logo-box"
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    padding: '0.5rem 0.85rem',
-                    borderRadius: '12px',
-                    display: 'inline-block',
-                    boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3)'
-                  }}
-                >
+    <footer className="ria-footer">
+      <div className="container ria-footer-container">
+        <div className="ria-footer-split">
+          {/* Left Side: Brand Identity Row + 2-Column Compact Link Grid */}
+          <div className="ria-footer-left">
+            <div className="ria-footer-brand">
+              <Link to="/" className="ria-footer-logo-link" aria-label="Rainbow Innovative Academy">
+                <div className="ria-footer-logo-badge">
                   <img
                     src="/images/school/official-ria-logo.jpg"
                     alt="Rainbow Innovative Academy"
-                    className="footer-logo-img"
-                    style={{
-                      height: '46px',
-                      width: 'auto',
-                      maxWidth: '220px',
-                      objectFit: 'contain',
-                      display: 'block'
-                    }}
+                    className="ria-footer-logo-img"
                   />
                 </div>
               </Link>
-            </div>
-
-            <p className="footer-brand-desc" style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.65, marginBottom: '1.25rem' }}>
-              A premier CBSE-affiliated co-educational day school in Konadasapura, Bengaluru. Nurturing academic excellence, creative discovery, and ethical leadership from Early Years through Class 10.
-            </p>
-
-            <div
-              className="footer-cbse-box"
-              style={{
-                padding: '0.85rem 1.15rem',
-                backgroundColor: 'rgba(242, 202, 82, 0.1)',
-                border: '1px solid rgba(242, 202, 82, 0.28)',
-                borderRadius: '12px',
-                fontSize: '0.82rem',
-                color: 'var(--cream-warm)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', color: 'var(--yellow-sunshine)', fontWeight: 700 }}>
-                <ShieldCheck size={16} />
-                <span>CBSE Affiliated Institution</span>
-              </div>
-              <div style={{ color: 'var(--text-light-muted)' }}>
-                Affiliation No: <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{schoolInfo.affiliation.affiliationNo}</span> · School Code: <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{schoolInfo.affiliation.schoolCode}</span>
+              <div className="ria-footer-brand-text">
+                <div className="ria-footer-brand-name">Rainbow Innovative Academy</div>
+                <div className="ria-footer-brand-sub">
+                  Co-educational CBSE Day School (Nursery to Class 10) · Affiliation No.{' '}
+                  {schoolInfo.affiliation.affiliationNo} · Code: {schoolInfo.affiliation.schoolCode}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Col 2: Institutional Navigation */}
-          <div className="footer-accordion-section">
-            <button
-              type="button"
-              className="footer-accordion-btn"
-              onClick={() => toggleSection('navigation')}
-              aria-expanded={openSections.navigation}
-            >
-              <h4
-                className="footer-heading"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '0.95rem',
-                  fontWeight: 700,
-                  color: 'var(--yellow-sunshine)',
-                  letterSpacing: '0.06em',
-                  marginBottom: '1.25rem',
-                  textTransform: 'uppercase'
-                }}
-              >
-                Navigation
-              </h4>
-              <ChevronDown
-                size={18}
-                className={`footer-accordion-chevron ${openSections.navigation ? 'is-rotated' : ''}`}
-              />
-            </button>
-            <div className={`footer-accordion-panel ${openSections.navigation ? 'is-open' : ''}`}>
-              <ul className="footer-nav-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              {[
-                { name: 'Home', path: '/' },
-                { name: 'About Us & Heritage', path: '/about' },
-                { name: 'Mandatory Disclosure (CBSE)', path: '/mandatory-disclosure' },
-                { name: 'Campus Life & Gallery', path: '/gallery' },
-                { name: 'Admissions 2026–27', path: '/admissions' },
-                { name: 'Apply Now & Enquiry', path: '/apply' }
-              ].map((item) => (
-                <li key={item.path}>
-                  <Link
-                    to={item.path}
-                    style={{
-                      color: 'var(--text-light-muted)',
-                      fontSize: '0.9rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = 'var(--yellow-sunshine)';
-                      e.currentTarget.style.transform = 'translateX(4px)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = 'var(--text-light-muted)';
-                      e.currentTarget.style.transform = 'translateX(0)';
-                    }}
-                  >
-                    <ChevronRight size={14} color="var(--yellow-sunshine)" />
-                    <span>{item.name}</span>
+            <nav className="ria-footer-links-grid" aria-label="Footer Navigation">
+              <div className="ria-footer-links-col">
+                {footerLinksCol1.map((item) => (
+                  <Link key={item.name} to={item.path} className="ria-footer-link">
+                    {item.name}
                   </Link>
-                </li>
-              ))}
-            </ul>
-            </div>
+                ))}
+              </div>
+              <div className="ria-footer-links-col">
+                {footerLinksCol2.map((item) => (
+                  <Link key={item.name} to={item.path} className="ria-footer-link">
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            </nav>
           </div>
 
-          {/* Col 3: Academic Stages (Short & Concise) */}
-          <div className="footer-accordion-section">
-            <button
-              type="button"
-              className="footer-accordion-btn"
-              onClick={() => toggleSection('stages')}
-              aria-expanded={openSections.stages}
-            >
-              <h4
-                className="footer-heading"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '0.95rem',
-                  fontWeight: 700,
-                  color: 'var(--yellow-sunshine)',
-                  letterSpacing: '0.06em',
-                  marginBottom: '1.25rem',
-                  textTransform: 'uppercase'
-                }}
-              >
-                Academic Stages
-              </h4>
-              <ChevronDown
-                size={18}
-                className={`footer-accordion-chevron ${openSections.stages ? 'is-rotated' : ''}`}
-              />
-            </button>
-            <div className={`footer-accordion-panel ${openSections.stages ? 'is-open' : ''}`}>
-              <ul className="footer-stages-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {[
-                { title: 'Early Years (Pre-Nursery – UKG)', desc: 'Montessori & Sensory Play-Way Discovery' },
-                { title: 'Primary Stage (Classes 1 to 5)', desc: 'Smart Class & Foundational Competencies' },
-                { title: 'Middle Stage (Classes 6 to 8)', desc: 'Disciplinary STEM Labs, Coding & Olympiad' },
-                { title: 'Secondary Stage (Classes 9 & 10)', desc: 'Rigorous CBSE Board Preparation' }
-              ].map((stage, i) => (
-                <li key={i} style={{ fontSize: '0.88rem' }}>
-                  <div style={{ color: '#FFFFFF', fontWeight: 600 }}>{stage.title}</div>
-                  <div style={{ color: 'var(--text-light-muted)', fontSize: '0.8rem' }}>{stage.desc}</div>
-                </li>
-              ))}
-            </ul>
-            </div>
-          </div>
-
-          {/* Col 4: Verified Contact */}
-          <div className="footer-accordion-section">
-            <button
-              type="button"
-              className="footer-accordion-btn"
-              onClick={() => toggleSection('contact')}
-              aria-expanded={openSections.contact}
-            >
-              <h4
-                className="footer-heading"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '0.95rem',
-                  fontWeight: 700,
-                  color: 'var(--yellow-sunshine)',
-                  letterSpacing: '0.06em',
-                  marginBottom: '1.25rem',
-                  textTransform: 'uppercase'
-                }}
-              >
-                Campus Desk
-              </h4>
-              <ChevronDown
-                size={18}
-                className={`footer-accordion-chevron ${openSections.contact ? 'is-rotated' : ''}`}
-              />
-            </button>
-            <div className={`footer-accordion-panel ${openSections.contact ? 'is-open' : ''}`}>
-              <div className="footer-contact-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                <MapPin size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-                <span style={{ color: 'var(--text-light-muted)', lineHeight: 1.5 }}>
-                  {schoolInfo.contact.address}
-                </span>
+          {/* Right Side: Compact Contact List + Warm Gold CTA */}
+          <div className="ria-footer-right">
+            <div className="ria-footer-contact-list">
+              <div className="ria-footer-contact-item">
+                <MapPin size={16} className="ria-footer-icon" />
+                <span>Erappa Garden, Budigere Cross, Konadasapura, Bengaluru – 560049</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Phone size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
+              <div className="ria-footer-contact-item">
+                <Phone size={16} className="ria-footer-icon" />
                 <a
                   href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
-                  style={{ color: '#FFFFFF', transition: 'color 0.2s', fontWeight: 600 }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--yellow-sunshine)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#FFFFFF')}
+                  className="ria-footer-contact-link is-bold"
                 >
                   {schoolInfo.contact.phones[0]}
                 </a>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Mail size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
+              <div className="ria-footer-contact-item">
+                <Mail size={16} className="ria-footer-icon" />
                 <a
                   href={`mailto:${schoolInfo.contact.email}`}
-                  style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s', overflowWrap: 'anywhere' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-light-muted)')}
+                  className="ria-footer-contact-link ria-footer-email"
                 >
                   {schoolInfo.contact.email}
                 </a>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <Clock size={17} color="var(--yellow-sunshine)" style={{ flexShrink: 0 }} />
-                <span style={{ color: 'var(--text-light-muted)' }}>{schoolInfo.contact.officeHours}</span>
-              </div>
-
-              <div style={{ marginTop: '0.5rem' }}>
-                <Link
-                  to="/apply"
-                  className="btn-coral"
-                  style={{
-                    padding: '0.65rem 1.25rem',
-                    fontSize: '0.86rem',
-                    width: '100%',
-                    justifyContent: 'center'
-                  }}
-                >
-                  <GraduationCap size={16} />
-                  <span>Admissions Enquiry 2026–27</span>
-                </Link>
+              <div className="ria-footer-contact-item">
+                <Clock size={16} className="ria-footer-icon" />
+                <span>{schoolInfo.contact.officeHours}</span>
               </div>
             </div>
+
+            <div className="ria-footer-cta-wrap">
+              <Link to="/apply" className="ria-footer-cta">
+                <span>Admissions Enquiry 2026–27</span>
+                <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div
-          className="footer-bottom-bar"
-          style={{
-            borderTop: '1px solid rgba(242, 202, 82, 0.16)',
-            paddingTop: '1.75rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            fontSize: '0.84rem',
-            color: 'var(--text-light-muted)'
-          }}
-        >
+        {/* Bottom Copyright Bar */}
+        <div className="ria-footer-bottom">
           <div>
-            © {new Date().getFullYear()} Rainbow Innovative Academy. Governed by RIA Educational Trust. All rights reserved.
+            © {new Date().getFullYear()} Rainbow Innovative Academy. Governed by RIA Educational
+            Trust. All rights reserved.
           </div>
-          <div style={{ display: 'flex', gap: '0.65rem 1.15rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link to="/mandatory-disclosure" style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s' }}>
-              Mandatory Disclosure
-            </Link>
-            <span>•</span>
-            <Link to="/admissions" style={{ color: 'var(--text-light-muted)', transition: 'color 0.2s' }}>
-              Admissions
-            </Link>
-            <span>•</span>
-            <Link to="/apply" style={{ color: 'var(--yellow-sunshine)', transition: 'color 0.2s', fontWeight: 600 }}>
-              Apply Now
-            </Link>
+          <div className="ria-footer-bottom-meta">
+            Affiliation No: {schoolInfo.affiliation.affiliationNo} · Code:{' '}
+            {schoolInfo.affiliation.schoolCode}
           </div>
         </div>
       </div>
 
       <style>{`
-        .footer-accordion-btn {
+        .ria-footer {
+          background-color: #0D3B1E;
+          color: #FAF9F6;
+          border-top: 2px solid rgba(198, 131, 27, 0.6);
+          position: relative;
+        }
+        .ria-footer-container {
+          padding: 2.5rem 0 1.5rem;
+        }
+        .ria-footer-split {
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: stretch;
+        }
+        .ria-footer-left {
+          border-right: 1px solid rgba(255, 255, 255, 0.15);
+          padding-right: 2.5rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .ria-footer-brand {
+          display: flex;
+          align-items: center;
+          gap: 0.95rem;
+        }
+        .ria-footer-logo-link {
+          display: inline-block;
+          flex-shrink: 0;
+        }
+        .ria-footer-logo-badge {
+          background-color: #FFFFFF;
+          padding: 0.35rem 0.6rem;
+          border-radius: 12px;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+        .ria-footer-logo-img {
+          height: 38px;
+          width: auto;
+          max-width: 170px;
+          object-fit: contain;
           display: block;
-          width: 100%;
-          text-align: left;
-          background: none;
-          border: none;
-          padding: 0;
-          cursor: default;
-          pointer-events: none;
         }
-        .footer-accordion-chevron {
-          display: none;
+        .ria-footer-brand-name {
+          font-family: var(--font-heading);
+          font-size: 1.08rem;
+          font-weight: 700;
+          color: #FFFFFF;
+          line-height: 1.25;
         }
-        .footer-accordion-panel {
-          display: block;
+        .ria-footer-brand-sub {
+          font-size: 0.8rem;
+          color: rgba(255, 255, 255, 0.78);
+          line-height: 1.45;
+          margin-top: 0.2rem;
         }
-        @media (max-width: 1024px) {
-          .footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 2.25rem !important;
-          }
+        .ria-footer-links-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.65rem 2rem;
+          margin-top: 1.5rem;
         }
-        @media (max-width: 767px) {
-          .footer-container {
-            padding: 1.75rem 1.15rem 1.25rem !important;
+        .ria-footer-links-col {
+          display: flex;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+        .ria-footer-link {
+          font-size: 0.88rem;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.85);
+          text-decoration: none;
+          transition: color 0.2s ease;
+          width: fit-content;
+        }
+        .ria-footer-link:hover {
+          color: #F3C669;
+        }
+        .ria-footer-right {
+          padding-left: 2.5rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .ria-footer-contact-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+          font-size: 0.88rem;
+          color: rgba(255, 255, 255, 0.9);
+        }
+        .ria-footer-contact-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.6rem;
+          line-height: 1.45;
+        }
+        .ria-footer-icon {
+          color: #C6831B;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+        .ria-footer-contact-link {
+          color: rgba(255, 255, 255, 0.9);
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .ria-footer-contact-link.is-bold {
+          color: #FFFFFF;
+          font-weight: 600;
+        }
+        .ria-footer-contact-link:hover {
+          color: #F3C669;
+        }
+        .ria-footer-email {
+          overflow-wrap: anywhere;
+        }
+        .ria-footer-cta-wrap {
+          margin-top: 1.25rem;
+        }
+        .ria-footer-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background-color: #C6831B;
+          color: #FFFFFF;
+          font-family: var(--font-heading);
+          font-size: 0.88rem;
+          font-weight: 600;
+          padding: 0.65rem 1.5rem;
+          border-radius: 9999px;
+          text-decoration: none;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+          transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .ria-footer-cta:hover {
+          background-color: #D99B26;
+          transform: translateY(-1px);
+        }
+        .ria-footer-bottom {
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          margin-top: 1.5rem;
+          padding-top: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 0.5rem 1rem;
+          font-size: 0.76rem;
+          color: rgba(255, 255, 255, 0.62);
+        }
+        .ria-footer-bottom-meta {
+          color: rgba(255, 255, 255, 0.72);
+          font-weight: 500;
+        }
+
+        /* Compact Mobile & Tablet (< 1024px) */
+        @media (max-width: 1023px) {
+          .ria-footer-container {
+            padding: 2rem 1.25rem 1.35rem;
           }
-          .footer-grid {
-            grid-template-columns: minmax(0, 1fr) !important;
-            gap: 0.5rem !important;
-            margin-bottom: 1.25rem !important;
+          .ria-footer-split {
+            grid-template-columns: minmax(0, 1fr);
           }
-          .footer-brand-col {
-            max-width: 100% !important;
-            padding-bottom: 0.65rem;
+          .ria-footer-left {
+            border-right: none;
+            padding-right: 0;
           }
-          .footer-logo-wrap {
-            margin-bottom: 0.75rem !important;
+          .ria-footer-brand {
+            padding-bottom: 1.15rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: flex-start;
           }
-          .footer-logo-box {
-            padding: 0.35rem 0.65rem !important;
-            border-radius: 10px !important;
+          .ria-footer-logo-img {
+            height: 34px;
           }
-          .footer-logo-img {
-            height: 36px !important;
+          .ria-footer-brand-name {
+            font-size: 0.98rem;
           }
-          .footer-brand-desc {
-            font-size: 0.84rem !important;
-            line-height: 1.5 !important;
-            margin-bottom: 0.75rem !important;
+          .ria-footer-brand-sub {
+            font-size: 0.74rem;
           }
-          .footer-cbse-box {
-            padding: 0.6rem 0.85rem !important;
-            font-size: 0.78rem !important;
+          .ria-footer-links-grid {
+            margin-top: 0;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 0.5rem 1rem;
           }
-          .footer-accordion-section {
-            border-top: 1px solid rgba(242, 202, 82, 0.14);
+          .ria-footer-links-col {
+            gap: 0.5rem;
           }
-          .footer-accordion-btn {
-            display: flex !important;
+          .ria-footer-link {
+            font-size: 0.8rem;
+          }
+          .ria-footer-right {
+            padding-left: 0;
+            padding-top: 1.15rem;
+          }
+          .ria-footer-contact-list {
+            gap: 0.55rem;
+            font-size: 0.8rem;
+          }
+          .ria-footer-cta-wrap {
+            margin-top: 1rem;
+          }
+          .ria-footer-cta {
+            width: 100%;
+            justify-content: center;
+            padding: 0.72rem 1.25rem;
+            font-size: 0.86rem;
+          }
+          .ria-footer-bottom {
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 0.7rem 0.15rem;
-            min-height: 44px;
-            cursor: pointer;
-            pointer-events: auto;
-          }
-          .footer-heading {
-            margin-bottom: 0 !important;
-            font-size: 0.88rem !important;
-          }
-          .footer-accordion-chevron {
-            display: block !important;
-            color: var(--yellow-sunshine);
-            transition: transform 0.25s ease;
-            flex-shrink: 0;
-          }
-          .footer-accordion-chevron.is-rotated {
-            transform: rotate(180deg);
-          }
-          .footer-accordion-panel {
-            display: none;
-            padding: 0.15rem 0.15rem 0.85rem;
-          }
-          .footer-accordion-panel.is-open {
-            display: block;
-          }
-          .footer-nav-list {
-            gap: 0.5rem !important;
-          }
-          .footer-stages-list {
-            gap: 0.55rem !important;
-          }
-          .footer-contact-list {
-            gap: 0.6rem !important;
-            font-size: 0.84rem !important;
-          }
-          .footer-bottom-bar {
-            padding-top: 1rem !important;
-            gap: 0.6rem !important;
-            font-size: 0.78rem !important;
-          }
-        }
-        @media (max-width: 380px) {
-          .footer-container {
-            padding: 1.5rem 0.95rem 1.1rem !important;
+            text-align: center;
+            margin-top: 1.25rem;
+            padding-top: 0.9rem;
+            font-size: 0.74rem;
           }
         }
       `}</style>

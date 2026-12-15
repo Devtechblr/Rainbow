@@ -6,7 +6,6 @@ import {
   Calendar,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Sparkles,
   Phone,
   ArrowRight,
@@ -16,7 +15,8 @@ import {
   Clock,
   MapPin,
   HelpCircle,
-  FileText
+  FileText,
+  Headphones
 } from 'lucide-react';
 import { schoolInfo, admissionSteps, admissionDocuments, faqs } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
@@ -54,7 +54,7 @@ export const Admissions = () => {
       <section
         className="section-plum"
         style={{
-          padding: '4.5rem 0 3.5rem',
+          padding: '7rem 0 3.5rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -462,91 +462,104 @@ export const Admissions = () => {
       </section>
 
       {/* ==========================================================================
-          4. EXPANDABLE FREQUENTLY ASKED QUESTIONS (Editorial 2-Column Layout)
+          4. EXPANDABLE FREQUENTLY ASKED QUESTIONS (Asymmetric 5/7 Split Layout)
           ========================================================================== */}
-      <section className="section-padding section-cream">
+      <section className="section-padding" style={{ backgroundColor: '#FAF9F6' }}>
         <div className="container">
-          <div className="editorial-split" style={{ alignItems: 'start' }}>
-            <div>
+          <div className="faq-split-grid">
+            {/* Left Column: Sticky Header + Elevated Deep Forest Green Counseling Card */}
+            <div className="faq-left-sticky">
               <SectionHeader
                 badge="QUESTIONS & ANSWERS"
-                badgeVariant="coral"
+                badgeVariant="yellow"
                 centered={false}
                 title="Frequently Asked Questions"
                 subtitle="Clear details on curriculum, transport routes, timings, and campus security."
               />
-              <div
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '20px',
-                  padding: '1.5rem',
-                  border: '1px solid var(--border-light)',
-                  boxShadow: 'var(--shadow-xs)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.85rem'
-                }}
-              >
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-dark)' }}>
-                  Direct Admissions Counseling
+
+              <div className="faq-counseling-card">
+                <div className="faq-counseling-texture" aria-hidden="true" />
+
+                <div className="faq-counseling-head">
+                  <span className="faq-counseling-icon">
+                    <Headphones size={20} />
+                  </span>
+                  <h3 className="faq-counseling-title">Direct Admissions Counseling</h3>
                 </div>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-body)', lineHeight: 1.6 }}>
-                  {schoolInfo.contact.address}
+
+                <div className="faq-counseling-details">
+                  <div className="faq-counseling-row">
+                    <MapPin size={17} className="faq-detail-icon" />
+                    <span>{schoolInfo.contact.address}</span>
+                  </div>
+
+                  <div className="faq-counseling-row">
+                    <Clock size={17} className="faq-detail-icon" />
+                    <span className="faq-detail-highlight">
+                      {schoolInfo.contact.phones[0]} · {schoolInfo.contact.officeHours}
+                    </span>
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--coral-vibrant)' }}>
-                  {schoolInfo.contact.phones[0]} · {schoolInfo.contact.officeHours}
+
+                <div className="faq-counseling-actions">
+                  <Link to="/apply" className="faq-submit-btn">
+                    <span>Submit Enquiry</span>
+                    <ArrowRight size={16} />
+                  </Link>
+
+                  <a
+                    href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+                    className="faq-call-link"
+                  >
+                    <Phone size={15} />
+                    <span>Call Now</span>
+                  </a>
                 </div>
-                <Link to="/apply" className="btn-plum" style={{ alignSelf: 'flex-start', padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>
-                  <span>Submit Enquiry</span>
-                  <ArrowRight size={15} />
-                </Link>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {faqs.map((faq, index) => {
-              const isOpen = openFaqIndex === index;
-              return (
-                <div
-                  key={index}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    borderRadius: '16px',
-                    border: '1px solid var(--border-light)',
-                    boxShadow: 'var(--shadow-xs)',
-                    overflow: 'hidden'
-                  }}
-                >
-                  <button
-                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    style={{
-                      width: '100%',
-                      padding: 'clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 1.6rem)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      backgroundColor: isOpen ? 'var(--cream-warm)' : '#FFFFFF',
-                      border: 'none',
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      gap: '1rem',
-                      transition: 'background-color 0.2s'
-                    }}
+            {/* Right Column: Numbered Interactive FAQ Accordion Cards */}
+            <div className="faq-accordion-list">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                const numLabel = `0${index + 1}`;
+                return (
+                  <div
+                    key={index}
+                    className={`faq-accordion-card ${isOpen ? 'is-open' : ''}`}
                   >
-                    <span style={{ fontSize: 'clamp(0.95rem, 2vw, 1.05rem)', fontWeight: 800, color: 'var(--text-dark)' }}>
-                      {faq.q}
-                    </span>
-                    {isOpen ? <ChevronUp size={22} color="var(--coral-vibrant)" style={{ flexShrink: 0 }} /> : <ChevronDown size={22} color="var(--text-dark)" style={{ flexShrink: 0 }} />}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      className="faq-accordion-trigger"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="faq-trigger-left">
+                        <span className="faq-index-badge">{numLabel}</span>
+                        <span className="faq-question-text">{faq.q}</span>
+                      </span>
 
-                  {isOpen && (
-                    <div style={{ padding: 'clamp(1rem, 2.5vw, 1.35rem) clamp(1rem, 3vw, 1.6rem)', borderTop: '1px solid var(--border-light)', color: 'var(--text-body)', fontSize: '0.96rem', lineHeight: 1.7 }}>
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                      <span className="faq-chevron-badge" aria-hidden="true">
+                        <ChevronDown size={17} />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ overflow: 'hidden' }}
+                        >
+                          <div className="faq-answer-body">{faq.a}</div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -593,7 +606,265 @@ export const Admissions = () => {
         </div>
       </section>
       <style>{`
+        /* FAQ Asymmetric 5/7 Split & Redesigned Components */
+        .faq-split-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          gap: clamp(1.75rem, 3.5vw, 3.25rem);
+          align-items: start;
+        }
+        @media (min-width: 1025px) {
+          .faq-left-sticky {
+            position: sticky;
+            top: 6.75rem;
+          }
+        }
+        .faq-counseling-card {
+          position: relative;
+          background: linear-gradient(145deg, #0D3B1E 0%, #124A27 100%);
+          color: #FAF9F6;
+          border-radius: 20px;
+          padding: 1.65rem;
+          border: 1.5px solid #C6831B;
+          box-shadow: 0 16px 36px rgba(13, 59, 30, 0.2);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          gap: 1.2rem;
+        }
+        .faq-counseling-texture {
+          position: absolute;
+          right: -30px;
+          bottom: -30px;
+          width: 150px;
+          height: 150px;
+          border-radius: 50%;
+          border: 1px solid rgba(242, 202, 82, 0.14);
+          box-shadow: inset 0 0 0 16px rgba(198, 131, 27, 0.06);
+          pointer-events: none;
+        }
+        .faq-counseling-head {
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+          position: relative;
+          z-index: 1;
+        }
+        .faq-counseling-icon {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: #C6831B;
+          color: #FFFFFF;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          box-shadow: 0 6px 16px rgba(198, 131, 27, 0.35);
+        }
+        .faq-counseling-title {
+          font-size: 1.12rem;
+          font-weight: 800;
+          color: #FFFFFF;
+          margin: 0;
+        }
+        .faq-counseling-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+          position: relative;
+          z-index: 1;
+        }
+        .faq-counseling-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.65rem;
+          font-size: 0.9rem;
+          color: #E6EFE8;
+          line-height: 1.55;
+        }
+        .faq-detail-icon {
+          color: #C6831B;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+        .faq-detail-highlight {
+          color: #F7DB7A;
+          font-weight: 600;
+        }
+        .faq-counseling-actions {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin-top: 0.25rem;
+          position: relative;
+          z-index: 1;
+        }
+        .faq-submit-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.55rem;
+          padding: 0.8rem 1.55rem;
+          border-radius: 9999px;
+          background: #C6831B;
+          color: #FFFFFF;
+          font-family: var(--font-heading);
+          font-size: 0.92rem;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 8px 20px rgba(198, 131, 27, 0.35);
+          transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .faq-submit-btn svg {
+          transition: transform 0.22s ease;
+        }
+        .faq-submit-btn:hover {
+          background: #B07214;
+          transform: translateY(-1px);
+        }
+        .faq-submit-btn:hover svg {
+          transform: translateX(4px);
+        }
+        .faq-call-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.75rem 1.15rem;
+          border-radius: 9999px;
+          border: 1px solid rgba(250, 249, 246, 0.3);
+          color: #FAF9F6;
+          font-family: var(--font-heading);
+          font-size: 0.86rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .faq-call-link:hover {
+          background: rgba(255, 255, 255, 0.1);
+          border-color: #F7DB7A;
+        }
+
+        /* Numbered FAQ Accordion Cards */
+        .faq-accordion-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.9rem;
+        }
+        .faq-accordion-card {
+          background: #FFFFFF;
+          border-radius: 16px;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          box-shadow: 0 4px 14px rgba(13, 59, 30, 0.04);
+          overflow: hidden;
+          transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .faq-accordion-card:hover {
+          border-color: rgba(198, 131, 27, 0.5);
+          box-shadow: 0 10px 24px rgba(13, 59, 30, 0.08);
+        }
+        .faq-accordion-card.is-open {
+          border: 1.5px solid #C6831B;
+          border-left: 4px solid #C6831B;
+          box-shadow: 0 12px 28px rgba(13, 59, 30, 0.09);
+        }
+        .faq-accordion-trigger {
+          width: 100%;
+          padding: 1.2rem 1.35rem;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          background: transparent;
+          border: none;
+          text-align: left;
+          cursor: pointer;
+          transition: background-color 0.22s ease;
+        }
+        .faq-accordion-card.is-open .faq-accordion-trigger {
+          background: rgba(198, 131, 27, 0.06);
+        }
+        .faq-trigger-left {
+          display: flex;
+          align-items: center;
+          gap: 0.9rem;
+          min-width: 0;
+        }
+        .faq-index-badge {
+          width: 32px;
+          height: 32px;
+          border-radius: 9px;
+          background: rgba(13, 59, 30, 0.08);
+          color: #0D3B1E;
+          font-family: var(--font-heading);
+          font-size: 0.78rem;
+          font-weight: 800;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: background-color 0.22s ease, color 0.22s ease;
+        }
+        .faq-accordion-card.is-open .faq-index-badge {
+          background: #C6831B;
+          color: #FFFFFF;
+        }
+        .faq-question-text {
+          font-family: var(--font-heading);
+          font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+          font-weight: 700;
+          color: #0D3B1E;
+          line-height: 1.38;
+        }
+        .faq-chevron-badge {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: rgba(13, 59, 30, 0.06);
+          color: #0D3B1E;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: transform 0.25s ease, background-color 0.22s ease, color 0.22s ease;
+        }
+        .faq-accordion-card.is-open .faq-chevron-badge {
+          background: #C6831B;
+          color: #FFFFFF;
+          transform: rotate(180deg);
+        }
+        .faq-answer-body {
+          padding: 0 1.35rem 1.25rem 4rem;
+          color: var(--text-body);
+          font-size: 0.94rem;
+          line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+          .faq-split-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
         @media (max-width: 767px) {
+          .faq-counseling-card {
+            padding: 1.25rem;
+            border-radius: 16px;
+          }
+          .faq-counseling-actions a {
+            flex: 1;
+            justify-content: center;
+          }
+          .faq-accordion-trigger {
+            padding: 1rem;
+          }
+          .faq-trigger-left {
+            gap: 0.7rem;
+          }
+          .faq-answer-body {
+            padding: 0 1rem 1.05rem 1rem;
+            font-size: 0.9rem;
+          }
           .admissions-steps-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 0.65rem !important;

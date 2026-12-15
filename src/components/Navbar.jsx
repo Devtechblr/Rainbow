@@ -169,33 +169,14 @@ export const Navbar = () => {
         <div className="brand-palette-line" />
       </div>
 
-      {/* Main Sticky Header with Warm Ivory background */}
+      {/* Main Sticky Header (Desktop: Floating Glass Island Pill | Mobile: Full-width Ivory Header) */}
       <header
         ref={headerRef}
-        className="main-header"
-        style={{
-          position: 'sticky',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 990,
-          backgroundColor: 'var(--cream-warm)',
-          isolation: 'isolate',
-          boxShadow: isScrolled ? '0 8px 24px rgba(10, 54, 18, 0.08)' : '0 1px 0 rgba(10, 54, 18, 0.06)',
-          transition: 'all 0.3s ease'
-        }}
+        className={`main-header ${isScrolled ? 'is-scrolled' : ''}`}
       >
-        <div
-          className="container header-container"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            height: isScrolled ? '72px' : '82px',
-            transition: 'height 0.3s ease'
-          }}
-        >
-          {/* Complete Official Logo: Contained within header bounds, seamless blend, exact proportions */}
+        <div className="container">
+          <div className="header-container">
+          {/* Complete Official Logo: Transparent blend on frosted pill / ivory header */}
           <Link
             to="/"
             className="header-logo-link"
@@ -213,7 +194,7 @@ export const Navbar = () => {
               src="/images/school/official-ria-logo.jpg"
               alt="Rainbow Innovative Academy"
               style={{
-                height: isScrolled ? '88px' : '102px',
+                height: isScrolled ? '76px' : '84px',
                 width: 'auto',
                 objectFit: 'contain',
                 transition: 'height 0.3s ease',
@@ -225,74 +206,28 @@ export const Navbar = () => {
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'clamp(0.8rem, 1.4vw, 1.6rem)',
-              whiteSpace: 'nowrap'
-            }}
-            className="desktop-nav"
-          >
+          {/* Desktop Navigation (Centered evenly between Logo and CTA) */}
+          <nav className="desktop-nav" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '0.9rem',
-                    fontWeight: isActive ? 700 : 500,
-                    color: isActive ? 'var(--coral-vibrant)' : 'var(--text-dark)',
-                    padding: '0.45rem 0',
-                    position: 'relative',
-                    transition: 'color 0.2s ease',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) e.currentTarget.style.color = 'var(--coral-vibrant)';
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) e.currentTarget.style.color = 'var(--text-dark)';
-                  }}
+                  className={`desktop-nav-link ${isActive ? 'is-active' : ''}`}
                 >
-                  {link.name}
-                  {isActive && (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: '2.5px',
-                        backgroundColor: 'var(--coral-vibrant)',
-                        borderRadius: '2px'
-                      }}
-                    />
-                  )}
+                  <span>{link.name}</span>
+                  {isActive && <span className="desktop-nav-indicator" />}
                 </Link>
               );
             })}
-
-            {/* ONLY ONE APPLY NOW BUTTON (Vibrant Coral #FF705E) */}
-            <Link
-              to="/apply"
-              className="btn-coral"
-              style={{
-                padding: '0.65rem 1.4rem',
-                fontSize: '0.88rem',
-                flexShrink: 0,
-                whiteSpace: 'nowrap',
-                gap: '0.5rem'
-              }}
-            >
-              <GraduationCap size={16} />
-              <span>Apply Now</span>
-            </Link>
           </nav>
+
+          {/* Desktop Right CTA: Sleek Warm Gold Pill Button */}
+          <Link to="/apply" className="desktop-apply-cta">
+            <GraduationCap size={16} />
+            <span>Apply Now</span>
+          </Link>
 
           {/* Mobile Hamburger Toggle — Premium Golden Signature Button */}
           <button
@@ -309,6 +244,7 @@ export const Navbar = () => {
               <span className="signature-line signature-line-bot" />
             </span>
           </button>
+          </div>
         </div>
       </header>
 
@@ -451,6 +387,110 @@ export const Navbar = () => {
 
       {/* Responsive Header CSS */}
       <style>{`
+        .main-header {
+          position: sticky;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 990;
+          isolation: isolate;
+          transition: all 0.3s ease;
+        }
+        .header-container {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          transition: all 0.3s ease;
+        }
+        /* Desktop Floating Glass Island Pill (> 1080px) */
+        @media (min-width: 1081px) {
+          .main-header {
+            background: transparent;
+            padding: 0.85rem 0 0.25rem;
+            margin-bottom: -86px;
+            pointer-events: none;
+          }
+          .main-header.is-scrolled {
+            padding-top: 0.6rem;
+          }
+          .header-container {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 100%;
+            height: 68px;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            background-color: rgba(250, 249, 246, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 12px 32px rgba(6, 34, 11, 0.22), 0 2px 10px rgba(6, 34, 11, 0.1);
+            gap: 1.5rem;
+          }
+          .main-header.is-scrolled .header-container {
+            height: 64px;
+            background-color: rgba(250, 249, 246, 0.84);
+            box-shadow: 0 16px 38px rgba(6, 34, 11, 0.26), 0 2px 12px rgba(6, 34, 11, 0.12);
+          }
+          .desktop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: clamp(1rem, 1.85vw, 2rem);
+            white-space: nowrap;
+          }
+          .desktop-nav-link {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #0D3B1E;
+            padding: 0.45rem 0;
+            position: relative;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+          }
+          .desktop-nav-link:hover,
+          .desktop-nav-link.is-active {
+            color: #C6831B;
+          }
+          .desktop-nav-link.is-active {
+            font-weight: 700;
+          }
+          .desktop-nav-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background-color: #C6831B;
+            border-radius: 9999px;
+          }
+          .desktop-apply-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.62rem 1.35rem;
+            border-radius: 9999px;
+            background-color: #C6831B;
+            color: #FFFFFF;
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(198, 131, 27, 0.28);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+          }
+          .desktop-apply-cta:hover {
+            background-color: #B07214;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(198, 131, 27, 0.36);
+          }
+        }
         .top-admissions-pulse {
           display: none;
           width: 6px;
@@ -550,30 +590,21 @@ export const Navbar = () => {
           }
         }
         @media (max-width: 1080px) {
-          .desktop-nav {
+          .main-header {
+            background-color: var(--cream-warm);
+            box-shadow: 0 1px 0 rgba(10, 54, 18, 0.06);
+          }
+          .main-header.is-scrolled {
+            box-shadow: 0 8px 24px rgba(10, 54, 18, 0.08);
+          }
+          .header-container {
+            height: 76px;
+          }
+          .desktop-nav,
+          .desktop-apply-cta {
             display: none !important;
           }
-          .top-admissions-pulse {
-          display: none;
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background-color: var(--yellow-sunshine);
-          box-shadow: 0 0 0 0 rgba(242, 202, 82, 0.7);
-          animation: admissionsPulse 1.8s infinite;
-          flex-shrink: 0;
-        }
-        @keyframes admissionsPulse {
-          0%, 100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.45;
-            transform: scale(0.8);
-          }
-        }
-        .mobile-toggle {
+          .mobile-toggle {
             display: flex !important;
             align-items: center;
             justify-content: center;
