@@ -169,16 +169,11 @@ export const ApplyNow = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            style={{
-              fontSize: 'clamp(1.85rem, 4.8vw, 3.8rem)',
-              color: 'var(--cream-warm)',
-              fontWeight: 800,
-              lineHeight: 1.15,
-              letterSpacing: '-0.025em',
-              marginBottom: '1rem'
-            }}
+            className="editorial-hero-title"
+            style={{ marginBottom: '1rem' }}
           >
-            Admission Enquiry Form
+            <span className="editorial-hero-lead">Admission Enquiry</span>
+            <span className="editorial-hero-accent">Form</span>
           </motion.h1>
 
           <motion.p

@@ -6,6 +6,7 @@ import { schoolInfo } from '../data/schoolData';
 const footerLinksCol1 = [
   { name: 'Home', path: '/' },
   { name: 'About Us', path: '/about' },
+  { name: 'Girls PU College', path: '/girls-pu-college' },
   { name: 'Admissions', path: '/admissions' },
   { name: 'Campus Life', path: '/campus-life' }
 ];
@@ -121,7 +122,7 @@ export const Footer = () => {
         .ria-footer {
           background-color: #0D3B1E;
           color: #FAF9F6;
-          border-top: 2px solid rgba(198, 131, 27, 0.6);
+          border-top: 2px solid rgba(212, 175, 55, 0.6);
           position: relative;
         }
         .ria-footer-container {
@@ -216,7 +217,7 @@ export const Footer = () => {
           line-height: 1.45;
         }
         .ria-footer-icon {
-          color: #C6831B;
+          color: #D4AF37;
           flex-shrink: 0;
           margin-top: 2px;
         }
@@ -242,19 +243,19 @@ export const Footer = () => {
           display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          background-color: #C6831B;
+          background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
           color: #FFFFFF;
           font-family: var(--font-heading);
           font-size: 0.88rem;
-          font-weight: 600;
+          font-weight: 700;
           padding: 0.65rem 1.5rem;
           border-radius: 9999px;
           text-decoration: none;
-          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-          transition: background-color 0.2s ease, transform 0.2s ease;
+          box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+          transition: background 0.2s ease, transform 0.2s ease;
         }
         .ria-footer-cta:hover {
-          background-color: #D99B26;
+          background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
           transform: translateY(-1px);
         }
         .ria-footer-bottom {

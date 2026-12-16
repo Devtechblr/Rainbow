@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ShieldCheck,
@@ -12,29 +12,27 @@ import {
   FileCheck,
   Copy,
   Check,
-  Award,
   Tv,
   FlaskConical,
   Cpu,
   Activity,
-  Bus,
-  Droplets,
   Calendar,
   Mail,
   Phone,
   UserCheck,
   HeartHandshake,
-  ChevronRight
+  ChevronRight,
+  ChevronLeft
 } from 'lucide-react';
-import { schoolInfo, mandatoryDisclosureData } from '../data/schoolData';
+import { mandatoryDisclosureData } from '../data/schoolData';
 import MobileCardCarousel from '../components/MobileCardCarousel';
 
 const sectionNavItems = [
-  { id: 'section-a', code: 'A', title: 'General Info', icon: Building2 },
-  { id: 'section-b', code: 'B', title: 'Compliance Documents', icon: FileCheck },
-  { id: 'section-c', code: 'C', title: 'Academics & Fees', icon: BookOpen },
-  { id: 'section-d', code: 'D', title: 'Faculty & Ratios', icon: Users },
-  { id: 'section-e', code: 'E', title: 'Infrastructure', icon: ShieldCheck }
+  { id: 'general', code: 'A', title: 'Institution', icon: Building2 },
+  { id: 'documents', code: 'B', title: 'Certificates', icon: FileCheck },
+  { id: 'academics', code: 'C', title: 'Fees & Governance', icon: BookOpen },
+  { id: 'faculty', code: 'D', title: 'Faculty', icon: Users },
+  { id: 'infrastructure', code: 'E', title: 'Campus', icon: ShieldCheck }
 ];
 
 const feeTiers = [
@@ -44,18 +42,16 @@ const feeTiers = [
     highlights: [
       'Montessori play-way learning kits',
       'Smart-board multimedia access',
-      'Phonic materials & sensory play',
-      'Co-curricular foundation activities'
+      'Phonic & co-curricular activities'
     ]
   },
   {
     name: 'Primary',
     grades: 'Classes 1 – 5',
     highlights: [
-      'CBSE foundational curriculum delivery',
+      'CBSE foundational curriculum',
       'Computer lab & digital instruction',
-      'Structured sports & physical education',
-      'Library resource hub & creative arts'
+      'Library hub, sports & creative arts'
     ]
   },
   {
@@ -63,39 +59,59 @@ const feeTiers = [
     grades: 'Classes 6 – 8',
     highlights: [
       'Integrated science lab practicals',
-      'Dedicated IT & coding workstations',
-      'Olympiad foundation modules',
-      'Student club & leadership mentorship'
+      'IT & coding workstations',
+      'Olympiad & club mentorship'
     ]
   },
   {
     name: 'Secondary School',
     grades: 'Classes 9 – 10',
     highlights: [
-      'Comprehensive AISSE CBSE curriculum',
-      'Advanced science lab consumables',
-      'Preparatory board mock assessments',
-      'Personalized academic mentoring'
+      'AISSE CBSE board curriculum',
+      'Advanced science lab practicals',
+      'Mock assessments & mentoring'
     ]
   }
 ];
 
-const infraIcons = [
-  MapPin,
-  Tv,
-  FlaskConical,
-  Cpu,
-  BookOpen,
-  Activity,
-  Bus,
-  ShieldCheck,
-  Droplets
+const campusGalleryItems = [
+  {
+    title: '4,000+ Sq. M Campus',
+    desc: 'Lush green, secure campus in Konadasapura, Bengaluru.',
+    icon: MapPin
+  },
+  {
+    title: '100% Smart Classrooms',
+    desc: 'Spacious, well-ventilated rooms with interactive touchscreens.',
+    icon: Tv
+  },
+  {
+    title: 'Composite Science Labs',
+    desc: 'Dedicated Physics, Chemistry, and Biology laboratories.',
+    icon: FlaskConical
+  },
+  {
+    title: 'Computer & IT Lab',
+    desc: 'Networked workstations with high-speed internet and coding tools.',
+    icon: Cpu
+  },
+  {
+    title: 'Library Hub',
+    desc: 'CBSE texts, encyclopedias, reference books, and periodicals.',
+    icon: BookOpen
+  },
+  {
+    title: 'Sports & Athletics',
+    desc: 'Dedicated grounds for Cricket, Football, Basketball, Track, and Yoga.',
+    icon: Activity
+  }
 ];
 
 export const MandatoryDisclosure = () => {
-  const [activeSection, setActiveSection] = useState('section-a');
+  const [activeSection, setActiveSection] = useState('general');
   const [copiedKey, setCopiedKey] = useState(null);
   const mobileTocRef = useRef(null);
+  const portalRef = useRef(null);
 
   const scrollTocRight = () => {
     if (mobileTocRef.current) {
@@ -103,34 +119,22 @@ export const MandatoryDisclosure = () => {
     }
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const offset = 150;
-      let current = 'section-a';
-      for (const item of sectionNavItems) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top;
-          if (top <= offset) {
-            current = item.id;
-          }
-        }
-      }
-      setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (id) => {
+  const selectSection = (id) => {
     setActiveSection(id);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (portalRef.current) {
+      const top = portalRef.current.getBoundingClientRect().top;
+      if (top < 90) {
+        portalRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   };
+
+  const activeIndex = sectionNavItems.findIndex((item) => item.id === activeSection);
+  const prevSection = activeIndex > 0 ? sectionNavItems[activeIndex - 1] : null;
+  const nextSection =
+    activeIndex >= 0 && activeIndex < sectionNavItems.length - 1
+      ? sectionNavItems[activeIndex + 1]
+      : null;
 
   const handleCopy = (key, text) => {
     if (navigator.clipboard) {
@@ -142,13 +146,13 @@ export const MandatoryDisclosure = () => {
     }, 1800);
   };
 
-  const CopyBtn = ({ copyId, value, label }) => {
+  const CopyBtn = ({ copyId, value, label, dark = false }) => {
     const isCopied = copiedKey === copyId;
     return (
       <button
         type="button"
         onClick={() => handleCopy(copyId, value)}
-        className={`md-copy-btn ${isCopied ? 'is-copied' : ''}`}
+        className={`md-copy-btn ${dark ? 'is-dark' : ''} ${isCopied ? 'is-copied' : ''}`}
         aria-label={`Copy ${label}`}
         title={`Copy ${label}`}
       >
@@ -161,108 +165,56 @@ export const MandatoryDisclosure = () => {
   return (
     <div className="md-page">
       {/* ==========================================================================
-          1. STATUTORY HERO HEADER (Deep Forest Green #0D3B1E + Architectural Grid)
+          1. CLEAN, MINIMALIST HERO HEADER
           ========================================================================== */}
       <section className="md-hero">
-        <div className="md-hero-texture" aria-hidden="true" />
         <div className="container md-hero-inner">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
             className="md-hero-badge-wrap"
           >
-            <span className="badge-dark-yellow">
-              <ShieldCheck size={15} color="var(--yellow-sunshine)" />
-              <span>CBSE SARAS Appendix-IX Mandatory Public Disclosure</span>
+            <span className="md-hero-pill">
+              <ShieldCheck size={14} color="#F3C669" />
+              <span>CBSE SARAS APPENDIX-IX</span>
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="md-hero-title"
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="editorial-hero-title"
+            style={{ marginBottom: '0.75rem' }}
           >
-            Official Statutory Records &amp; Compliances
+            <span className="editorial-hero-lead">Mandatory Public</span>
+            <span className="editorial-hero-accent">Disclosure</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
+            transition={{ duration: 0.45, delay: 0.12 }}
             className="md-hero-subtitle"
           >
-            Statutory records, government recognitions, architectural parameters, and academic
-            oversight in full compliance with the Central Board of Secondary Education.
+            Official statutory records, government recognitions, and academic governance of Rainbow Innovative Academy.
           </motion.p>
         </div>
       </section>
 
       {/* ==========================================================================
-          2. OVERLAPPING 4 KEY METRICS STRIP
+          2. GALLERY-STYLE COMPLIANCE WORKSPACE (Left Index Rail + Single Active View)
           ========================================================================== */}
-      <section className="md-metrics-band">
-        <div className="container">
-          <div className="md-metrics-grid">
-            {[
-              {
-                label: 'CBSE Affiliation No',
-                value: schoolInfo.affiliation.affiliationNo,
-                note: 'Secondary Stage',
-                icon: ShieldCheck
-              },
-              {
-                label: 'Official School Code',
-                value: schoolInfo.affiliation.schoolCode,
-                note: 'State Registered',
-                icon: FileCheck
-              },
-              {
-                label: 'Managing Trust',
-                value: 'RIA Educational Trust',
-                note: 'Registered Society',
-                icon: Building2
-              },
-              {
-                label: 'Affiliation Status',
-                value: 'Active & In Good Standing',
-                note: 'Up to Class 10',
-                icon: Award
-              }
-            ].map((stat, idx) => {
-              const IconComp = stat.icon;
-              return (
-                <div key={idx} className="md-metric-card">
-                  <div className="md-metric-head">
-                    <span className="md-metric-icon">
-                      <IconComp size={15} />
-                    </span>
-                    <span className="md-metric-label">{stat.label}</span>
-                  </div>
-                  <div className="md-metric-body">
-                    <div className="md-metric-value">{stat.value}</div>
-                    <div className="md-metric-note">{stat.note}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================================================
-          3. MAIN COMPLIANCE PORTAL (Sticky Left TOC Sidebar + Structured Sections)
-          ========================================================================== */}
-      <section className="md-portal-section">
-        <div className="container">
-          {/* Mobile/Tablet Horizontal Scrollable TOC Pills (<= 1024px) */}
+      <section ref={portalRef} className="md-portal-section">
+        <div className="container md-workspace-container">
+          {/* Mobile/Tablet Horizontal Scrollable Filter Pills (<= 1024px) */}
           <div className="md-mobile-toc-wrap">
             <div className="md-mobile-toc-scroll-box">
               <div
                 ref={mobileTocRef}
                 className="md-mobile-toc"
-                role="navigation"
+                role="tablist"
                 aria-label="Disclosure Sections"
               >
                 {sectionNavItems.map((item) => {
@@ -272,7 +224,9 @@ export const MandatoryDisclosure = () => {
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => scrollToSection(item.id)}
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => selectSection(item.id)}
                       className={`md-mobile-pill ${isActive ? 'is-active' : ''}`}
                     >
                       <IconComp size={15} />
@@ -293,23 +247,18 @@ export const MandatoryDisclosure = () => {
                 <ChevronRight size={16} />
               </button>
             </div>
-
-            <div className="md-mobile-toc-caption" aria-hidden="true">
-              <span>Slide for more sections</span>
-              <ChevronRight size={13} />
-            </div>
           </div>
 
           <div className="md-layout-grid">
-            {/* Desktop Sticky Left-Hand Navigation Rail (>= 1025px) */}
+            {/* Desktop Sticky Left Index Rail (>= 1025px) */}
             <aside className="md-sidebar" aria-label="Appendix-IX Sections">
               <div className="md-sidebar-card">
                 <div className="md-sidebar-header">
                   <span className="md-sidebar-eyebrow">APPENDIX-IX INDEX</span>
-                  <span className="md-sidebar-sub">5 Statutory Sections</span>
+                  <span className="md-sidebar-sub">5 Curated Sections</span>
                 </div>
 
-                <nav className="md-sidebar-nav">
+                <nav className="md-sidebar-nav" role="tablist" aria-orientation="vertical">
                   {sectionNavItems.map((item) => {
                     const isActive = activeSection === item.id;
                     const IconComp = item.icon;
@@ -317,7 +266,9 @@ export const MandatoryDisclosure = () => {
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => scrollToSection(item.id)}
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => selectSection(item.id)}
                         className={`md-sidebar-link ${isActive ? 'is-active' : ''}`}
                       >
                         <span className="md-sidebar-code">{item.code}</span>
@@ -342,357 +293,326 @@ export const MandatoryDisclosure = () => {
               </div>
             </aside>
 
-            {/* Right Main Compliance Content */}
+            {/* Right Curated Gallery Panel */}
             <div className="md-content-stack">
-              {/* ====================================================================
-                  SECTION A: GENERAL INSTITUTIONAL INFORMATION (Editorial Bento Grid)
-                  ==================================================================== */}
-              <section id="section-a" className="md-section-block">
-                <div className="md-section-head">
-                  <span className="md-section-tag">Section A</span>
-                  <h2 className="md-section-title">General Institutional Information</h2>
-                </div>
-
-                {/* Primary Highlight Cards (Deep Forest Green + Gold) */}
-                <div className="md-a-primary-grid">
-                  <div className="md-a-primary-card">
-                    <div className="md-a-watermark" aria-hidden="true" />
-                    <span className="md-a-primary-label">Name of the School</span>
-                    <div className="md-a-primary-value">Rainbow Innovative Academy</div>
-                  </div>
-
-                  <div className="md-a-primary-card">
-                    <div className="md-a-watermark" aria-hidden="true" />
-                    <span className="md-a-primary-label">CBSE Affiliation Number</span>
-                    <div className="md-cell-copy-row">
-                      <span className="md-a-primary-value">831372</span>
-                      <CopyBtn copyId="aff" value="831372" label="Affiliation Number" />
+              <motion.div
+                key={activeSection}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+              >
+                {/* ================================================================
+                    SECTION A: INSTITUTION OVERVIEW (1 Unified Profile Card)
+                    ================================================================ */}
+                {activeSection === 'general' && (
+                  <section id="section-a" className="md-section-block">
+                    <div className="md-section-head">
+                      <span className="md-section-tag">Section A</span>
+                      <h2 className="md-section-title">Institution Overview</h2>
                     </div>
-                  </div>
 
-                  <div className="md-a-primary-card">
-                    <div className="md-a-watermark" aria-hidden="true" />
-                    <span className="md-a-primary-label">School Code</span>
-                    <div className="md-cell-copy-row">
-                      <span className="md-a-primary-value">46162</span>
-                      <CopyBtn copyId="code" value="46162" label="School Code" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Secondary Detail Cards (Warm Ivory + 4px Left Green Border + Top-Right Icon) */}
-                <div className="md-a-secondary-grid">
-                  {[
-                    {
-                      label: 'Complete Address',
-                      value: mandatoryDisclosureData.generalInfo[3].value,
-                      icon: MapPin,
-                      spanTwo: true
-                    },
-                    {
-                      label: 'Principal Name & Qualification',
-                      value: mandatoryDisclosureData.generalInfo[4].value,
-                      icon: UserCheck
-                    },
-                    {
-                      label: 'School Official Email',
-                      value: mandatoryDisclosureData.generalInfo[5].value,
-                      icon: Mail,
-                      isEmail: true
-                    },
-                    {
-                      label: 'Admissions & Desk Contact',
-                      value: mandatoryDisclosureData.generalInfo[6].value,
-                      icon: Phone
-                    },
-                    {
-                      label: 'Trust / Society Governing Body',
-                      value: mandatoryDisclosureData.generalInfo[7].value,
-                      icon: Building2
-                    },
-                    {
-                      label: 'Affiliation Status',
-                      value: mandatoryDisclosureData.generalInfo[8].value,
-                      icon: ShieldCheck
-                    },
-                    {
-                      label: 'Academic Session Period',
-                      value: mandatoryDisclosureData.generalInfo[9].value,
-                      icon: Calendar
-                    }
-                  ].map((item, idx) => {
-                    const IconComp = item.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className={`md-a-sec-card ${item.spanTwo ? 'is-wide' : ''}`}
-                      >
-                        <div className="md-a-sec-top">
-                          <span className="md-a-sec-label">{item.label}</span>
-                          <span className="md-a-sec-icon">
-                            <IconComp size={16} />
-                          </span>
+                    <div className="md-profile-card">
+                      {/* Deep Forest Green Header Strip */}
+                      <div className="md-profile-banner">
+                        <div className="md-profile-banner-main">
+                          <span className="md-profile-banner-label">Name of the School</span>
+                          <div className="md-profile-banner-name">Rainbow Innovative Academy</div>
                         </div>
-                        {item.isEmail ? (
-                          <div className="md-cell-copy-row md-email-row">
-                            <a href={`mailto:${item.value}`} className="md-a-sec-val md-email-text">
-                              {item.value}
-                            </a>
-                            <CopyBtn copyId="email" value={item.value} label="Official Email" />
+
+                        <div className="md-profile-banner-codes">
+                          <div className="md-profile-code-box">
+                            <span className="md-profile-banner-label">CBSE Affiliation No.</span>
+                            <div className="md-cell-copy-row">
+                              <strong className="md-profile-code-val">831372</strong>
+                              <CopyBtn copyId="aff" value="831372" label="Affiliation Number" dark />
+                            </div>
                           </div>
-                        ) : (
-                          <div className="md-a-sec-val">{item.value}</div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
 
-              {/* ====================================================================
-                  SECTION B: DOCUMENTS & STATUTORY COMPLIANCE CERTIFICATES
-                  ==================================================================== */}
-              <section id="section-b" className="md-section-block">
-                <div className="md-section-head">
-                  <span className="md-section-tag">Section B</span>
-                  <h2 className="md-section-title">
-                    Documents &amp; Statutory Compliance Certificates
-                  </h2>
-                  <p className="md-section-desc">
-                    All statutory documents have been submitted to and vetted by the CBSE SARAS
-                    inspection committee. Certified original physical copies are maintained in the
-                    Principal&apos;s Office for public inspection.
-                  </p>
-                </div>
-
-                <MobileCardCarousel className="md-docs-grid" label="Compliance Documents">
-                  {mandatoryDisclosureData.documents.map((doc, idx) => (
-                    <div key={doc.id} className="md-doc-card">
-                      {/* Bold Warm Gold Left Ribbon Index Tab */}
-                      <div className="md-doc-ribbon" aria-hidden="true">
-                        <span>0{idx + 1}</span>
+                          <div className="md-profile-code-box">
+                            <span className="md-profile-banner-label">School Code</span>
+                            <div className="md-cell-copy-row">
+                              <strong className="md-profile-code-val">46162</strong>
+                              <CopyBtn copyId="code" value="46162" label="School Code" dark />
+                            </div>
+                          </div>
+                        </div>
                       </div>
 
-                      {/* Subtle Diagonal Watermark Seal */}
-                      <ShieldCheck size={96} className="md-doc-watermark" aria-hidden="true" />
-
-                      <div className="md-doc-body">
-                        <div className="md-doc-top">
-                          <span className="md-doc-verify-tag">Official Certificate</span>
-                          <span className="md-doc-status-pill">
-                            <span className="md-status-glow-dot" aria-hidden="true" />
-                            <span>{doc.status}</span>
-                          </span>
+                      {/* Spacious 2-Column Editorial Spec List */}
+                      <div className="md-profile-specs">
+                        <div className="md-spec-item is-wide">
+                          <span className="md-spec-icon"><MapPin size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Complete Address</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[3].value}</div>
+                          </div>
                         </div>
 
-                        <h3 className="md-doc-title">{doc.title}</h3>
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><UserCheck size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Principal</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[4].value}</div>
+                          </div>
+                        </div>
 
-                        <div className="md-doc-divider" aria-hidden="true" />
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><Mail size={16} /></span>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div className="md-spec-label">Official Email</div>
+                            <div className="md-cell-copy-row md-email-row">
+                              <a
+                                href={`mailto:${mandatoryDisclosureData.generalInfo[5].value}`}
+                                className="md-spec-val md-email-text"
+                              >
+                                {mandatoryDisclosureData.generalInfo[5].value}
+                              </a>
+                              <CopyBtn
+                                copyId="email"
+                                value={mandatoryDisclosureData.generalInfo[5].value}
+                                label="Official Email"
+                              />
+                            </div>
+                          </div>
+                        </div>
 
-                        <p className="md-doc-meta">
-                          <strong>Authority:</strong> {doc.authority} · <em>{doc.note}</em>
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><Phone size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Admissions &amp; Desk Contact</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[6].value}</div>
+                          </div>
+                        </div>
+
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><Building2 size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Trust / Governing Body</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[7].value}</div>
+                          </div>
+                        </div>
+
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><ShieldCheck size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Affiliation Status</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[8].value}</div>
+                          </div>
+                        </div>
+
+                        <div className="md-spec-item">
+                          <span className="md-spec-icon"><Calendar size={16} /></span>
+                          <div>
+                            <div className="md-spec-label">Academic Session</div>
+                            <div className="md-spec-val">{mandatoryDisclosureData.generalInfo[9].value}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* ================================================================
+                    SECTION B: STATUTORY CERTIFICATES (2-Col Visual Gallery)
+                    ================================================================ */}
+                {activeSection === 'documents' && (
+                  <section id="section-b" className="md-section-block">
+                    <div className="md-section-head">
+                      <span className="md-section-tag">Section B</span>
+                      <h2 className="md-section-title">Statutory Certificates</h2>
+                      <p className="md-section-desc">
+                        Certified original physical records are maintained in the Principal&apos;s Office for inspection during office hours.
+                      </p>
+                    </div>
+
+                    <MobileCardCarousel className="md-cert-grid" label="Statutory Certificates">
+                      {mandatoryDisclosureData.documents.map((doc, idx) => (
+                        <div key={doc.id} className="md-cert-card">
+                          <ShieldCheck size={92} className="md-cert-watermark" aria-hidden="true" />
+                          <div className="md-cert-top">
+                            <span className="md-cert-num">0{idx + 1}</span>
+                            <span className="md-cert-verified">
+                              <span className="md-status-dot" aria-hidden="true" />
+                              <span>Verified</span>
+                            </span>
+                          </div>
+                          <h3 className="md-cert-title">{doc.title}</h3>
+                          <p className="md-cert-authority">{doc.authority}</p>
+                        </div>
+                      ))}
+                    </MobileCardCarousel>
+                  </section>
+                )}
+
+                {/* ================================================================
+                    SECTION C: FEE GUIDELINES & GOVERNANCE
+                    ================================================================ */}
+                {activeSection === 'academics' && (
+                  <section id="section-c" className="md-section-block">
+                    <div className="md-section-head">
+                      <span className="md-section-tag">Section C</span>
+                      <h2 className="md-section-title">Fee Guidelines &amp; Governance</h2>
+                    </div>
+
+                    <MobileCardCarousel className="md-fee-grid" label="Fee Structure Guidelines">
+                      {feeTiers.map((tier, idx) => (
+                        <div key={idx} className="md-fee-card">
+                          <div className="md-fee-card-head">
+                            <span className="md-fee-grade-badge">{tier.grades}</span>
+                            <h3 className="md-fee-name">{tier.name}</h3>
+                          </div>
+                          <div className="md-fee-card-body">
+                            <ul className="md-fee-list">
+                              {tier.highlights.map((bullet, bIdx) => (
+                                <li key={bIdx}>
+                                  <CheckCircle2 size={14} className="md-fee-check" />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      ))}
+                    </MobileCardCarousel>
+
+                    <div className="md-academic-strip">
+                      <div className="md-academic-item">
+                        <span className="md-academic-label">Academic Calendar (2026–2027)</span>
+                        <p>{mandatoryDisclosureData.academicsAndCommittees.academicCalendar}</p>
+                      </div>
+                      <div className="md-academic-item">
+                        <span className="md-academic-label">CBSE Board Results</span>
+                        <p>{mandatoryDisclosureData.academicsAndCommittees.boardResults}</p>
+                      </div>
+                    </div>
+
+                    <div className="md-committees-grid">
+                      <div className="md-committee-card">
+                        <div className="md-committee-head">
+                          <span className="md-committee-icon"><Users size={18} /></span>
+                          <h4>School Management Committee (SMC)</h4>
+                        </div>
+                        <p>{mandatoryDisclosureData.academicsAndCommittees.smc}</p>
+                      </div>
+
+                      <div className="md-committee-card">
+                        <div className="md-committee-head">
+                          <span className="md-committee-icon"><GraduationCap size={18} /></span>
+                          <h4>Parent-Teacher Association (PTA)</h4>
+                        </div>
+                        <p>{mandatoryDisclosureData.academicsAndCommittees.pta}</p>
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* ================================================================
+                    SECTION D: FACULTY & STUDENT RATIO (Sleek 3-Card Gallery Row)
+                    ================================================================ */}
+                {activeSection === 'faculty' && (
+                  <section id="section-d" className="md-section-block">
+                    <div className="md-section-head">
+                      <span className="md-section-tag">Section D</span>
+                      <h2 className="md-section-title">Faculty &amp; Student Ratio</h2>
+                    </div>
+
+                    <MobileCardCarousel className="md-faculty-row" label="Faculty & Student Ratio">
+                      <div className="md-ratio-card">
+                        <span className="md-ratio-eyebrow">Teacher-Student Ratio</span>
+                        <div className="md-ratio-number">
+                          {mandatoryDisclosureData.staffDetails.teacherStudentRatio}
+                        </div>
+                        <p className="md-ratio-desc">
+                          {mandatoryDisclosureData.staffDetails.facultyCadre}
                         </p>
                       </div>
-                    </div>
-                  ))}
-                </MobileCardCarousel>
 
-                <div className="md-inspection-notice">
-                  <ShieldCheck size={24} className="md-notice-icon" />
-                  <div className="md-notice-text">
-                    <strong>Physical Document Inspection Notice:</strong> Certified original
-                    documents are open for inspection by parents and guardians at the Administrative
-                    Desk, Rainbow Innovative Academy, Erappa Garden, Konadasapura, Bengaluru –
-                    560049 during office hours (Mon–Sat: 8:30 AM – 4:30 PM).
-                  </div>
-                </div>
-              </section>
-
-              {/* ====================================================================
-                  SECTION C: FEE STRUCTURE GUIDELINES & STATUTORY OVERSIGHT BODIES
-                  ==================================================================== */}
-              <section id="section-c" className="md-section-block">
-                <div className="md-section-head">
-                  <span className="md-section-tag">Section C</span>
-                  <h2 className="md-section-title">
-                    Fee Structure, Academic Calendar &amp; Committees
-                  </h2>
-                </div>
-
-                <h3 className="md-subhead">
-                  1. Approved Fee Structure Guidelines (Session 2026–2027)
-                </h3>
-
-                <MobileCardCarousel className="md-fee-grid" label="Fee Structure Guidelines">
-                  {feeTiers.map((tier, idx) => (
-                    <div key={idx} className="md-fee-card">
-                      <div className="md-fee-card-header">
-                        <span className="md-fee-grade-badge">{tier.grades}</span>
-                        <h4 className="md-fee-name">{tier.name}</h4>
-                      </div>
-                      <ul className="md-fee-list">
-                        {tier.highlights.map((bullet, bIdx) => (
-                          <li key={bIdx}>
-                            <CheckCircle2 size={14} className="md-fee-check" />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </MobileCardCarousel>
-
-                {/* Academic Calendar & Board Results Callout Strip */}
-                <div className="md-academic-strip">
-                  <div className="md-academic-item">
-                    <span className="md-academic-label">Academic Calendar (2026–2027)</span>
-                    <p>{mandatoryDisclosureData.academicsAndCommittees.academicCalendar}</p>
-                  </div>
-                  <div className="md-academic-item">
-                    <span className="md-academic-label">CBSE Board Results</span>
-                    <p>{mandatoryDisclosureData.academicsAndCommittees.boardResults}</p>
-                  </div>
-                </div>
-
-                <h3 className="md-subhead">2. Statutory Oversight Bodies</h3>
-
-                <div className="md-committees-grid">
-                  <div className="md-committee-card">
-                    <div className="md-committee-head">
-                      <span className="md-committee-icon">
-                        <Users size={18} />
-                      </span>
-                      <h4>School Management Committee (SMC)</h4>
-                    </div>
-                    <p>{mandatoryDisclosureData.academicsAndCommittees.smc}</p>
-                  </div>
-
-                  <div className="md-committee-card">
-                    <div className="md-committee-head">
-                      <span className="md-committee-icon">
-                        <GraduationCap size={18} />
-                      </span>
-                      <h4>Parent-Teacher Association (PTA)</h4>
-                    </div>
-                    <p>{mandatoryDisclosureData.academicsAndCommittees.pta}</p>
-                  </div>
-                </div>
-              </section>
-
-              {/* ====================================================================
-                  SECTION D: TEACHING FACULTY & TEACHER-STUDENT RATIO
-                  ==================================================================== */}
-              <section id="section-d" className="md-section-block">
-                <div className="md-section-head">
-                  <span className="md-section-tag">Section D</span>
-                  <h2 className="md-section-title">
-                    Teaching Faculty &amp; Teacher-Student Ratio
-                  </h2>
-                </div>
-
-                <div className="md-faculty-layout">
-                  {/* Spotlight Card: 1:25 Teacher-Student Ratio */}
-                  <div className="md-ratio-spotlight">
-                    <span className="md-ratio-eyebrow">OPTIMAL MENTORSHIP</span>
-                    <div className="md-ratio-number">
-                      {mandatoryDisclosureData.staffDetails.teacherStudentRatio}
-                    </div>
-                    <div className="md-ratio-label">Teacher-Student Ratio</div>
-                    <p className="md-ratio-desc">
-                      {mandatoryDisclosureData.staffDetails.facultyCadre}
-                    </p>
-                  </div>
-
-                  {/* 3 Clean Supporting Staff Cards */}
-                  <MobileCardCarousel className="md-faculty-cards" label="Faculty Profiles">
-                    <div className="md-faculty-card">
-                      <div className="md-faculty-icon">
-                        <UserCheck size={18} />
-                      </div>
-                      <div>
-                        <span className="md-faculty-role">Principal</span>
-                        <div className="md-faculty-val">
-                          {mandatoryDisclosureData.staffDetails.principal}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="md-faculty-card">
-                      <div className="md-faculty-icon">
-                        <HeartHandshake size={18} />
-                      </div>
-                      <div>
-                        <span className="md-faculty-role">Special Educator</span>
-                        <div className="md-faculty-val">
+                      <div className="md-support-card">
+                        <div className="md-support-icon"><HeartHandshake size={20} /></div>
+                        <h3 className="md-support-title">Inclusive Special Educator</h3>
+                        <p className="md-support-desc">
                           {mandatoryDisclosureData.staffDetails.specialEducator}
-                        </div>
+                        </p>
                       </div>
-                    </div>
 
-                    <div className="md-faculty-card">
-                      <div className="md-faculty-icon">
-                        <ShieldCheck size={18} />
-                      </div>
-                      <div>
-                        <span className="md-faculty-role">Wellness &amp; Counselor</span>
-                        <div className="md-faculty-val">
+                      <div className="md-support-card">
+                        <div className="md-support-icon"><ShieldCheck size={20} /></div>
+                        <h3 className="md-support-title">Student Wellness &amp; Counselor</h3>
+                        <p className="md-support-desc">
                           {mandatoryDisclosureData.staffDetails.wellnessCounselor}
-                        </div>
+                        </p>
                       </div>
+                    </MobileCardCarousel>
+                  </section>
+                )}
+
+                {/* ================================================================
+                    SECTION E: CAMPUS INFRASTRUCTURE (3x2 Visual Gallery Grid)
+                    ================================================================ */}
+                {activeSection === 'infrastructure' && (
+                  <section id="section-e" className="md-section-block">
+                    <div className="md-section-head">
+                      <span className="md-section-tag">Section E</span>
+                      <h2 className="md-section-title">Campus Infrastructure</h2>
                     </div>
-                  </MobileCardCarousel>
-                </div>
-              </section>
 
-              {/* ====================================================================
-                  SECTION E: CAMPUS INFRASTRUCTURE & SAFETY PARAMETERS
-                  ==================================================================== */}
-              <section id="section-e" className="md-section-block">
-                <div className="md-section-head">
-                  <span className="md-section-tag">Section E</span>
-                  <h2 className="md-section-title">
-                    Campus Infrastructure &amp; Safety Parameters
-                  </h2>
-                </div>
+                    <MobileCardCarousel className="md-campus-grid" label="Campus Infrastructure">
+                      {campusGalleryItems.map((item, idx) => {
+                        const IconComp = item.icon;
+                        return (
+                          <div key={idx} className="md-campus-card">
+                            <IconComp size={84} className="md-campus-watermark" aria-hidden="true" />
+                            <div className="md-campus-icon">
+                              <IconComp size={20} />
+                            </div>
+                            <h3 className="md-campus-title">{item.title}</h3>
+                            <p className="md-campus-desc">{item.desc}</p>
+                          </div>
+                        );
+                      })}
+                    </MobileCardCarousel>
 
-                <MobileCardCarousel className="md-bento-grid" label="Campus Infrastructure">
-                  {mandatoryDisclosureData.infrastructureDetails.map((infra, idx) => {
-                    const IconComp = infraIcons[idx % infraIcons.length];
-                    return (
-                      <div
-                        key={idx}
-                        className="md-bento-card"
-                      >
-                        <IconComp size={82} className="md-bento-watermark" aria-hidden="true" />
-                        <div className="md-bento-icon">
-                          <IconComp size={18} />
-                        </div>
-                        <div className="md-bento-metric">{infra.metric}</div>
-                        <div className="md-bento-value">{infra.value}</div>
-                        <div className="md-bento-hover-bar" aria-hidden="true" />
-                      </div>
-                    );
-                  })}
-                </MobileCardCarousel>
-              </section>
+                    <div className="md-safety-footnote">
+                      <ShieldCheck size={17} color="#C8962E" style={{ flexShrink: 0 }} />
+                      <span>
+                        <strong>Safety &amp; Utilities:</strong> GPS-monitored school buses with CCTV &amp; female attendants · 24/7 campus CCTV &amp; certified fire hydrants · Multi-stage RO drinking water &amp; hygienic sanitation blocks.
+                      </span>
+                    </div>
+                  </section>
+                )}
+              </motion.div>
 
-              {/* Bottom Verification Portal Banner */}
-              <div className="md-verify-banner">
+              {/* Bottom Previous / Next Section Stepper */}
+              <div className="md-section-stepper" aria-label="Section Stepper">
                 <div>
-                  <span className="md-verify-eyebrow">THIRD-PARTY VERIFICATION</span>
-                  <h3 className="md-verify-title">
-                    Verify Records on the Official CBSE SARAS Portal
-                  </h3>
+                  {prevSection && (
+                    <button
+                      type="button"
+                      onClick={() => selectSection(prevSection.id)}
+                      className="md-stepper-btn is-prev"
+                    >
+                      <ChevronLeft size={16} />
+                      <span>
+                        Previous: {prevSection.code}. {prevSection.title}
+                      </span>
+                    </button>
+                  )}
                 </div>
-                <a
-                  href="https://saras.cbse.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-coral"
-                >
-                  <span>Open CBSE SARAS Portal</span>
-                  <ExternalLink size={16} />
-                </a>
+
+                <div>
+                  {nextSection && (
+                    <button
+                      type="button"
+                      onClick={() => selectSection(nextSection.id)}
+                      className="md-stepper-btn is-next"
+                    >
+                      <span>
+                        Next: {nextSection.code}. {nextSection.title}
+                      </span>
+                      <ChevronRight size={16} />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -703,190 +623,100 @@ export const MandatoryDisclosure = () => {
         .md-page {
           background-color: #FAF9F6;
           position: relative;
+          overflow-x: hidden;
         }
 
-        /* ==========================================================================
-           1. HERO BANNER
-           ========================================================================== */
+        /* 1. Clean Minimalist Hero */
         .md-hero {
-          position: relative;
-          background: linear-gradient(145deg, #072613 0%, #0D3B1E 55%, #124826 100%);
+          background: linear-gradient(145deg, #072613 0%, #0D3B1E 100%);
           color: #FAF9F6;
-          padding: clamp(6rem, 8.5vw, 7.5rem) 0 clamp(4.5rem, 6.5vw, 5.5rem);
+          padding: clamp(5.75rem, 7vw, 6.75rem) 0 clamp(2.5rem, 4vw, 3.25rem);
           text-align: center;
-          overflow: hidden;
-        }
-        .md-hero-texture {
-          position: absolute;
-          inset: 0;
-          background-image:
-            linear-gradient(to right, rgba(242, 202, 82, 0.05) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(242, 202, 82, 0.05) 1px, transparent 1px);
-          background-size: 40px 40px;
-          pointer-events: none;
+          border-bottom: 2px solid rgba(212, 175, 55, 0.45);
         }
         .md-hero-inner {
-          position: relative;
-          z-index: 2;
+          max-width: 780px;
+          margin: 0 auto;
         }
         .md-hero-badge-wrap {
-          margin-bottom: 1.15rem;
-          display: inline-block;
+          margin-bottom: 0.9rem;
+        }
+        .md-hero-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.35rem 0.95rem;
+          border-radius: 9999px;
+          background: rgba(212, 175, 55, 0.18);
+          border: 1px solid rgba(243, 198, 105, 0.45);
+          color: #F3C669;
+          font-family: var(--font-heading);
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
         }
         .md-hero-title {
-          font-size: clamp(2rem, 4.4vw, 3.35rem);
-          font-weight: 800;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(2rem, 4vw, 3.15rem);
+          font-weight: 700;
           color: #FFFFFF;
-          line-height: 1.16;
-          letter-spacing: -0.025em;
-          margin-bottom: 0.95rem;
+          line-height: 1.15;
+          margin: 0 0 0.75rem;
         }
         .md-hero-subtitle {
           color: #D5E1D7;
-          font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+          font-size: clamp(0.95rem, 1.2vw, 1.05rem);
           line-height: 1.65;
-          max-width: 740px;
-          margin: 0 auto;
+          margin: 0;
         }
 
-        /* ==========================================================================
-           2. OVERLAPPING 4 KEY METRICS STRIP
-           ========================================================================== */
-        .md-metrics-band {
-          position: relative;
-          z-index: 5;
-          margin-top: -2.75rem;
-          margin-bottom: 2.5rem;
-        }
-        .md-metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 1rem;
-        }
-        .md-metric-card {
-          background: #FFFFFF;
-          border-radius: 16px;
-          border: 1px solid rgba(13, 59, 30, 0.12);
-          box-shadow: 0 12px 28px rgba(13, 59, 30, 0.1);
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-          position: relative;
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .md-metric-card::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 3px;
-          background: #C6831B;
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform 0.28s ease;
-        }
-        .md-metric-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 18px 36px rgba(13, 59, 30, 0.16);
-        }
-        .md-metric-card:hover::after {
-          transform: scaleX(1);
-        }
-        .md-metric-head {
-          background: #0D3B1E;
-          padding: 0.72rem 1rem;
-          display: flex;
-          align-items: center;
-          gap: 0.55rem;
-          border-bottom: 2px solid #C6831B;
-        }
-        .md-metric-icon {
-          width: 26px;
-          height: 26px;
-          border-radius: 7px;
-          background: #C6831B;
-          color: #FFFFFF;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-        }
-        .md-metric-label {
-          font-size: 0.68rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: #F7DB7A;
-          line-height: 1.2;
-        }
-        .md-metric-body {
-          padding: 1rem 1.1rem 1.15rem;
-          background: #FFFFFF;
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-        .md-metric-value {
-          font-family: var(--font-heading);
-          font-size: 1.18rem;
-          font-weight: 800;
-          color: #0D3B1E;
-          line-height: 1.25;
-          margin-bottom: 0.25rem;
-        }
-        .md-metric-note {
-          font-size: 0.76rem;
-          font-weight: 600;
-          color: #C6831B;
-        }
-
-        /* ==========================================================================
-           3. TWO-COLUMN DESKTOP PORTAL LAYOUT
-           ========================================================================== */
+        /* 2. Gallery Workspace */
         .md-portal-section {
-          padding: 0.5rem 0 4.5rem;
+          padding: clamp(2.25rem, 4vw, 3.5rem) 0 clamp(3.5rem, 5vw, 4.75rem);
+          scroll-margin-top: 7rem;
         }
-        .md-mobile-toc-wrap,
-        .md-mobile-toc {
-          display: none;
+        .md-workspace-container {
+          max-width: 1180px;
         }
         .md-layout-grid {
           display: grid;
-          grid-template-columns: 260px minmax(0, 1fr);
+          grid-template-columns: 245px minmax(0, 1fr);
           gap: 2.25rem;
           align-items: start;
         }
+
+        /* Left Sidebar Rail */
         .md-sidebar {
           position: sticky;
           top: 6.75rem;
         }
         .md-sidebar-card {
           background: #FFFFFF;
-          border-radius: 18px;
+          border-radius: 20px;
           border: 1px solid rgba(13, 59, 30, 0.1);
           box-shadow: 0 8px 24px rgba(13, 59, 30, 0.05);
           padding: 1.25rem;
         }
         .md-sidebar-header {
-          padding-bottom: 0.9rem;
-          margin-bottom: 0.85rem;
+          padding-bottom: 0.85rem;
+          margin-bottom: 0.75rem;
           border-bottom: 1px solid rgba(13, 59, 30, 0.08);
           display: flex;
           flex-direction: column;
+          gap: 0.15rem;
         }
         .md-sidebar-eyebrow {
           font-family: var(--font-heading);
-          font-size: 0.72rem;
+          font-size: 0.68rem;
           font-weight: 800;
-          letter-spacing: 0.08em;
-          color: #C6831B;
+          letter-spacing: 0.1em;
+          color: #C8962E;
         }
         .md-sidebar-sub {
-          font-size: 0.82rem;
+          font-size: 0.78rem;
           color: var(--text-muted);
-          margin-top: 0.15rem;
+          font-weight: 600;
         }
         .md-sidebar-nav {
           display: flex;
@@ -915,8 +745,8 @@ export const MandatoryDisclosure = () => {
           color: #0D3B1E;
         }
         .md-sidebar-link.is-active {
-          background: rgba(198, 131, 27, 0.1);
-          border-left-color: #C6831B;
+          background: #FAF9F6;
+          border-left-color: #C8962E;
           color: #0D3B1E;
           font-weight: 700;
         }
@@ -934,7 +764,7 @@ export const MandatoryDisclosure = () => {
           flex-shrink: 0;
         }
         .md-sidebar-link.is-active .md-sidebar-code {
-          background: #C6831B;
+          background: #C8962E;
           color: #FFFFFF;
         }
         .md-sidebar-icon {
@@ -942,7 +772,7 @@ export const MandatoryDisclosure = () => {
           flex-shrink: 0;
         }
         .md-sidebar-link.is-active .md-sidebar-icon {
-          color: #C6831B;
+          color: #C8962E;
         }
         .md-sidebar-footer {
           margin-top: 1rem;
@@ -967,355 +797,348 @@ export const MandatoryDisclosure = () => {
           background: #14532D;
         }
 
-        /* ==========================================================================
-           SECTION HEADERS & SCROLL MARGIN
-           ========================================================================== */
+        /* Mobile TOC */
+        .md-mobile-toc-wrap {
+          display: none;
+          margin-bottom: 1.5rem;
+        }
+        .md-mobile-toc-scroll-box {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .md-mobile-toc {
+          display: flex;
+          gap: 0.55rem;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding: 0.25rem 0;
+          flex: 1;
+        }
+        .md-mobile-toc::-webkit-scrollbar {
+          display: none;
+        }
+        .md-mobile-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.55rem 0.95rem;
+          border-radius: 9999px;
+          background: #FFFFFF;
+          border: 1px solid rgba(13, 59, 30, 0.16);
+          color: #0D3B1E;
+          font-family: var(--font-heading);
+          font-size: 0.8rem;
+          font-weight: 700;
+          white-space: nowrap;
+          flex-shrink: 0;
+          cursor: pointer;
+        }
+        .md-mobile-pill.is-active {
+          background: #0D3B1E;
+          border-color: #0D3B1E;
+          color: #FFFFFF;
+        }
+        .md-mobile-toc-arrow {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          border: 1px solid rgba(13, 59, 30, 0.16);
+          color: #0D3B1E;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          cursor: pointer;
+        }
+
+        /* Content Stack & Section Headers */
         .md-content-stack {
           display: flex;
           flex-direction: column;
-          gap: 3rem;
+          gap: 2rem;
           min-width: 0;
         }
-        .md-section-block {
-          scroll-margin-top: 7.5rem;
-        }
         .md-section-head {
-          margin-bottom: 1.25rem;
+          margin-bottom: 1.5rem;
         }
         .md-section-tag {
           display: inline-block;
           font-family: var(--font-heading);
           font-size: 0.72rem;
-          font-weight: 800;
-          text-transform: uppercase;
+          font-weight: 700;
           letter-spacing: 0.08em;
-          color: #C6831B;
-          background: rgba(198, 131, 27, 0.12);
-          border: 1px solid rgba(198, 131, 27, 0.3);
-          padding: 0.25rem 0.75rem;
-          border-radius: 9999px;
-          margin-bottom: 0.55rem;
+          text-transform: uppercase;
+          color: #C8962E;
+          margin-bottom: 0.35rem;
         }
         .md-section-title {
-          font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+          font-size: clamp(1.45rem, 2.5vw, 1.9rem);
           font-weight: 800;
           color: #0D3B1E;
           margin: 0;
+          line-height: 1.25;
         }
         .md-section-desc {
-          margin-top: 0.45rem;
           font-size: 0.94rem;
           color: var(--text-muted);
+          margin: 0.45rem 0 0;
           line-height: 1.6;
         }
-        .md-subhead {
-          font-size: 1.05rem;
-          font-weight: 800;
-          color: #0D3B1E;
-          margin: 1.75rem 0 1rem;
-        }
-        .md-section-block > .md-subhead:first-of-type {
-          margin-top: 0.25rem;
-        }
 
-        /* ==========================================================================
-           SECTION A: EDITORIAL BENTO INSTITUTIONAL CARDS
-           ========================================================================== */
-        .md-a-primary-grid {
-          display: grid;
-          grid-template-columns: 1.45fr 1fr 0.85fr;
-          gap: 1rem;
-          margin-bottom: 1rem;
-        }
-        .md-a-primary-card {
-          position: relative;
-          background: #0D3B1E;
-          border-radius: 16px;
-          padding: 1.25rem 1.35rem;
-          border: 1.5px solid rgba(198, 131, 27, 0.65);
-          box-shadow: 0 12px 26px rgba(13, 59, 30, 0.16);
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          gap: 0.35rem;
-          overflow: hidden;
-        }
-        .md-a-watermark {
-          position: absolute;
-          right: -18px;
-          bottom: -18px;
-          width: 84px;
-          height: 84px;
-          border-radius: 50%;
-          border: 1px solid rgba(242, 202, 82, 0.16);
-          box-shadow: inset 0 0 0 10px rgba(198, 131, 27, 0.08);
-          pointer-events: none;
-        }
-        .md-a-primary-label {
-          font-size: 0.7rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.07em;
-          color: #F7DB7A;
-          position: relative;
-          z-index: 1;
-        }
-        .md-a-primary-value {
-          font-family: var(--font-heading);
-          font-size: 1.15rem;
-          font-weight: 800;
-          color: #FFFFFF;
-          line-height: 1.25;
-          position: relative;
-          z-index: 1;
-        }
+        /* Copy Button */
         .md-cell-copy-row {
-          display: inline-flex;
+          display: flex;
           align-items: center;
           gap: 0.55rem;
           flex-wrap: wrap;
-          position: relative;
-          z-index: 1;
         }
         .md-copy-btn {
           display: inline-flex;
           align-items: center;
-          gap: 0.25rem;
-          padding: 0.22rem 0.58rem;
+          gap: 0.3rem;
+          padding: 0.25rem 0.55rem;
           border-radius: 6px;
-          background: rgba(255, 255, 255, 0.95);
-          border: 1px solid rgba(13, 59, 30, 0.18);
+          background: rgba(13, 59, 30, 0.06);
+          border: 1px solid rgba(13, 59, 30, 0.14);
           color: #0D3B1E;
-          font-size: 0.7rem;
+          font-size: 0.72rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.2s ease;
         }
-        .md-copy-btn:hover {
-          border-color: #C6831B;
-          color: #C6831B;
+        .md-copy-btn.is-dark {
+          background: rgba(255, 255, 255, 0.14);
+          border-color: rgba(243, 198, 105, 0.42);
+          color: #F3C669;
         }
         .md-copy-btn.is-copied {
-          background: #C6831B;
-          border-color: #C6831B;
+          background: #C8962E;
+          border-color: #C8962E;
           color: #FFFFFF;
-        }
-        .md-a-secondary-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.9rem;
-        }
-        .md-a-sec-card {
-          background: #FAF9F6;
-          border-radius: 14px;
-          padding: 1.1rem 1.2rem;
-          border: 1px solid rgba(13, 59, 30, 0.1);
-          border-left: 4px solid #0D3B1E;
-          box-shadow: 0 4px 14px rgba(13, 59, 30, 0.04);
-          min-width: 0;
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
-        }
-        .md-a-sec-card:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 10px 22px rgba(13, 59, 30, 0.08);
-        }
-        .md-a-sec-card.is-wide {
-          grid-column: span 2;
-        }
-        .md-a-sec-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.5rem;
-          margin-bottom: 0.45rem;
-        }
-        .md-a-sec-label {
-          font-size: 0.7rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: var(--text-muted);
-        }
-        .md-a-sec-icon {
-          width: 30px;
-          height: 30px;
-          border-radius: 50%;
-          background: rgba(13, 59, 30, 0.08);
-          color: #0D3B1E;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-        }
-        .md-a-sec-val {
-          font-size: 0.94rem;
-          font-weight: 700;
-          color: #0D3B1E;
-          line-height: 1.48;
-          overflow-wrap: break-word;
-        }
-        .md-email-text {
-          white-space: nowrap;
-          text-decoration: none;
-        }
-        .md-email-text:hover {
-          color: #C6831B;
         }
 
-        /* ==========================================================================
-           SECTION B: EMBOSSED OFFICIAL CERTIFICATE DOSSIERS
-           ========================================================================== */
-        .md-docs-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1rem;
-        }
-        .md-doc-card {
-          position: relative;
+        /* Section A: Unified Institutional Profile Card */
+        .md-profile-card {
           background: #FFFFFF;
-          border-radius: 16px;
+          border-radius: 22px;
           border: 1px solid rgba(13, 59, 30, 0.12);
-          box-shadow: 0 8px 22px rgba(13, 59, 30, 0.05);
-          display: flex;
-          align-items: stretch;
+          box-shadow: 0 14px 36px rgba(13, 59, 30, 0.08);
           overflow: hidden;
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-        .md-doc-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 28px rgba(13, 59, 30, 0.1);
-        }
-        .md-doc-ribbon {
-          width: 44px;
-          background: linear-gradient(180deg, #C6831B 0%, #A8680B 100%);
+        .md-profile-banner {
+          background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.22), transparent 60%), #0D3B1E;
           color: #FFFFFF;
-          font-family: var(--font-heading);
-          font-size: 0.92rem;
-          font-weight: 800;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          letter-spacing: 0.04em;
-        }
-        .md-doc-watermark {
-          position: absolute;
-          right: -14px;
-          bottom: -14px;
-          color: #0D3B1E;
-          opacity: 0.05;
-          transform: rotate(-12deg);
-          pointer-events: none;
-        }
-        .md-doc-body {
-          position: relative;
-          z-index: 1;
-          padding: 1.15rem 1.2rem;
-          flex: 1;
-          min-width: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 0.6rem;
-        }
-        .md-doc-top {
+          padding: clamp(1.5rem, 3vw, 2.25rem);
+          border-top: 4px solid #C8962E;
+          border-bottom: 2px solid rgba(212, 175, 55, 0.45);
           display: flex;
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: 0.45rem;
+          gap: 1.25rem;
         }
-        .md-doc-verify-tag {
-          font-size: 0.66rem;
-          font-weight: 800;
+        .md-profile-banner-label {
+          display: block;
+          font-size: 0.68rem;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.07em;
-          color: #C6831B;
+          letter-spacing: 0.08em;
+          color: #F3C669;
+          margin-bottom: 0.25rem;
         }
-        .md-doc-title {
-          font-size: 0.98rem;
+        .md-profile-banner-name {
+          font-family: var(--font-heading);
+          font-size: clamp(1.3rem, 2.3vw, 1.65rem);
           font-weight: 800;
-          color: #0D3B1E;
-          line-height: 1.38;
-          margin: 0;
+          color: #FFFFFF;
         }
-        .md-doc-divider {
-          border-top: 1px dashed rgba(13, 59, 30, 0.16);
-          margin: 0.1rem 0;
+        .md-profile-banner-codes {
+          display: flex;
+          gap: 0.85rem;
+          flex-wrap: wrap;
         }
-        .md-doc-meta {
-          font-size: 0.82rem;
-          color: var(--text-muted);
-          line-height: 1.5;
-          margin: 0;
+        .md-profile-code-box {
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border-radius: 12px;
+          padding: 0.6rem 0.9rem;
         }
-        .md-doc-status-pill {
+        .md-profile-code-val {
+          font-family: var(--font-heading);
+          font-size: 1.15rem;
+          font-weight: 800;
+          color: #FFFFFF;
+        }
+        .md-profile-specs {
+          padding: 1.65rem;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+        .md-spec-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.85rem;
+          background: #FAF9F6;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          border-radius: 14px;
+          padding: 0.95rem 1.1rem;
+          transition: background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .md-spec-item:hover {
+          background: #FFFFFF;
+          box-shadow: 0 8px 20px rgba(13, 59, 30, 0.08);
+          border-color: rgba(212, 175, 55, 0.35);
+        }
+        .md-spec-item.is-wide {
+          grid-column: span 2;
+        }
+        .md-spec-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: #0D3B1E;
+          border: 1.5px solid #C8962E;
+          color: #F3C669;
           display: inline-flex;
           align-items: center;
-          gap: 0.4rem;
-          padding: 0.25rem 0.65rem;
-          border-radius: 9999px;
-          background: rgba(13, 59, 30, 0.07);
-          border: 1px solid rgba(13, 59, 30, 0.18);
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .md-spec-label {
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 0.2rem;
+        }
+        .md-spec-val {
+          font-size: 0.94rem;
+          font-weight: 600;
           color: #0D3B1E;
+          line-height: 1.45;
+        }
+        .md-email-text {
+          overflow-wrap: anywhere;
+          text-decoration: none;
+        }
+
+        /* Section B: 2-Column Embossed Certificate Dossiers */
+        .md-cert-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.35rem;
+        }
+        .md-cert-card {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 65%, #FAF9F6 100%);
+          border-radius: 18px;
+          padding: 1.5rem;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          border-left: 4px solid #C8962E;
+          box-shadow: 0 6px 18px rgba(13, 59, 30, 0.05);
+          display: flex;
+          flex-direction: column;
+          gap: 0.7rem;
+          transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .md-cert-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 14px 30px rgba(13, 59, 30, 0.11);
+        }
+        .md-cert-watermark {
+          position: absolute;
+          right: -12px;
+          bottom: -14px;
+          color: #0D3B1E;
+          opacity: 0.04;
+          transform: rotate(-10deg) scale(1.25);
+          pointer-events: none;
+        }
+        .md-cert-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          position: relative;
+          z-index: 1;
+        }
+        .md-cert-num {
+          width: 34px;
+          height: 34px;
+          border-radius: 9px;
+          background: #0D3B1E;
+          color: #F3C669;
+          font-family: var(--font-heading);
+          font-size: 0.85rem;
+          font-weight: 800;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .md-cert-verified {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.24rem 0.7rem;
+          border-radius: 9999px;
+          background: #ECFDF5;
+          border: 1px solid #A7F3D0;
+          color: #065F46;
           font-size: 0.72rem;
           font-weight: 700;
         }
-        .md-status-glow-dot {
-          width: 7px;
-          height: 7px;
+        .md-status-dot {
+          width: 6px;
+          height: 6px;
           border-radius: 50%;
-          background: #16A34A;
-          box-shadow: 0 0 6px rgba(22, 163, 74, 0.75);
-          flex-shrink: 0;
+          background: #10B981;
+          box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
         }
-        .md-inspection-notice {
-          margin-top: 1.25rem;
-          padding: 1.15rem 1.35rem;
-          background: #FFFFFF;
-          border: 1.5px solid #C6831B;
-          border-radius: 16px;
-          display: flex;
-          align-items: flex-start;
-          gap: 0.9rem;
+        .md-cert-title {
+          font-size: 1.02rem;
+          font-weight: 700;
+          color: #0D3B1E;
+          line-height: 1.38;
+          margin: 0;
+          position: relative;
+          z-index: 1;
         }
-        .md-notice-icon {
-          color: #C6831B;
-          flex-shrink: 0;
-          margin-top: 0.1rem;
-        }
-        .md-notice-text {
-          font-size: 0.88rem;
-          color: var(--text-body);
-          line-height: 1.6;
+        .md-cert-authority {
+          font-size: 0.84rem;
+          color: var(--text-muted);
+          margin: auto 0 0;
+          line-height: 1.45;
+          position: relative;
+          z-index: 1;
         }
 
-        /* ==========================================================================
-           SECTION C: TIERED FEE MATRIX & OVERSIGHT BODIES
-           ========================================================================== */
+        /* Section C: Two-Tone Tiered Fee Cards & Governance */
         .md-fee-grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 1rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.35rem;
+          margin-bottom: 1.5rem;
         }
         .md-fee-card {
-          background: #FFFFFF;
-          border-radius: 16px;
-          border: 1px solid rgba(13, 59, 30, 0.12);
-          border-top: 3px solid #C6831B;
-          box-shadow: 0 8px 22px rgba(13, 59, 30, 0.06);
+          background: #FAF9F6;
+          border-radius: 18px;
           overflow: hidden;
+          border: 1px solid rgba(13, 59, 30, 0.12);
+          box-shadow: 0 6px 18px rgba(13, 59, 30, 0.05);
           display: flex;
           flex-direction: column;
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-        .md-fee-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 28px rgba(13, 59, 30, 0.1);
-        }
-        .md-fee-card-header {
+        .md-fee-card-head {
           background: #0D3B1E;
-          padding: 1rem 1.1rem;
-          border-bottom: 3px solid #C6831B;
+          padding: 1.15rem 1.35rem;
+          border-bottom: 2px solid #C8962E;
         }
         .md-fee-grade-badge {
           display: inline-block;
@@ -1323,97 +1146,94 @@ export const MandatoryDisclosure = () => {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.06em;
-          color: #F7DB7A;
-          background: rgba(242, 202, 82, 0.16);
-          border: 1px solid rgba(242, 202, 82, 0.35);
-          padding: 0.18rem 0.55rem;
+          color: #F3C669;
+          background: rgba(212, 175, 55, 0.24);
+          border: 1px solid rgba(243, 198, 105, 0.35);
+          padding: 0.22rem 0.65rem;
           border-radius: 9999px;
-          margin-bottom: 0.45rem;
+          margin-bottom: 0.5rem;
         }
         .md-fee-name {
-          font-size: 1.05rem;
-          font-weight: 700;
+          font-size: 1.15rem;
+          font-weight: 800;
           color: #FFFFFF;
           margin: 0;
         }
+        .md-fee-card-body {
+          padding: 1.25rem 1.35rem;
+          flex: 1;
+        }
         .md-fee-list {
           list-style: none;
-          padding: 1.1rem;
-          margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 0.55rem;
+          gap: 0.6rem;
+          margin: 0;
+          padding: 0;
         }
         .md-fee-list li {
           display: flex;
           align-items: flex-start;
-          gap: 0.45rem;
-          font-size: 0.83rem;
+          gap: 0.55rem;
+          font-size: 0.88rem;
           color: var(--text-body);
-          line-height: 1.4;
+          line-height: 1.45;
         }
         .md-fee-check {
-          color: #C6831B;
+          color: #C8962E;
           flex-shrink: 0;
           margin-top: 2px;
         }
         .md-academic-strip {
-          margin-top: 1.25rem;
+          background: #FFFFFF;
+          border-radius: 16px;
+          padding: 1.25rem 1.5rem;
+          border: 1px solid rgba(13, 59, 30, 0.12);
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1rem;
-        }
-        .md-academic-item {
-          background: #F6F4EC;
-          border: 1px solid rgba(13, 59, 30, 0.08);
-          border-radius: 14px;
-          padding: 1rem 1.2rem;
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
         }
         .md-academic-label {
           display: block;
           font-size: 0.72rem;
-          font-weight: 800;
+          font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.06em;
-          color: #C6831B;
+          color: #C8962E;
           margin-bottom: 0.3rem;
         }
         .md-academic-item p {
-          margin: 0;
-          font-size: 0.86rem;
-          color: #0D3B1E;
+          font-size: 0.88rem;
+          color: var(--text-body);
           line-height: 1.55;
+          margin: 0;
         }
         .md-committees-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1rem;
+          gap: 1.35rem;
         }
         .md-committee-card {
-          background: linear-gradient(135deg, #FAF9F6 0%, rgba(198, 131, 27, 0.08) 100%);
-          border-radius: 16px;
-          padding: 1.4rem;
-          border: 1.5px solid rgba(13, 59, 30, 0.22);
-          box-shadow: 0 8px 22px rgba(13, 59, 30, 0.06);
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
-        }
-        .md-committee-card:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 14px 28px rgba(13, 59, 30, 0.1);
+          background: linear-gradient(90deg, #FAF9F6 0%, #FFFFFF 100%);
+          border-radius: 18px;
+          padding: 1.45rem;
+          border: 1px solid rgba(13, 59, 30, 0.15);
+          box-shadow: 0 4px 14px rgba(13, 59, 30, 0.05);
         }
         .md-committee-head {
           display: flex;
           align-items: center;
           gap: 0.75rem;
-          margin-bottom: 0.75rem;
+          margin-bottom: 0.65rem;
         }
         .md-committee-icon {
-          width: 40px;
-          height: 40px;
+          width: 38px;
+          height: 38px;
           border-radius: 50%;
           background: #0D3B1E;
-          border: 2px solid #C6831B;
-          color: #F2CA52;
+          border: 1.5px solid #C8962E;
+          color: #F3C669;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -1426,54 +1246,44 @@ export const MandatoryDisclosure = () => {
           margin: 0;
         }
         .md-committee-card p {
-          margin: 0;
           font-size: 0.88rem;
           color: var(--text-body);
           line-height: 1.6;
+          margin: 0;
         }
 
-        /* ==========================================================================
-           SECTION D: ASYMMETRIC FACULTY SPOTLIGHT
-           ========================================================================== */
-        .md-faculty-layout {
+        /* Section D: High-Contrast Spotlight Grid */
+        .md-faculty-row {
           display: grid;
-          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
-          gap: 1.25rem;
-          align-items: stretch;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.35rem;
         }
-        .md-ratio-spotlight {
-          background-color: #0D3B1E;
-          background-image: radial-gradient(circle at 80% 20%, rgba(198, 131, 27, 0.24) 0%, transparent 55%);
-          color: #FAF9F6;
+        .md-ratio-card {
+          background: radial-gradient(circle at top right, rgba(243, 198, 105, 0.2), transparent 58%), #0D3B1E;
+          color: #FFFFFF;
           border-radius: 20px;
-          padding: 1.85rem;
-          border: 1.5px solid #C6831B;
-          box-shadow: 0 16px 36px rgba(13, 59, 30, 0.22);
+          padding: 1.75rem;
+          border: 1px solid rgba(212, 175, 55, 0.55);
+          box-shadow: 0 14px 32px rgba(13, 59, 30, 0.18);
           display: flex;
           flex-direction: column;
           justify-content: center;
         }
         .md-ratio-eyebrow {
-          font-family: var(--font-heading);
-          font-size: 0.7rem;
+          font-size: 0.72rem;
           font-weight: 700;
           letter-spacing: 0.08em;
-          color: #F7DB7A;
-          margin-bottom: 0.4rem;
+          text-transform: uppercase;
+          color: #F3C669;
+          margin-bottom: 0.35rem;
         }
         .md-ratio-number {
           font-family: var(--font-heading);
-          font-size: clamp(2.5rem, 4vw, 3.35rem);
+          font-size: 2.85rem;
           font-weight: 800;
-          color: #C6831B;
+          color: #F3C669;
           line-height: 1.05;
-        }
-        .md-ratio-label {
-          font-family: var(--font-heading);
-          font-size: 1.1rem;
-          font-weight: 700;
-          color: #FFFFFF;
-          margin: 0.3rem 0 0.75rem;
+          margin-bottom: 0.65rem;
         }
         .md-ratio-desc {
           font-size: 0.86rem;
@@ -1481,320 +1291,213 @@ export const MandatoryDisclosure = () => {
           line-height: 1.55;
           margin: 0;
         }
-        .md-faculty-cards {
+        .md-support-card {
+          background: #FFFFFF;
+          border-radius: 20px;
+          padding: 1.65rem;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          border-top: 3px solid #C8962E;
+          box-shadow: 0 8px 22px rgba(13, 59, 30, 0.07);
           display: flex;
           flex-direction: column;
-          gap: 0.85rem;
+          gap: 0.7rem;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .md-faculty-card {
-          background: #FFFFFF;
-          border-radius: 16px;
-          padding: 1.15rem 1.25rem;
-          border: 1px solid rgba(13, 59, 30, 0.1);
-          border-top: 3px solid #C6831B;
-          box-shadow: 0 6px 18px rgba(13, 59, 30, 0.06);
-          display: flex;
-          align-items: center;
-          gap: 0.95rem;
-          flex: 1;
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
+        .md-support-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 16px 32px rgba(13, 59, 30, 0.12);
         }
-        .md-faculty-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 28px rgba(13, 59, 30, 0.11);
-        }
-        .md-faculty-icon {
-          width: 40px;
-          height: 40px;
-          border-radius: 12px;
-          background: rgba(198, 131, 27, 0.12);
-          color: #C6831B;
+        .md-support-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: #0D3B1E;
+          border: 1.5px solid #C8962E;
+          color: #F3C669;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          flex-shrink: 0;
         }
-        .md-faculty-role {
-          display: block;
-          font-size: 0.72rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: var(--text-muted);
-          margin-bottom: 0.2rem;
-        }
-        .md-faculty-val {
-          font-size: 0.96rem;
-          font-weight: 700;
+        .md-support-title {
+          font-size: 1.06rem;
+          font-weight: 800;
           color: #0D3B1E;
-          line-height: 1.4;
+          margin: 0;
+        }
+        .md-support-desc {
+          font-size: 0.88rem;
+          color: var(--text-body);
+          line-height: 1.6;
+          margin: 0;
         }
 
-        /* ==========================================================================
-           SECTION E: BENTO INFRASTRUCTURE SPECIFICATION GRID
-           ========================================================================== */
-        .md-bento-grid {
+        /* Section E: Architectural Spec Gallery */
+        .md-campus-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1rem;
+          gap: 1.35rem;
+          margin-bottom: 1.35rem;
         }
-        .md-bento-card {
+        .md-campus-card {
           position: relative;
-          background: linear-gradient(145deg, #0D3B1E 0%, #14532D 100%);
-          border-radius: 16px;
-          padding: 1.35rem;
-          border: 1px solid #C6831B;
-          color: #FFFFFF;
-          box-shadow: 0 10px 24px rgba(13, 59, 30, 0.14);
+          overflow: hidden;
+          background: #FFFFFF;
+          border-radius: 18px;
+          padding: 1.55rem;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          box-shadow: 0 6px 18px rgba(13, 59, 30, 0.05);
           display: flex;
           flex-direction: column;
-          gap: 0.45rem;
-          overflow: hidden;
-          transition: transform 0.22s ease, box-shadow 0.22s ease;
+          gap: 0.6rem;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .md-bento-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 16px 32px rgba(13, 59, 30, 0.22);
-        }
-        .md-bento-watermark {
-          position: absolute;
-          right: -14px;
-          bottom: -14px;
-          color: #F2CA52;
-          opacity: 0.08;
-          pointer-events: none;
-        }
-        .md-bento-icon {
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
-          background: rgba(242, 202, 82, 0.18);
-          border: 1.5px solid #C6831B;
-          color: #F2CA52;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          margin-bottom: 0.25rem;
-          position: relative;
-          z-index: 1;
-        }
-        .md-bento-metric {
-          font-family: var(--font-heading);
-          font-size: 1rem;
-          font-weight: 800;
-          color: #F7DB7A;
-          position: relative;
-          z-index: 1;
-        }
-        .md-bento-value {
-          font-size: 0.86rem;
-          color: #E6EFE8;
-          line-height: 1.5;
-          position: relative;
-          z-index: 1;
-        }
-        .md-bento-hover-bar {
+        .md-campus-card::after {
+          content: '';
           position: absolute;
           left: 0;
           right: 0;
           bottom: 0;
-          height: 3px;
-          background: #C6831B;
+          height: 4px;
+          background: #C8962E;
           transform: scaleX(0);
           transform-origin: left;
           transition: transform 0.28s ease;
         }
-        .md-bento-card:hover .md-bento-hover-bar {
+        .md-campus-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 14px 28px rgba(13, 59, 30, 0.1);
+        }
+        .md-campus-card:hover::after {
           transform: scaleX(1);
         }
-
-        /* ==========================================================================
-           BOTTOM VERIFICATION BANNER
-           ========================================================================== */
-        .md-verify-banner {
+        .md-campus-watermark {
+          position: absolute;
+          right: -12px;
+          bottom: -12px;
+          color: #0D3B1E;
+          opacity: 0.045;
+          pointer-events: none;
+        }
+        .md-campus-icon {
+          width: 42px;
+          height: 42px;
+          border-radius: 11px;
           background: #0D3B1E;
-          border-radius: 20px;
-          padding: 1.75rem 2rem;
-          border-top: 4px solid #C6831B;
+          border: 1px solid rgba(212, 175, 55, 0.5);
+          color: #F3C669;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 0.2rem;
+          position: relative;
+          z-index: 1;
+        }
+        .md-campus-title {
+          font-size: 1.04rem;
+          font-weight: 800;
+          color: #0D3B1E;
+          margin: 0;
+          position: relative;
+          z-index: 1;
+        }
+        .md-campus-desc {
+          font-size: 0.86rem;
+          color: var(--text-body);
+          line-height: 1.55;
+          margin: 0;
+          position: relative;
+          z-index: 1;
+        }
+        .md-safety-footnote {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.65rem;
+          background: #FFFFFF;
+          border: 1px solid rgba(13, 59, 30, 0.1);
+          border-radius: 14px;
+          padding: 0.95rem 1.25rem;
+          font-size: 0.86rem;
+          color: var(--text-body);
+          line-height: 1.55;
+        }
+
+        /* Bottom Section Stepper */
+        .md-section-stepper {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          gap: 1rem;
           flex-wrap: wrap;
-          gap: 1.25rem;
-          box-shadow: 0 14px 32px rgba(13, 59, 30, 0.16);
+          padding-top: 1.25rem;
+          border-top: 1px solid rgba(13, 59, 30, 0.1);
         }
-        .md-verify-eyebrow {
-          display: block;
+        .md-stepper-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.65rem 1.15rem;
+          border-radius: 9999px;
           font-family: var(--font-heading);
-          font-size: 0.72rem;
+          font-size: 0.84rem;
           font-weight: 700;
-          letter-spacing: 0.08em;
-          color: #F7DB7A;
-          margin-bottom: 0.25rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
         }
-        .md-verify-title {
-          font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-          font-weight: 800;
+        .md-stepper-btn.is-prev {
+          background: #FFFFFF;
+          color: #0D3B1E;
+          border: 1px solid rgba(13, 59, 30, 0.2);
+        }
+        .md-stepper-btn.is-prev:hover {
+          border-color: #C8962E;
+          background: #FAF9F6;
+        }
+        .md-stepper-btn.is-next {
+          background: #0D3B1E;
           color: #FFFFFF;
-          margin: 0;
+          border: 1px solid #0D3B1E;
         }
-
-        /* ==========================================================================
-           TABLET & MOBILE RESPONSIVENESS
-           ========================================================================== */
-        @media (max-width: 1180px) {
-          .md-fee-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .md-a-primary-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .md-a-primary-card:first-child {
-            grid-column: span 2;
-          }
+        .md-stepper-btn.is-next:hover {
+          background: #14532D;
+          border-color: #C8962E;
         }
 
         @media (max-width: 1024px) {
-          .md-hero {
-            padding: 3.25rem 0 4.25rem;
-          }
-          .md-metrics-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+          .md-layout-grid {
+            grid-template-columns: minmax(0, 1fr);
           }
           .md-sidebar {
             display: none;
           }
-          .md-layout-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 1.5rem;
-          }
           .md-mobile-toc-wrap {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 1rem;
+            display: block;
           }
-          .md-mobile-toc-scroll-box {
-            position: relative;
-            width: 100%;
-            min-width: 0;
-          }
-          .md-mobile-toc {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            gap: 0.55rem;
-            padding: 0.25rem 2.25rem 0.45rem 0;
-          }
-          .md-mobile-toc::-webkit-scrollbar {
-            display: none;
-          }
-          .md-mobile-toc-arrow {
-            position: absolute;
-            right: 0;
-            top: 0;
-            bottom: 0.45rem;
-            width: 2.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 0.15rem;
-            background: linear-gradient(to left, #FAF9F6 55%, rgba(250, 249, 246, 0));
-            color: #0D3B1E;
-            border: none;
-            cursor: pointer;
-            z-index: 2;
-          }
-          .md-mobile-toc-caption {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.2rem;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            align-self: flex-end;
-          }
-          .md-mobile-pill {
-            flex: 0 0 auto;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.55rem 0.95rem;
-            border-radius: 9999px;
-            background: #FFFFFF;
-            border: 1px solid rgba(13, 59, 30, 0.16);
-            color: #0D3B1E;
-            font-family: var(--font-heading);
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-          }
-          .md-mobile-pill.is-active {
-            background: #0D3B1E;
-            border-color: #0D3B1E;
-            color: #FFFFFF;
-          }
-          .md-faculty-layout {
-            grid-template-columns: minmax(0, 1fr);
-          }
-          .md-bento-grid {
+          .md-faculty-row,
+          .md-campus-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
-
         @media (max-width: 767px) {
           .md-hero {
-            padding: 2.5rem 0 3.75rem;
+            padding: 3rem 0 2.25rem;
           }
-          .md-hero-title {
-            font-size: 1.8rem;
+          .md-profile-banner,
+          .md-profile-specs {
+            padding: 1.25rem;
           }
-          .md-metrics-band {
-            margin-top: -2rem;
-            margin-bottom: 1.75rem;
-          }
-          .md-metrics-grid {
-            gap: 0.65rem;
-          }
-          .md-metric-head {
-            padding: 0.6rem 0.75rem;
-          }
-          .md-metric-body {
-            padding: 0.8rem 0.85rem;
-          }
-          .md-metric-value {
-            font-size: 0.96rem;
-          }
-          .md-section-block {
-            scroll-margin-top: 5.5rem;
-          }
-          .md-content-stack {
-            gap: 2.25rem;
-          }
-          .md-a-primary-grid,
-          .md-a-secondary-grid,
-          .md-docs-grid,
-          .md-fee-grid,
+          .md-profile-specs,
           .md-academic-strip,
-          .md-committees-grid,
-          .md-bento-grid {
+          .md-committees-grid {
             grid-template-columns: minmax(0, 1fr);
           }
-          .md-a-primary-card:first-child,
-          .md-a-sec-card.is-wide {
+          .md-spec-item.is-wide {
             grid-column: span 1;
           }
-          .md-email-text {
-            white-space: normal;
-            overflow-wrap: anywhere;
+          .md-section-stepper {
+            flex-direction: column;
+            align-items: stretch;
           }
-          .md-verify-banner {
-            padding: 1.35rem;
-            border-radius: 16px;
-          }
-          .md-verify-banner a {
+          .md-stepper-btn {
             width: 100%;
             justify-content: center;
           }

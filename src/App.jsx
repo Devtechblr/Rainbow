@@ -12,6 +12,7 @@ import MandatoryDisclosure from './pages/MandatoryDisclosure';
 import Gallery from './pages/Gallery';
 import Admissions from './pages/Admissions';
 import ApplyNow from './pages/ApplyNow';
+import GirlsPUCollege from './pages/GirlsPUCollege';
 
 const AppContent = () => {
   const location = useLocation();
@@ -33,6 +34,7 @@ const AppContent = () => {
               {/* Official Redesigned Routes */}
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<AboutUs />} />
+              <Route path="/girls-pu-college" element={<GirlsPUCollege />} />
               <Route path="/mandatory-disclosure" element={<MandatoryDisclosure />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/admissions" element={<Admissions />} />

@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   ShieldCheck
 } from 'lucide-react';
-import { schoolInfo } from '../data/schoolData';
+import { schoolInfo, academicPrograms } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
 import MobileCardCarousel from '../components/MobileCardCarousel';
 
@@ -49,7 +49,7 @@ export const Home = () => {
       badge: 'Interactive Learning',
       headline: 'Classrooms Engineered for Active Engagement',
       description:
-        'Every classroom is outfitted with high-definition touchscreen display panels, high-ventilation ergonomic layouts, and CBSE-aligned visual media that turns abstract concepts into hands-on student discoveries.',
+        'High-definition interactive touchscreens, ergonomic seating, and CBSE-aligned visual media turn abstract concepts into active discovery.',
       stats: [
         { label: 'Interactive Displays', value: '100% Digital' },
         { label: 'Teacher-Student Ratio', value: '1:25 Optimal' },
@@ -70,7 +70,7 @@ export const Home = () => {
       badge: 'STEM & Discovery',
       headline: 'Where Scientific Hypotheses Become Real Experience',
       description:
-        'Comprehensive laboratory suites equipped with standard reagents, precision optical microscopes, and electronic testing benches. Paired with a networked computer lab for algorithmic logic, Python, and digital literacy.',
+        'Dedicated Physics, Chemistry, and Biology labs paired with a networked computer center for coding, Python, and digital literacy.',
       stats: [
         { label: 'Laboratories', value: 'Composite & IT' },
         { label: 'Safety Protocol', value: 'Strict CBSE Standards' },
@@ -91,7 +91,7 @@ export const Home = () => {
       badge: 'Physical Vitality',
       headline: 'Building Stamina, Teamwork & Sportsmanship',
       description:
-        'Over 4,000 square meters of campus space devoted to outdoor physical vitality. Students train daily under certified physical educators in football, cricket, basketball, track sprints, and mindful morning yoga.',
+        'Spacious outdoor grounds for daily physical education—spanning football, cricket, basketball, athletics, and morning yoga.',
       stats: [
         { label: 'Open Campus', value: '4,000+ Sq. M' },
         { label: 'Structured Sports', value: 'Daily Program' },
@@ -112,7 +112,7 @@ export const Home = () => {
       badge: 'Student Safety',
       headline: 'Uncompromising Child Safety & Care At Every Step',
       description:
-        'A comprehensive protection grid with round-the-clock CCTV surveillance, perimeter security, background-verified personnel, campus first-aid infirmary, and a modern GPS-monitored bus fleet serving East Bengaluru.',
+        '24/7 CCTV surveillance, verified security staff, a campus first-aid infirmary, and GPS-monitored school buses with female attendants.',
       stats: [
         { label: 'CCTV Coverage', value: '24/7 Active' },
         { label: 'Bus Escorts', value: 'Female Attendants' },
@@ -609,6 +609,94 @@ export const Home = () => {
       </section>
 
       {/* ==========================================================================
+          2B. ACADEMIC PROGRAMS: NURSERY TO CLASS 10 (CBSE PATHWAY)
+          ========================================================================== */}
+      <section className="section-padding section-sage" style={{ position: 'relative' }}>
+        <div className="container">
+          <SectionHeader
+            badge="ACADEMIC PATHWAY"
+            badgeVariant="yellow"
+            title="CBSE Learning Stages: Nursery to Class 10"
+            subtitle="Structured, age-appropriate progression combining NEP 2020 experiential learning with CBSE academic rigor."
+          />
+
+          <MobileCardCarousel
+            className="grid-4col home-programs-grid"
+            label="Academic Programs"
+          >
+            {academicPrograms.map((prog) => (
+              <div
+                key={prog.id}
+                className="card-cream home-program-card"
+                style={{
+                  padding: 0,
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid var(--border-light)',
+                  borderTop: `4px solid ${prog.color}`
+                }}
+              >
+                <div style={{ height: '175px', overflow: 'hidden', position: 'relative' }}>
+                  <img
+                    src={prog.image}
+                    alt={prog.title}
+                    loading="lazy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '10px',
+                      left: '10px',
+                      backgroundColor: 'rgba(10, 54, 18, 0.88)',
+                      color: '#F7DB7A',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      padding: '0.25rem 0.7rem',
+                      borderRadius: '9999px',
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    {prog.grades}
+                  </span>
+                </div>
+
+                <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--coral-vibrant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    {prog.badge} · {prog.ageGroup}
+                  </div>
+                  <h3 style={{ fontSize: '1.12rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0, lineHeight: 1.3 }}>
+                    {prog.title}
+                  </h3>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-body)', lineHeight: 1.55, margin: 0, flex: 1 }}>
+                    {prog.description}
+                  </p>
+                  <Link
+                    to="/admissions"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.84rem',
+                      fontWeight: 700,
+                      color: 'var(--plum-deep)',
+                      marginTop: '0.35rem'
+                    }}
+                  >
+                    <span>Eligibility &amp; Admissions</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </MobileCardCarousel>
+        </div>
+      </section>
+
+      {/* ==========================================================================
           3. FACILITIES SECTION: FULL-WIDTH DEEP FOREST GREEN BAND (4-Col Grid)
           ========================================================================== */}
       <section className="section-padding section-plum" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -905,7 +993,7 @@ export const Home = () => {
           background: rgba(13, 59, 30, 0.65);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(198, 131, 27, 0.5);
+          border: 1px solid rgba(212, 175, 55, 0.55);
           color: #F7DB7A;
           padding: 0.42rem 1.1rem;
           border-radius: 9999px;
@@ -957,21 +1045,21 @@ export const Home = () => {
           gap: 0.65rem;
           padding: 0.9rem 2rem;
           border-radius: 9999px;
-          background-color: #C6831B;
-          border: 1px solid #C6831B;
+          background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
+          border: 1px solid rgba(212, 175, 55, 0.55);
           color: #FFFFFF;
           font-family: var(--font-heading);
           font-size: 0.98rem;
           font-weight: 700;
           text-decoration: none;
-          box-shadow: 0 10px 28px rgba(198, 131, 27, 0.45);
-          transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+          box-shadow: 0 8px 24px rgba(212, 175, 55, 0.38);
+          transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
         .hero-cta-primary:hover {
-          background-color: #B07214;
-          border-color: #B07214;
+          background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
+          border-color: #C8962E;
           transform: translateY(-2px);
-          box-shadow: 0 14px 34px rgba(198, 131, 27, 0.55);
+          box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
         }
         .hero-cta-secondary {
           display: inline-flex;
@@ -1035,7 +1123,7 @@ export const Home = () => {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background-color: #C6831B;
+          background-color: #D4AF37;
           flex-shrink: 0;
         }
         .hero-scroll-cue {

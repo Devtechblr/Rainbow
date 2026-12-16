@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Mail, ChevronRight, GraduationCap, Sparkles, Home, Info, FileCheck, Images } from 'lucide-react';
+import { Phone, Mail, ChevronRight, GraduationCap, Sparkles, Home, Info, FileCheck, Images, BookOpen } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 
 export const Navbar = () => {
@@ -14,6 +14,7 @@ export const Navbar = () => {
   const navLinks = [
     { name: 'Home', path: '/', icon: Home },
     { name: 'About Us', path: '/about', icon: Info },
+    { name: 'Girls PU College', path: '/girls-pu-college', icon: BookOpen },
     { name: 'Mandatory Disclosure', path: '/mandatory-disclosure', icon: FileCheck },
     { name: 'Gallery', path: '/gallery', icon: Images },
     { name: 'Admissions', path: '/admissions', icon: GraduationCap }
@@ -130,7 +131,7 @@ export const Navbar = () => {
               }}
               className="hide-sm"
             >
-              CBSE Affiliation: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.affiliation.affiliationNo}</strong> · Code: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.affiliation.schoolCode}</strong>
+              CBSE Affiliation: <strong style={{ color: '#FFFFFF' }}>{schoolInfo.affiliation.affiliationNo}</strong>
             </span>
           </div>
 
@@ -176,34 +177,22 @@ export const Navbar = () => {
       >
         <div className="container">
           <div className="header-container">
-          {/* Complete Official Logo: Transparent blend on frosted pill / ivory header */}
+          {/* Complete Official Logo: Transparent vector crest + crisp wordmark */}
           <Link
             to="/"
             className="header-logo-link"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              height: '100%',
-              overflow: 'hidden',
-              textDecoration: 'none',
-              flexShrink: 0
-            }}
             aria-label="Rainbow Innovative Academy - Home"
           >
             <img
-              src="/images/school/official-ria-logo.jpg"
-              alt="Rainbow Innovative Academy"
-              style={{
-                height: isScrolled ? '76px' : '84px',
-                width: 'auto',
-                objectFit: 'contain',
-                transition: 'height 0.3s ease',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                clipPath: 'inset(0 0.5% 0 0)'
-              }}
-              className="header-official-logo"
+              src="/images/school/ria-crest.svg"
+              alt=""
+              aria-hidden="true"
+              className="header-crest-logo"
             />
+            <span className="header-wordmark">
+              <span className="header-wordmark-main">RAINBOW</span>
+              <span className="header-wordmark-sub">INNOVATIVE ACADEMY</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation (Centered evenly between Logo and CTA) */}
@@ -283,7 +272,7 @@ export const Navbar = () => {
                 overflowY: 'auto',
                 padding: '1rem 1.15rem 1.35rem',
                 boxShadow: '0 20px 40px rgba(6, 34, 11, 0.28)',
-                borderBottom: '3px solid #C6831B'
+                borderBottom: '3px solid #D4AF37'
               }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -303,12 +292,12 @@ export const Navbar = () => {
                         justifyContent: 'space-between',
                         padding: '0.68rem 0.85rem',
                         borderRadius: '8px',
-                        borderLeft: isActive ? '3px solid #C6831B' : '3px solid transparent',
+                        borderLeft: isActive ? '3px solid #D4AF37' : '3px solid transparent',
                         fontFamily: 'var(--font-heading)',
                         fontWeight: isActive ? 700 : 500,
                         fontSize: '0.94rem',
                         color: isActive ? '#0D3B1E' : 'var(--text-dark)',
-                        backgroundColor: isActive ? 'rgba(198, 131, 27, 0.1)' : 'transparent',
+                        backgroundColor: isActive ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
                         textDecoration: 'none',
                         transition: 'background-color 0.2s ease, color 0.2s ease'
                       }}
@@ -316,12 +305,12 @@ export const Navbar = () => {
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem' }}>
                         <IconComp
                           size={16}
-                          color={isActive ? '#C6831B' : '#536857'}
+                          color={isActive ? '#C8962E' : '#536857'}
                           style={{ flexShrink: 0 }}
                         />
                         <span>{link.name}</span>
                       </span>
-                      <ChevronRight size={16} color={isActive ? '#C6831B' : 'rgba(13, 59, 30, 0.35)'} />
+                      <ChevronRight size={16} color={isActive ? '#C8962E' : 'rgba(13, 59, 30, 0.35)'} />
                     </Link>
                   );
                 })}
@@ -346,8 +335,6 @@ export const Navbar = () => {
                     textAlign: 'center',
                     justifyContent: 'center',
                     padding: '0.82rem 1.25rem',
-                    backgroundColor: '#C6831B',
-                    borderColor: '#C6831B',
                     color: '#FFFFFF'
                   }}
                 >
@@ -402,6 +389,45 @@ export const Navbar = () => {
           justify-content: space-between;
           transition: all 0.3s ease;
         }
+        .header-logo-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          text-decoration: none;
+          flex-shrink: 0;
+        }
+        .header-crest-logo {
+          height: 46px;
+          width: 46px;
+          object-fit: contain;
+          display: block;
+          flex-shrink: 0;
+          transition: height 0.3s ease, width 0.3s ease;
+        }
+        .main-header.is-scrolled .header-crest-logo {
+          height: 42px;
+          width: 42px;
+        }
+        .header-wordmark {
+          display: flex;
+          flex-direction: column;
+          line-height: 1.05;
+        }
+        .header-wordmark-main {
+          font-family: var(--font-heading);
+          font-size: 1.08rem;
+          font-weight: 800;
+          letter-spacing: 0.03em;
+          color: #0D3B1E;
+        }
+        .header-wordmark-sub {
+          font-family: var(--font-heading);
+          font-size: 0.62rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: #C8962E;
+          margin-top: 0.12rem;
+        }
         /* Desktop Floating Glass Island Pill (> 1080px) */
         @media (min-width: 1081px) {
           .main-header {
@@ -437,7 +463,7 @@ export const Navbar = () => {
             align-items: center;
             justify-content: center;
             flex: 1;
-            gap: clamp(1rem, 1.85vw, 2rem);
+            gap: clamp(0.85rem, 1.55vw, 1.75rem);
             white-space: nowrap;
           }
           .desktop-nav-link {
@@ -453,7 +479,7 @@ export const Navbar = () => {
           }
           .desktop-nav-link:hover,
           .desktop-nav-link.is-active {
-            color: #C6831B;
+            color: #C8962E;
           }
           .desktop-nav-link.is-active {
             font-weight: 700;
@@ -464,7 +490,7 @@ export const Navbar = () => {
             left: 0;
             right: 0;
             height: 2.5px;
-            background-color: #C6831B;
+            background-color: #D4AF37;
             border-radius: 9999px;
           }
           .desktop-apply-cta {
@@ -474,21 +500,21 @@ export const Navbar = () => {
             gap: 0.5rem;
             padding: 0.62rem 1.35rem;
             border-radius: 9999px;
-            background-color: #C6831B;
+            background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
             color: #FFFFFF;
             font-family: var(--font-heading);
             font-size: 0.88rem;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(198, 131, 27, 0.28);
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
           }
           .desktop-apply-cta:hover {
-            background-color: #B07214;
+            background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
             transform: translateY(-1px);
-            box-shadow: 0 10px 22px rgba(198, 131, 27, 0.36);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.45);
           }
         }
         .top-admissions-pulse {
@@ -639,8 +665,15 @@ export const Navbar = () => {
           .header-container {
             height: 70px !important;
           }
-          .header-official-logo {
-            height: 84px !important;
+          .header-crest-logo {
+            height: 40px;
+            width: 40px;
+          }
+          .header-wordmark-main {
+            font-size: 0.96rem;
+          }
+          .header-wordmark-sub {
+            font-size: 0.56rem;
           }
           .hide-mobile {
             display: none !important;
@@ -655,13 +688,24 @@ export const Navbar = () => {
           .header-container {
             height: 64px !important;
           }
-          .header-official-logo {
-            height: 76px !important;
+          .header-crest-logo {
+            height: 36px;
+            width: 36px;
+          }
+          .header-wordmark-main {
+            font-size: 0.9rem;
+          }
+          .header-wordmark-sub {
+            font-size: 0.52rem;
           }
         }
         @media (max-width: 360px) {
-          .header-official-logo {
-            height: 68px !important;
+          .header-crest-logo {
+            height: 32px;
+            width: 32px;
+          }
+          .header-wordmark-main {
+            font-size: 0.84rem;
           }
         }
       `}</style>

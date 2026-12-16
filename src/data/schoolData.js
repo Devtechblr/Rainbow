@@ -19,7 +19,7 @@ export const schoolInfo = {
   contact: {
     address: "Erappa Garden, Rajappa Building, Budigere Cross, Konadasapura, Bengaluru, Karnataka – 560049",
     landmark: "Near Hoskote Road / Budigere Cross / Kadugodi",
-    phones: ["+91 70907 96666", "+91 70909 96666"],
+    phones: ["+91 70907 96666", "+91 70907 96666"],
     email: "rainbowinnovativeacademy@gmail.com",
     website: "https://rainbowinnovativeacademy.com",
     officeHours: "Monday to Saturday: 8:30 AM – 4:30 PM (Sunday Closed)",
@@ -405,22 +405,22 @@ export const admissionSteps = [
   {
     step: "01",
     title: "Online Enquiry or Campus Visit",
-    description: "Submit our simple admission enquiry form online or visit the school admissions desk in Konadasapura to collect the school prospectus."
+    description: "Submit an online enquiry or visit our Konadasapura admissions desk to tour the campus and collect the prospectus."
   },
   {
     step: "02",
     title: "Interaction & Assessment",
-    description: "For Pre-Primary and Grade 1, an informal friendly interaction takes place. For Grade 2 and above, a basic developmental assessment evaluates current learning levels."
+    description: "An informal child-friendly interaction for Pre-Primary & Grade 1, and a basic readiness check for Grade 2 and above."
   },
   {
     step: "03",
     title: "Document Verification",
-    description: "Submit required verified documents including Birth Certificate, Student and Parent Aadhaar cards, previous academic reports, and transfer certificates."
+    description: "Submit the Birth Certificate, student & parent Aadhaar copies, previous report cards, and Transfer Certificate."
   },
   {
     step: "04",
     title: "Offer & Fee Confirmation",
-    description: "Upon seat allocation, complete the official admission formalities and fee installment to secure your child's enrollment for the upcoming academic session."
+    description: "Complete admission formalities and fee confirmation upon seat allocation to secure enrollment for 2026–2027."
   }
 ];
 
@@ -498,7 +498,7 @@ export const mandatoryDisclosureData = {
     { label: "Complete Address", value: "Erappa Garden, Rajappa Building, Budigere Cross, Konadasapura, Bengaluru, Karnataka – 560049" },
     { label: "Principal Name & Qualification", value: "Mr. Manjunatha R.A. (M.B.A., B.Ed.)" },
     { label: "School Official Email", value: "rainbowinnovativeacademy@gmail.com" },
-    { label: "Admissions & Desk Contact", value: "+91 70907 96666 / +91 70909 96666" },
+    { label: "Admissions & Desk Contact", value: "+91 70907 96666" },
     { label: "Trust / Society Governing Body", value: "RIA Educational Trust (Estd. 2019)" },
     { label: "Affiliation Status", value: "Affiliated up to Secondary Level (Class 10)" },
     { label: "Academic Session Period", value: "April to March" }
