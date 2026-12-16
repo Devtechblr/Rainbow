@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Mail, ChevronRight, GraduationCap, Sparkles, Home, Info, FileCheck, Images, BookOpen } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
+import SchoolLogo from './SchoolLogo';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -177,22 +178,13 @@ export const Navbar = () => {
       >
         <div className="container">
           <div className="header-container">
-          {/* Complete Official Logo: Transparent vector crest + crisp wordmark */}
+          {/* Complete Official Logo: Retina-sharp vector crest + editorial typography */}
           <Link
             to="/"
             className="header-logo-link"
             aria-label="Rainbow Innovative Academy - Home"
           >
-            <img
-              src="/images/school/ria-crest.svg"
-              alt=""
-              aria-hidden="true"
-              className="header-crest-logo"
-            />
-            <span className="header-wordmark">
-              <span className="header-wordmark-main">RAINBOW</span>
-              <span className="header-wordmark-sub">INNOVATIVE ACADEMY</span>
-            </span>
+            <SchoolLogo variant="light" />
           </Link>
 
           {/* Desktop Navigation (Centered evenly between Logo and CTA) */}
@@ -396,37 +388,17 @@ export const Navbar = () => {
           text-decoration: none;
           flex-shrink: 0;
         }
-        .header-crest-logo {
-          height: 46px;
-          width: 46px;
+        .header-brand-logo {
+          height: 54px;
+          width: auto;
+          max-width: 245px;
           object-fit: contain;
           display: block;
           flex-shrink: 0;
-          transition: height 0.3s ease, width 0.3s ease;
+          transition: height 0.3s ease;
         }
-        .main-header.is-scrolled .header-crest-logo {
-          height: 42px;
-          width: 42px;
-        }
-        .header-wordmark {
-          display: flex;
-          flex-direction: column;
-          line-height: 1.05;
-        }
-        .header-wordmark-main {
-          font-family: var(--font-heading);
-          font-size: 1.08rem;
-          font-weight: 800;
-          letter-spacing: 0.03em;
-          color: #0D3B1E;
-        }
-        .header-wordmark-sub {
-          font-family: var(--font-heading);
-          font-size: 0.62rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          color: #C8962E;
-          margin-top: 0.12rem;
+        .main-header.is-scrolled .header-brand-logo {
+          height: 48px;
         }
         /* Desktop Floating Glass Island Pill (> 1080px) */
         @media (min-width: 1081px) {
@@ -665,15 +637,9 @@ export const Navbar = () => {
           .header-container {
             height: 70px !important;
           }
-          .header-crest-logo {
-            height: 40px;
-            width: 40px;
-          }
-          .header-wordmark-main {
-            font-size: 0.96rem;
-          }
-          .header-wordmark-sub {
-            font-size: 0.56rem;
+          .header-brand-logo {
+            height: 46px;
+            max-width: 205px;
           }
           .hide-mobile {
             display: none !important;
@@ -688,24 +654,15 @@ export const Navbar = () => {
           .header-container {
             height: 64px !important;
           }
-          .header-crest-logo {
-            height: 36px;
-            width: 36px;
-          }
-          .header-wordmark-main {
-            font-size: 0.9rem;
-          }
-          .header-wordmark-sub {
-            font-size: 0.52rem;
+          .header-brand-logo {
+            height: 40px;
+            max-width: 180px;
           }
         }
         @media (max-width: 360px) {
-          .header-crest-logo {
-            height: 32px;
-            width: 32px;
-          }
-          .header-wordmark-main {
-            font-size: 0.84rem;
+          .header-brand-logo {
+            height: 36px;
+            max-width: 160px;
           }
         }
       `}</style>

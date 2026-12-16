@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
+import SchoolLogo from './SchoolLogo';
 
 const footerLinksCol1 = [
   { name: 'Home', path: '/' },
@@ -25,22 +26,13 @@ export const Footer = () => {
         <div className="ria-footer-split">
           {/* Left Side: Brand Identity Row + 2-Column Compact Link Grid */}
           <div className="ria-footer-left">
-            <div className="ria-footer-brand">
+            <div className="ria-footer-brand" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.6rem' }}>
               <Link to="/" className="ria-footer-logo-link" aria-label="Rainbow Innovative Academy">
-                <div className="ria-footer-logo-badge">
-                  <img
-                    src="/images/school/official-ria-logo.jpg"
-                    alt="Rainbow Innovative Academy"
-                    className="ria-footer-logo-img"
-                  />
-                </div>
+                <SchoolLogo variant="dark" />
               </Link>
-              <div className="ria-footer-brand-text">
-                <div className="ria-footer-brand-name">Rainbow Innovative Academy</div>
-                <div className="ria-footer-brand-sub">
-                  Co-educational CBSE Day School (Nursery to Class 10) · Affiliation No.{' '}
-                  {schoolInfo.affiliation.affiliationNo} · Code: {schoolInfo.affiliation.schoolCode}
-                </div>
+              <div className="ria-footer-brand-sub">
+                Co-educational CBSE Day School (Nursery to Class 10) · Affiliation No.{' '}
+                {schoolInfo.affiliation.affiliationNo} · Code: {schoolInfo.affiliation.schoolCode}
               </div>
             </div>
 
@@ -156,9 +148,9 @@ export const Footer = () => {
           box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
         }
         .ria-footer-logo-img {
-          height: 38px;
+          height: 44px;
           width: auto;
-          max-width: 170px;
+          max-width: 190px;
           object-fit: contain;
           display: block;
         }

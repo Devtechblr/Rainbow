@@ -4,7 +4,7 @@ export const schoolInfo = {
   tagline: "Where Curious Minds Grow",
   subTagline: "A world of learning, growing, and discovering.",
   motto: "A joyful place to learn, explore, create, and shine.",
-  logo: "/images/school/03_RIA_20logo.svg",
+  logo: "/images/school/ria-new-logo.png",
   crest: "/images/school/ria-crest.svg",
   affiliation: {
     board: "Central Board of Secondary Education (CBSE), New Delhi",
