@@ -22,7 +22,14 @@ import {
   UserCheck,
   HeartHandshake,
   ChevronRight,
-  ChevronLeft
+  ChevronLeft,
+  ScrollText,
+  Landmark,
+  BookOpenCheck,
+  Flame,
+  FileBadge2,
+  Droplets,
+  Award
 } from 'lucide-react';
 import { mandatoryDisclosureData } from '../data/schoolData';
 import MobileCardCarousel from '../components/MobileCardCarousel';
@@ -106,6 +113,49 @@ const campusGalleryItems = [
     icon: Activity
   }
 ];
+
+const certificateMeta = {
+  'doc-1': {
+    badge: 'Affiliation No: 831372',
+    icon: BookOpen,
+    authority: 'Central Board of Secondary Education (CBSE), New Delhi'
+  },
+  'doc-2': {
+    badge: 'Reg No: 312/2019',
+    icon: ScrollText,
+    authority: 'Registrar of Societies & Trusts, Govt of Karnataka'
+  },
+  'doc-3': {
+    badge: 'State Govt NOC',
+    icon: Landmark,
+    authority: 'Department of School Education, Govt of Karnataka'
+  },
+  'doc-4': {
+    badge: 'RTE Recognition',
+    icon: BookOpenCheck,
+    authority: 'Department of Public Instruction, Karnataka'
+  },
+  'doc-5': {
+    badge: 'NBC Safety Certified',
+    icon: ShieldCheck,
+    authority: 'Competent Certified Structural Engineering Authority'
+  },
+  'doc-6': {
+    badge: 'Fire Safety NOC',
+    icon: Flame,
+    authority: 'Karnataka State Fire & Emergency Services'
+  },
+  'doc-7': {
+    badge: 'DEO Certified',
+    icon: FileBadge2,
+    authority: 'District Education Officer (DEO) / School Management'
+  },
+  'doc-8': {
+    badge: 'Water & Hygiene Certified',
+    icon: Droplets,
+    authority: 'Health & Public Engineering Authority'
+  }
+};
 
 export const MandatoryDisclosure = () => {
   const [activeSection, setActiveSection] = useState('general');
@@ -426,20 +476,54 @@ export const MandatoryDisclosure = () => {
                     </div>
 
                     <MobileCardCarousel className="md-cert-grid" label="Statutory Certificates">
-                      {mandatoryDisclosureData.documents.map((doc, idx) => (
-                        <div key={doc.id} className="md-cert-card">
-                          <ShieldCheck size={92} className="md-cert-watermark" aria-hidden="true" />
-                          <div className="md-cert-top">
-                            <span className="md-cert-num">0{idx + 1}</span>
-                            <span className="md-cert-verified">
-                              <span className="md-status-dot" aria-hidden="true" />
-                              <span>Verified</span>
-                            </span>
-                          </div>
-                          <h3 className="md-cert-title">{doc.title}</h3>
-                          <p className="md-cert-authority">{doc.authority}</p>
-                        </div>
-                      ))}
+                      {mandatoryDisclosureData.documents.map((doc, idx) => {
+                        const meta = certificateMeta[doc.id] || {
+                          badge: 'Statutory Record',
+                          icon: FileCheck,
+                          authority: doc.authority
+                        };
+                        const CatIcon = meta.icon;
+                        const codeNum = `0${idx + 1}`;
+                        return (
+                          <article key={doc.id} className="md-cert-card">
+                            {/* Delicate Inner Certificate Frame & Corner Accents */}
+                            <div className="md-cert-inner-frame" aria-hidden="true">
+                              <span className="md-cert-corner is-tl" />
+                              <span className="md-cert-corner is-tr" />
+                              <span className="md-cert-corner is-bl" />
+                              <span className="md-cert-corner is-br" />
+                            </div>
+
+                            {/* Low-Opacity Circular Guilloche / Laurel Watermark */}
+                            <Award size={108} strokeWidth={1.25} className="md-cert-watermark" aria-hidden="true" />
+
+                            {/* 2. Top Emblem & Status Bar */}
+                            <div className="md-cert-top">
+                              <div className="md-cert-top-left">
+                                <span className="md-cert-num">{codeNum}</span>
+                                <span className="md-cert-cat-icon" aria-hidden="true">
+                                  <CatIcon size={16} strokeWidth={1.9} />
+                                </span>
+                              </div>
+                              <span className="md-cert-verified">
+                                <Award size={11} color="#B8860B" strokeWidth={2.3} aria-hidden="true" />
+                                <span>VERIFIED</span>
+                              </span>
+                            </div>
+
+                            {/* 3. Editorial Content Section */}
+                            <div className="md-cert-content">
+                              <h3 className="md-cert-title">{doc.title}</h3>
+                              <p className="md-cert-authority">{meta.authority}</p>
+                            </div>
+
+                            {/* 4. Integrated Bottom Metadata Bar */}
+                            <div className="md-cert-bottom">
+                              <span className="md-cert-meta-pill">{meta.badge}</span>
+                            </div>
+                          </article>
+                        );
+                      })}
                     </MobileCardCarousel>
                   </section>
                 )}
@@ -630,7 +714,7 @@ export const MandatoryDisclosure = () => {
         .md-hero {
           background: linear-gradient(145deg, #072613 0%, #0D3B1E 100%);
           color: #FAF9F6;
-          padding: clamp(5.75rem, 7vw, 6.75rem) 0 clamp(2.5rem, 4vw, 3.25rem);
+          padding: clamp(5rem, 6vw, 5.75rem) 0 clamp(2rem, 3.2vw, 2.6rem);
           text-align: center;
           border-bottom: 2px solid rgba(212, 175, 55, 0.45);
         }
@@ -673,7 +757,7 @@ export const MandatoryDisclosure = () => {
 
         /* 2. Gallery Workspace */
         .md-portal-section {
-          padding: clamp(2.25rem, 4vw, 3.5rem) 0 clamp(3.5rem, 5vw, 4.75rem);
+          padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.5rem, 4vw, 3.25rem);
           scroll-margin-top: 7rem;
         }
         .md-workspace-container {
@@ -1029,94 +1113,183 @@ export const MandatoryDisclosure = () => {
           text-decoration: none;
         }
 
-        /* Section B: 2-Column Embossed Certificate Dossiers */
+        /* Section B: 2-Column Finely Detailed Certificate Dossiers */
         .md-cert-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.35rem;
+          gap: 1.25rem;
         }
         .md-cert-card {
           position: relative;
           overflow: hidden;
-          background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 65%, #FAF9F6 100%);
-          border-radius: 18px;
-          padding: 1.5rem;
+          background: #FFFFFF;
+          border-radius: 16px;
+          padding: 1.35rem 1.45rem;
+          min-height: 172px;
           border: 1px solid rgba(13, 59, 30, 0.1);
-          border-left: 4px solid #C8962E;
-          box-shadow: 0 6px 18px rgba(13, 59, 30, 0.05);
+          border-left: 3.5px solid #D4AF37;
+          box-shadow: 0 2px 10px rgba(13, 59, 30, 0.04);
           display: flex;
           flex-direction: column;
-          gap: 0.7rem;
-          transition: transform 0.28s ease, box-shadow 0.28s ease;
+          justify-content: space-between;
+          transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
         }
         .md-cert-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 14px 30px rgba(13, 59, 30, 0.11);
+          transform: translateY(-3px);
+          border-color: rgba(212, 175, 55, 0.8);
+          border-left-color: #D4AF37;
+          box-shadow: 0 12px 26px rgba(13, 59, 30, 0.09);
+        }
+        .md-cert-inner-frame {
+          position: absolute;
+          inset: 8px;
+          border: 1px solid rgba(212, 175, 55, 0.25);
+          border-radius: 11px;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .md-cert-corner {
+          position: absolute;
+          width: 9px;
+          height: 9px;
+          border-color: rgba(212, 175, 55, 0.72);
+          border-style: solid;
+          border-width: 0;
+        }
+        .md-cert-corner.is-tl {
+          top: -1px;
+          left: -1px;
+          border-top-width: 1.5px;
+          border-left-width: 1.5px;
+          border-top-left-radius: 6px;
+        }
+        .md-cert-corner.is-tr {
+          top: -1px;
+          right: -1px;
+          border-top-width: 1.5px;
+          border-right-width: 1.5px;
+          border-top-right-radius: 6px;
+        }
+        .md-cert-corner.is-bl {
+          bottom: -1px;
+          left: -1px;
+          border-bottom-width: 1.5px;
+          border-left-width: 1.5px;
+          border-bottom-left-radius: 6px;
+        }
+        .md-cert-corner.is-br {
+          bottom: -1px;
+          right: -1px;
+          border-bottom-width: 1.5px;
+          border-right-width: 1.5px;
+          border-bottom-right-radius: 6px;
         }
         .md-cert-watermark {
           position: absolute;
-          right: -12px;
-          bottom: -14px;
-          color: #0D3B1E;
+          right: -8px;
+          bottom: 18px;
+          color: #B8860B;
           opacity: 0.04;
-          transform: rotate(-10deg) scale(1.25);
+          transform: rotate(-12deg);
           pointer-events: none;
+          z-index: 0;
         }
         .md-cert-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          gap: 0.75rem;
           position: relative;
           z-index: 1;
         }
+        .md-cert-top-left {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
         .md-cert-num {
-          width: 34px;
-          height: 34px;
-          border-radius: 9px;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
           background: #0D3B1E;
           color: #F3C669;
-          font-family: var(--font-heading);
-          font-size: 0.85rem;
-          font-weight: 800;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 0.75rem;
+          font-weight: 700;
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          box-shadow: 0 2px 6px rgba(13, 59, 30, 0.2);
+          flex-shrink: 0;
+        }
+        .md-cert-cat-icon {
+          width: 30px;
+          height: 30px;
+          border-radius: 8px;
+          background: #FAF9F6;
+          border: 1px solid rgba(212, 175, 55, 0.35);
+          color: #B8860B;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
         }
         .md-cert-verified {
           display: inline-flex;
           align-items: center;
-          gap: 0.35rem;
-          padding: 0.24rem 0.7rem;
+          gap: 0.3rem;
+          padding: 0.25rem 0.625rem;
           border-radius: 9999px;
-          background: #ECFDF5;
-          border: 1px solid #A7F3D0;
-          color: #065F46;
-          font-size: 0.72rem;
+          background: rgba(13, 59, 30, 0.05);
+          border: 1px solid rgba(212, 175, 55, 0.38);
+          color: #0D3B1E;
+          font-family: var(--font-heading);
+          font-size: 0.625rem;
           font-weight: 700;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
         }
-        .md-status-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: #10B981;
-          box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
+        .md-cert-content {
+          margin: 0.875rem 0 1rem;
+          position: relative;
+          z-index: 1;
         }
         .md-cert-title {
-          font-size: 1.02rem;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 0.98rem;
           font-weight: 700;
           color: #0D3B1E;
           line-height: 1.38;
+          letter-spacing: -0.01em;
           margin: 0;
+        }
+        .md-cert-authority {
+          font-size: 0.76rem;
+          color: rgba(13, 59, 30, 0.7);
+          margin: 0.38rem 0 0;
+          line-height: 1.45;
+        }
+        .md-cert-bottom {
+          margin-top: auto;
+          padding-top: 0.85rem;
+          border-top: 1px solid rgba(13, 59, 30, 0.08);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.65rem;
+          flex-wrap: wrap;
           position: relative;
           z-index: 1;
         }
-        .md-cert-authority {
-          font-size: 0.84rem;
-          color: var(--text-muted);
-          margin: auto 0 0;
-          line-height: 1.45;
-          position: relative;
-          z-index: 1;
+        .md-cert-meta-pill {
+          background: #FAF9F6;
+          border: 1px solid rgba(13, 59, 30, 0.09);
+          color: rgba(13, 59, 30, 0.68);
+          font-family: var(--font-heading);
+          font-size: 0.64rem;
+          font-weight: 600;
+          padding: 0.28rem 0.65rem;
+          border-radius: 6px;
         }
 
         /* Section C: Two-Tone Tiered Fee Cards & Governance */

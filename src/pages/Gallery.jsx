@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Maximize2, Camera } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Maximize2, Camera, ChevronRight } from 'lucide-react';
 import Lightbox from '../components/Lightbox';
 
 const curatedPhotos = [
@@ -175,6 +175,7 @@ export const Gallery = () => {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [loadedIds, setLoadedIds] = useState({});
   const touchStartX = useRef(null);
+  const pillsTrackRef = useRef(null);
 
   const markImageLoaded = useCallback((id) => {
     setLoadedIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
@@ -317,22 +318,37 @@ export const Gallery = () => {
 
           {/* 2. Dynamic Category Filter Pills */}
           <div className="gallery-pills-wrap" role="tablist" aria-label="Gallery Categories">
-            <div className="gallery-pills-track">
-              {categories.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleCategoryChange(cat.id)}
-                    className={`gallery-cat-pill ${isActive ? 'is-active' : ''}`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
+            <div className="ria-mobile-scroll-box" style={{ justifyContent: 'center' }}>
+              <div ref={pillsTrackRef} className="gallery-pills-track">
+                {categories.map((cat) => {
+                  const isActive = activeCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleCategoryChange(cat.id)}
+                      className={`gallery-cat-pill ${isActive ? 'is-active' : ''}`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (pillsTrackRef.current) {
+                    pillsTrackRef.current.scrollBy({ left: 160, behavior: 'smooth' });
+                  }
+                }}
+                className="ria-mobile-scroll-arrow"
+                aria-label="Scroll categories right"
+              >
+                <ChevronRight size={16} />
+              </button>
             </div>
           </div>
 
@@ -468,14 +484,14 @@ export const Gallery = () => {
         }
 
         .gallery-showcase-section {
-          padding: clamp(2.5rem, 4.5vw, 4rem) 0 clamp(3.5rem, 6vw, 5rem);
+          padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.25rem, 4vw, 3rem);
         }
 
         /* Header */
         .gallery-header-block {
           text-align: center;
           max-width: 580px;
-          margin: 0 auto 2rem;
+          margin: 0 auto 1.35rem;
         }
         .gallery-eyebrow {
           display: inline-block;
@@ -506,7 +522,7 @@ export const Gallery = () => {
         .gallery-pills-wrap {
           display: flex;
           justify-content: center;
-          margin-bottom: clamp(2rem, 4vw, 3rem);
+          margin-bottom: 1.5rem;
         }
         .gallery-pills-track {
           display: flex;
@@ -554,7 +570,7 @@ export const Gallery = () => {
         }
         .gallery-carousel-stage {
           position: relative;
-          height: 430px;
+          height: 385px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -566,8 +582,8 @@ export const Gallery = () => {
           position: absolute;
           left: 50%;
           top: 50%;
-          width: 300px;
-          height: 390px;
+          width: 280px;
+          height: 355px;
           border-radius: 22px;
           overflow: hidden;
           border: 2px solid rgba(255, 255, 255, 0.9);

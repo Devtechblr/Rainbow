@@ -143,9 +143,9 @@ export const AboutUs = () => {
           1. CINEMATIC HERO (Deep Plum #21162E)
           ========================================================================== */}
       <section
-        className="section-plum"
+        className="section-plum about-hero-section"
         style={{
-          padding: '7rem 0 3.5rem',
+          padding: '5.5rem 0 2.75rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -393,87 +393,102 @@ export const AboutUs = () => {
             </div>
 
             {/* Extended 5-Column Milestone Selector Track */}
-            <div ref={milestonesTrackRef} className="grid-5col about-milestones-grid">
-              {schoolMilestones.map((m, idx) => {
-                const isActive = activeMilestoneIndex === idx;
-                const activeGold = '#D99B26';
-                const activeGoldGlow = 'rgba(217, 155, 38, 0.35)';
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveMilestoneIndex(idx)}
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: '1.25rem 1rem',
-                      borderRadius: '18px',
-                      backgroundColor: isActive ? 'var(--plum-deep)' : '#FFFFFF',
-                      color: isActive ? '#FFFFFF' : 'var(--text-dark)',
-                      border: '2px solid',
-                      borderColor: isActive ? activeGold : 'var(--border-light)',
-                      boxShadow: isActive
-                        ? `0 12px 28px ${activeGoldGlow}`
-                        : 'var(--shadow-xs)',
-                      cursor: 'pointer',
-                      transition: 'all 0.3s ease',
-                      position: 'relative',
-                      overflow: 'hidden'
-                    }}
-                  >
-                    {/* Top Gold Indicator */}
-                    <div
+            <div className="ria-mobile-scroll-box">
+              <div ref={milestonesTrackRef} className="grid-5col about-milestones-grid" style={{ flex: 1, minWidth: 0 }}>
+                {schoolMilestones.map((m, idx) => {
+                  const isActive = activeMilestoneIndex === idx;
+                  const activeGold = '#D99B26';
+                  const activeGoldGlow = 'rgba(217, 155, 38, 0.35)';
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveMilestoneIndex(idx)}
                       style={{
-                        width: '12px',
-                        height: '12px',
-                        borderRadius: '50%',
-                        backgroundColor: activeGold,
-                        boxShadow: `0 0 10px ${activeGold}`,
-                        marginBottom: '0.65rem'
-                      }}
-                    />
-
-                    <span
-                      style={{
-                        fontSize: '1.35rem',
-                        fontWeight: 800,
-                        fontFamily: 'var(--font-heading)',
-                        color: isActive ? '#FFFFFF' : 'var(--plum-deep)'
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '1.25rem 1rem',
+                        borderRadius: '18px',
+                        backgroundColor: isActive ? 'var(--plum-deep)' : '#FFFFFF',
+                        color: isActive ? '#FFFFFF' : 'var(--text-dark)',
+                        border: '2px solid',
+                        borderColor: isActive ? activeGold : 'var(--border-light)',
+                        boxShadow: isActive
+                          ? `0 12px 28px ${activeGoldGlow}`
+                          : 'var(--shadow-xs)',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        position: 'relative',
+                        overflow: 'hidden'
                       }}
                     >
-                      {m.year}
-                    </span>
-
-                    <span
-                      style={{
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        color: isActive ? activeGold : 'var(--text-muted)',
-                        textAlign: 'center',
-                        lineHeight: 1.3,
-                        marginTop: '0.25rem'
-                      }}
-                    >
-                      {m.title}
-                    </span>
-
-                    {isActive && (
-                      <motion.div
-                        layoutId="rainbowActivePill"
+                      {/* Top Gold Indicator */}
+                      <div
                         style={{
-                          position: 'absolute',
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          height: '4px',
-                          backgroundColor: activeGold
+                          width: '12px',
+                          height: '12px',
+                          borderRadius: '50%',
+                          backgroundColor: activeGold,
+                          boxShadow: `0 0 10px ${activeGold}`,
+                          marginBottom: '0.65rem'
                         }}
                       />
-                    )}
-                  </button>
-                );
-              })}
+
+                      <span
+                        style={{
+                          fontSize: '1.35rem',
+                          fontWeight: 800,
+                          fontFamily: 'var(--font-heading)',
+                          color: isActive ? '#FFFFFF' : 'var(--plum-deep)'
+                        }}
+                      >
+                        {m.year}
+                      </span>
+
+                      <span
+                        style={{
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          color: isActive ? activeGold : 'var(--text-muted)',
+                          textAlign: 'center',
+                          lineHeight: 1.3,
+                          marginTop: '0.25rem'
+                        }}
+                      >
+                        {m.title}
+                      </span>
+
+                      {isActive && (
+                        <motion.div
+                          layoutId="rainbowActivePill"
+                          style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            height: '4px',
+                            backgroundColor: activeGold
+                          }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (milestonesTrackRef.current) {
+                    milestonesTrackRef.current.scrollBy({ left: 220, behavior: 'smooth' });
+                  }
+                }}
+                className="ria-mobile-scroll-arrow"
+                aria-label="Scroll milestones right"
+              >
+                <ChevronRight size={16} />
+              </button>
             </div>
           </div>
 
@@ -1377,7 +1392,7 @@ export const AboutUs = () => {
         /* Concept 4 Enriched: Ornate Editorial Compass & Card Split */
         .ria-compass-section {
           background-color: #FAF9F6;
-          padding: clamp(3rem, 5vw, 4.5rem) clamp(0.75rem, 2.5vw, 2rem);
+          padding: clamp(2.25rem, 4vw, 3.25rem) clamp(0.75rem, 2.5vw, 2rem);
           position: relative;
           overflow: hidden;
         }
@@ -1385,7 +1400,7 @@ export const AboutUs = () => {
           position: relative;
           max-width: 1440px;
           margin: 0 auto;
-          padding: clamp(2.25rem, 4vw, 3.75rem) clamp(0.5rem, 2vw, 1.5rem);
+          padding: clamp(1.75rem, 3vw, 2.5rem) clamp(0.5rem, 2vw, 1.5rem);
           border: 1px solid rgba(212, 175, 55, 0.42);
           border-radius: 26px;
           box-shadow: inset 0 0 0 6px rgba(212, 175, 55, 0.06);
@@ -1413,7 +1428,7 @@ export const AboutUs = () => {
         .ria-compass-header {
           text-align: center;
           max-width: 720px;
-          margin: 0 auto 2.75rem;
+          margin: 0 auto 1.75rem;
         }
         .ria-compass-pill {
           display: inline-flex;
@@ -1649,7 +1664,7 @@ export const AboutUs = () => {
           position: relative;
           background: #FFFFFF;
           border-radius: 24px;
-          padding: clamp(1.5rem, 3vw, 2.25rem);
+          padding: clamp(1.25rem, 2.4vw, 1.65rem);
           border: 1px solid rgba(212, 175, 55, 0.5);
           box-shadow: 0 20px 45px rgba(13, 59, 30, 0.1);
         }
@@ -1771,6 +1786,7 @@ export const AboutUs = () => {
           background: #FAF9F6;
           box-shadow: 0 8px 20px rgba(13, 59, 30, 0.1);
           aspect-ratio: 4 / 3;
+          max-height: 210px;
           overflow: hidden;
         }
         .ria-spot-photo-img {
@@ -1831,12 +1847,12 @@ export const AboutUs = () => {
         /* Hanging 3D Flip Academy Leadership ID Badges */
         .ria-leaders-section {
           background-color: #FAF9F6;
-          padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+          padding: clamp(2.5rem, 4.5vw, 3.75rem) 0;
         }
         .ria-leaders-header {
           text-align: center;
           max-width: 720px;
-          margin: 0 auto 2.5rem;
+          margin: 0 auto 1.75rem;
         }
         .ria-leaders-pill {
           display: inline-flex;
@@ -1879,9 +1895,9 @@ export const AboutUs = () => {
         .ria-lanyards-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 3rem 3.5rem;
-          max-width: 960px;
-          margin: 2.5rem auto 0;
+          gap: 2.25rem 3rem;
+          max-width: 920px;
+          margin: 1.75rem auto 0;
           justify-items: center;
         }
         .ria-lanyard-assembly {
@@ -1889,7 +1905,7 @@ export const AboutUs = () => {
           flex-direction: column;
           align-items: center;
           width: 100%;
-          max-width: 340px;
+          max-width: 315px;
         }
         .ria-wall-pin {
           width: 18px;
@@ -1911,7 +1927,7 @@ export const AboutUs = () => {
         .ria-lanyard-strap {
           position: relative;
           width: 34px;
-          height: 54px;
+          height: 44px;
           margin-top: -4px;
           background: linear-gradient(90deg, #092B15 0%, #0D3B1E 50%, #092B15 100%);
           border-left: 1px solid rgba(212, 175, 55, 0.45);
@@ -1981,8 +1997,8 @@ export const AboutUs = () => {
         }
 
         .ria-id-perspective {
-          width: min(100%, 340px);
-          height: 460px;
+          width: min(100%, 315px);
+          height: 440px;
           perspective: 1200px;
           cursor: pointer;
           outline: none;
@@ -2146,7 +2162,7 @@ export const AboutUs = () => {
           background: #FAF9F6;
           border: 2px solid #D4AF37;
           transform: rotateY(180deg);
-          padding: 0 1.45rem 1.35rem;
+          padding: 0 1.25rem 0.95rem;
           text-align: left;
         }
         .ria-id-back-band {
@@ -2157,18 +2173,18 @@ export const AboutUs = () => {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-align: center;
-          padding: 0.58rem 1rem;
-          margin: 0 -1.45rem;
+          padding: 0.45rem 1rem;
+          margin: 0 -1.25rem;
         }
         .ria-id-back-minihead {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          margin-top: 0.85rem;
+          gap: 0.7rem;
+          margin-top: 0.65rem;
         }
         .ria-id-back-thumb {
-          width: 44px;
-          height: 44px;
+          width: 42px;
+          height: 42px;
           border-radius: 12px;
           border: 1.5px solid #D4AF37;
           object-fit: cover;
@@ -2177,39 +2193,42 @@ export const AboutUs = () => {
         }
         .ria-id-back-name {
           font-family: 'Playfair Display', Georgia, serif;
-          font-size: 0.98rem;
+          font-size: 0.95rem;
           font-weight: 700;
           color: #0D3B1E;
           line-height: 1.2;
         }
         .ria-id-back-role {
-          font-size: 0.72rem;
+          font-size: 0.7rem;
           font-weight: 600;
           color: #C8962E;
         }
         .ria-id-back-title {
           font-family: 'Playfair Display', Georgia, serif;
-          font-size: 1.08rem;
+          font-size: 1rem;
           font-weight: 700;
           color: #0D3B1E;
-          line-height: 1.28;
-          margin: 0.65rem 0 0;
+          line-height: 1.25;
+          margin: 0.45rem 0 0;
         }
         .ria-id-back-quote {
-          font-size: 0.79rem;
+          font-size: 0.75rem;
           color: rgba(13, 59, 30, 0.86);
-          line-height: 1.55;
+          line-height: 1.48;
           font-style: italic;
           border-left: 2.5px solid #D4AF37;
-          padding-left: 0.75rem;
-          margin: 0.55rem 0 0;
+          padding-left: 0.7rem;
+          margin: 0.45rem 0 0;
         }
         .ria-id-back-bottom {
           margin-top: auto;
-          padding-top: 0.65rem;
+          padding-top: 0.45rem;
           display: flex;
           flex-direction: column;
-          gap: 0.55rem;
+          gap: 0.4rem;
+        }
+        .ria-id-back .ria-id-flip-footer {
+          padding-top: 0.5rem;
         }
         .ria-id-back-sign {
           font-family: var(--font-heading);
@@ -2218,52 +2237,150 @@ export const AboutUs = () => {
           color: #0D3B1E;
         }
 
-        @media (max-width: 767px) {
-          .ria-lanyards-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 3rem;
-          }
-          .ria-id-perspective {
-            height: 460px;
-          }
-        }
-
         @media (max-width: 1100px) {
           .ria-compass-grid {
             grid-template-columns: minmax(0, 1fr);
           }
         }
         @media (max-width: 767px) {
+          .about-hero-section {
+            padding: 3rem 0 2.5rem !important;
+          }
+          .about-hero-section p {
+            font-size: 0.96rem !important;
+            line-height: 1.6 !important;
+          }
+          .ria-lanyards-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2.5rem;
+          }
+          .ria-id-perspective {
+            height: 475px;
+          }
+          .ria-id-front {
+            padding: 1.25rem;
+          }
+          .ria-id-back {
+            padding: 0 1.15rem 1.15rem;
+          }
+          .ria-id-back-band {
+            margin: 0 -1.15rem;
+          }
+          .ria-id-back-quote {
+            font-size: 0.76rem;
+            line-height: 1.48;
+          }
+          .ria-compass-section {
+            padding: 1.4rem 0.65rem;
+          }
           .ria-compass-outer-frame {
             border-radius: 18px;
+            padding: 1.2rem 0.65rem;
+          }
+          .ria-compass-header {
+            margin-bottom: 0.75rem;
+          }
+          .ria-compass-subtitle {
+            font-size: 0.84rem;
+            line-height: 1.5;
+            margin-top: 0.4rem;
+          }
+          .ria-compass-grid {
+            gap: 0.85rem;
           }
           .ria-compass-wrap {
-            padding: 1.5rem 0;
+            padding: 0.35rem 0;
           }
           .ria-compass-dial {
-            width: 290px;
-            height: 290px;
+            width: 220px;
+            height: 220px;
+          }
+          .ria-compass-needle-tip {
+            top: 26px;
+            height: 46px;
           }
           .ria-compass-hub {
-            width: 86px;
-            height: 86px;
+            width: 66px;
+            height: 66px;
+          }
+          .ria-compass-hub-label {
+            font-size: 0.62rem;
+          }
+          .ria-compass-hub-estd {
+            font-size: 0.44rem;
           }
           .ria-compass-crest {
-            width: 32px;
-            height: 32px;
+            width: 24px;
+            height: 24px;
           }
           .ria-compass-node {
-            width: 46px;
-            height: 46px;
+            width: 38px;
+            height: 38px;
+          }
+          .ria-compass-node-num {
+            font-size: 0.54rem;
           }
           .ria-compass-ext-label {
             display: none;
           }
+          .ria-principle-spotlight {
+            padding: 1rem;
+            border-radius: 18px;
+          }
+          .ria-spot-inner-frame {
+            inset: 6px;
+            border-radius: 12px;
+          }
+          .ria-principle-spot-top {
+            margin-bottom: 0.6rem;
+          }
+          .ria-principle-num-ghost {
+            font-size: 1.5rem;
+          }
           .ria-spot-split {
             grid-template-columns: minmax(0, 1fr);
+            gap: 0.75rem;
+          }
+          .ria-principle-spot-title {
+            font-size: 1.22rem;
+            margin-bottom: 0.4rem;
+          }
+          .ria-principle-spot-desc {
+            font-size: 0.84rem;
+            line-height: 1.55;
+          }
+          .ria-pillar-badges {
+            margin-top: 0.6rem;
+            gap: 0.35rem;
+          }
+          .ria-pillar-badge {
+            font-size: 0.68rem;
+            padding: 0.22rem 0.55rem;
+          }
+          .ria-pull-quote {
+            margin-top: 0.6rem;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.8rem;
+          }
+          .ria-spot-photo-frame {
+            max-height: 150px;
+          }
+          .ria-spot-photo-caption {
+            font-size: 0.7rem;
+            margin-top: 0.35rem;
+          }
+          .ria-principle-spot-footer {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+            padding-top: 0.75rem;
           }
           .ria-principle-spot-footer button {
             flex: 1;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.75rem;
             justify-content: center;
           }
           .about-vision-card {
@@ -2278,48 +2395,27 @@ export const AboutUs = () => {
             scrollbar-width: none;
             padding-bottom: 0.25rem;
           }
-          .about-milestones-grid::-webkit-scrollbar,
-          .about-principles-track::-webkit-scrollbar {
+          .about-milestones-grid::-webkit-scrollbar {
             display: none;
           }
           .about-milestones-grid button {
-            flex: 0 0 215px;
-            width: 215px;
-            min-height: 112px;
+            flex: 0 0 210px;
+            width: 210px;
+            min-height: 108px;
             justify-content: center;
-            padding: 0.9rem 0.85rem !important;
+            padding: 0.85rem !important;
             border-radius: 16px !important;
             scroll-snap-align: center;
           }
-          .about-principles-track {
-            flex-direction: row !important;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 0.65rem !important;
-            scrollbar-width: none;
-            padding-bottom: 0.25rem;
-          }
-          .about-principles-track button {
-            flex: 0 0 auto;
-            min-width: 215px;
-            max-width: 245px;
-            padding: 0.85rem 1rem !important;
-            border-radius: 14px !important;
-            scroll-snap-align: start;
-          }
-          .about-leadership-card {
-            border-radius: 18px !important;
-            padding: 1.15rem !important;
-          }
-          .about-portrait-box {
-            max-width: 280px !important;
-            height: 270px !important;
-            border-radius: 16px !important;
-          }
           .accolade-card {
-            min-height: 210px;
-            padding: 1.35rem !important;
+            min-height: 205px;
+            padding: 1.3rem !important;
             border-radius: 16px !important;
+          }
+        }
+        @media (max-width: 390px) {
+          .ria-id-perspective {
+            height: 495px;
           }
         }
       `}</style>

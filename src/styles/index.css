@@ -83,6 +83,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -92,7 +94,8 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -106,10 +109,10 @@ h1, h2, h3, h4, h5, h6 {
 /* Shared Sub-Page Editorial Serif Hero Typography (Two-Tone White Italic + Burnished Gold) */
 .editorial-hero-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
+  font-size: clamp(2rem, 4.1vw, 3.35rem);
   line-height: 1.14;
   letter-spacing: -0.02em;
-  margin: 0 0 1.15rem;
+  margin: 0 0 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -195,19 +198,62 @@ button {
   }
 }
 
+.ria-mobile-scroll-box {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+}
+.ria-mobile-scroll-arrow {
+  display: none;
+}
+@media (max-width: 767px) {
+  .ria-mobile-scroll-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid rgba(13, 59, 30, 0.16);
+    color: #0D3B1E;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(13, 59, 30, 0.08);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .ria-mobile-scroll-arrow:hover {
+    border-color: #D4AF37;
+    background: #FAF9F6;
+  }
+}
+
 .section-padding {
-  padding: clamp(3.25rem, 5vw, 4.5rem) 0;
+  padding: clamp(2.5rem, 4vw, 3.5rem) 0;
+}
+
+@media (max-width: 1080px) {
+  main {
+    padding-top: 112px;
+  }
 }
 
 @media (max-width: 768px) {
+  main {
+    padding-top: 102px;
+  }
   .section-padding {
-    padding: 3rem 0;
+    padding: 2.35rem 0;
   }
 }
 
 @media (max-width: 480px) {
+  main {
+    padding-top: 96px;
+  }
   .section-padding {
-    padding: 2.5rem 0;
+    padding: 2rem 0;
   }
 }
 
@@ -644,6 +690,9 @@ button {
 }
 
 @media (max-width: 480px) {
+  main {
+    padding-top: 96px;
+  }
   .btn-coral,
   .btn-plum,
   .btn-lavender,

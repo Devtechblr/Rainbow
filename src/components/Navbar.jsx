@@ -72,6 +72,7 @@ export const Navbar = () => {
 
   return (
     <>
+      <div className="site-nav-shell">
       {/* Top Institutional Utility Bar: Deep Forest Green #0A3612 */}
       <div
         className="top-utility-bar"
@@ -228,6 +229,7 @@ export const Navbar = () => {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Mobile Drawer Navigation */}
       <AnimatePresence>
@@ -260,7 +262,7 @@ export const Navbar = () => {
               style={{
                 backgroundColor: '#FAF9F6',
                 width: '100%',
-                maxHeight: `calc(100vh - ${drawerTop}px)`,
+                maxHeight: `calc(100dvh - ${drawerTop}px)`,
                 overflowY: 'auto',
                 padding: '1rem 1.15rem 1.35rem',
                 boxShadow: '0 20px 40px rgba(6, 34, 11, 0.28)',
@@ -588,12 +590,23 @@ export const Navbar = () => {
           }
         }
         @media (max-width: 1080px) {
+          .site-nav-shell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 990;
+          }
           .main-header {
-            background-color: var(--cream-warm);
-            box-shadow: 0 1px 0 rgba(10, 54, 18, 0.06);
+            background-color: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 4px 16px rgba(10, 54, 18, 0.08);
           }
           .main-header.is-scrolled {
-            box-shadow: 0 8px 24px rgba(10, 54, 18, 0.08);
+            background-color: rgba(250, 249, 246, 0.94);
+            box-shadow: 0 8px 24px rgba(10, 54, 18, 0.12);
           }
           .header-container {
             height: 76px;

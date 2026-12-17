@@ -18,7 +18,7 @@ const AppContent = () => {
   const location = useLocation();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', overflowX: 'clip', maxWidth: '100%' }}>
       <Navbar />
 
       <main style={{ flex: 1, minHeight: '80vh' }}>

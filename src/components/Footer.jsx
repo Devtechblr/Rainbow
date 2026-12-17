@@ -4,95 +4,78 @@ import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
 import SchoolLogo from './SchoolLogo';
 
-const footerLinksCol1 = [
+const footerLinks = [
   { name: 'Home', path: '/' },
   { name: 'About Us', path: '/about' },
   { name: 'Girls PU College', path: '/girls-pu-college' },
   { name: 'Admissions', path: '/admissions' },
-  { name: 'Campus Life', path: '/campus-life' }
+  { name: 'Mandatory Disclosure', path: '/mandatory-disclosure' },
+  { name: 'Gallery', path: '/gallery' },
+  { name: 'Apply Now', path: '/apply' }
 ];
 
-const footerLinksCol2 = [
+const mobileQuickLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about' },
+  { name: 'Girls PU College', path: '/girls-pu-college' },
+  { name: 'Admissions', path: '/admissions' },
   { name: 'Mandatory Disclosure', path: '/mandatory-disclosure' },
-  { name: 'Apply Now', path: '/apply' },
-  { name: 'Enquiry & Visit', path: '/contact' },
   { name: 'Gallery', path: '/gallery' }
 ];
 
 export const Footer = () => {
   return (
     <footer className="ria-footer">
-      <div className="container ria-footer-container">
-        <div className="ria-footer-split">
-          {/* Left Side: Brand Identity Row + 2-Column Compact Link Grid */}
-          <div className="ria-footer-left">
-            <div className="ria-footer-brand" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.6rem' }}>
-              <Link to="/" className="ria-footer-logo-link" aria-label="Rainbow Innovative Academy">
-                <SchoolLogo variant="dark" />
-              </Link>
-              <div className="ria-footer-brand-sub">
-                Co-educational CBSE Day School (Nursery to Class 10) · Affiliation No.{' '}
-                {schoolInfo.affiliation.affiliationNo} · Code: {schoolInfo.affiliation.schoolCode}
-              </div>
+      {/* Desktop & Tablet Footer (>= 768px) — Untouched */}
+      <div className="container ria-footer-container ria-footer-desktop">
+        <div className="ria-footer-main">
+          {/* Left: Brand Lockup & 1-Line Subtitle */}
+          <div className="ria-footer-brand">
+            <Link to="/" className="ria-footer-logo-link" aria-label="Rainbow Innovative Academy">
+              <SchoolLogo variant="dark" />
+            </Link>
+            <div className="ria-footer-brand-sub">
+              CBSE Day School (Nursery – Class 10) · Affiliation No. {schoolInfo.affiliation.affiliationNo}
             </div>
-
-            <nav className="ria-footer-links-grid" aria-label="Footer Navigation">
-              <div className="ria-footer-links-col">
-                {footerLinksCol1.map((item) => (
-                  <Link key={item.name} to={item.path} className="ria-footer-link">
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-              <div className="ria-footer-links-col">
-                {footerLinksCol2.map((item) => (
-                  <Link key={item.name} to={item.path} className="ria-footer-link">
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            </nav>
           </div>
 
-          {/* Right Side: Compact Contact List + Warm Gold CTA */}
-          <div className="ria-footer-right">
-            <div className="ria-footer-contact-list">
-              <div className="ria-footer-contact-item">
-                <MapPin size={16} className="ria-footer-icon" />
-                <span>Erappa Garden, Budigere Cross, Konadasapura, Bengaluru – 560049</span>
-              </div>
+          {/* Center: Compact Navigation Links */}
+          <nav className="ria-footer-nav" aria-label="Footer Navigation">
+            {footerLinks.map((item) => (
+              <Link key={item.name} to={item.path} className="ria-footer-link">
+                {item.name}
+              </Link>
+            ))}
+          </nav>
 
-              <div className="ria-footer-contact-item">
-                <Phone size={16} className="ria-footer-icon" />
-                <a
-                  href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
-                  className="ria-footer-contact-link is-bold"
-                >
-                  {schoolInfo.contact.phones[0]}
-                </a>
-              </div>
-
-              <div className="ria-footer-contact-item">
-                <Mail size={16} className="ria-footer-icon" />
-                <a
-                  href={`mailto:${schoolInfo.contact.email}`}
-                  className="ria-footer-contact-link ria-footer-email"
-                >
-                  {schoolInfo.contact.email}
-                </a>
-              </div>
-
-              <div className="ria-footer-contact-item">
-                <Clock size={16} className="ria-footer-icon" />
-                <span>{schoolInfo.contact.officeHours}</span>
-              </div>
+          {/* Right: Compact Contact Details */}
+          <div className="ria-footer-contact-list">
+            <div className="ria-footer-contact-item">
+              <MapPin size={14} className="ria-footer-icon" />
+              <span>Konadasapura, Budigere Cross, Bengaluru – 560049</span>
             </div>
 
-            <div className="ria-footer-cta-wrap">
-              <Link to="/apply" className="ria-footer-cta">
-                <span>Admissions Enquiry 2026–27</span>
-                <ArrowRight size={16} />
-              </Link>
+            <div className="ria-footer-contact-inline">
+              <a
+                href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+                className="ria-footer-contact-item ria-footer-contact-link is-bold"
+              >
+                <Phone size={14} className="ria-footer-icon" />
+                <span>{schoolInfo.contact.phones[0]}</span>
+              </a>
+
+              <a
+                href={`mailto:${schoolInfo.contact.email}`}
+                className="ria-footer-contact-item ria-footer-contact-link ria-footer-email"
+              >
+                <Mail size={14} className="ria-footer-icon" />
+                <span>{schoolInfo.contact.email}</span>
+              </a>
+            </div>
+
+            <div className="ria-footer-contact-item">
+              <Clock size={14} className="ria-footer-icon" />
+              <span>Mon – Sat: 8:30 AM – 4:30 PM</span>
             </div>
           </div>
         </div>
@@ -100,13 +83,74 @@ export const Footer = () => {
         {/* Bottom Copyright Bar */}
         <div className="ria-footer-bottom">
           <div>
-            © {new Date().getFullYear()} Rainbow Innovative Academy. Governed by RIA Educational
-            Trust. All rights reserved.
+            © {new Date().getFullYear()} Rainbow Innovative Academy · RIA Educational Trust. All rights reserved.
           </div>
           <div className="ria-footer-bottom-meta">
-            Affiliation No: {schoolInfo.affiliation.affiliationNo} · Code:{' '}
-            {schoolInfo.affiliation.schoolCode}
+            CBSE Affiliation No: {schoolInfo.affiliation.affiliationNo}
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Footer (< 768px) — Option 1: Balanced & Executive */}
+      <div className="ria-footer-mobile">
+        {/* 2. Brand Header */}
+        <div className="ria-mfoot-brand">
+          <Link to="/" className="ria-footer-logo-link" aria-label="Rainbow Innovative Academy">
+            <SchoolLogo variant="dark" />
+          </Link>
+          <p className="ria-mfoot-tagline">
+            CBSE Day School (Nursery – Class 10) · Affiliation No. {schoolInfo.affiliation.affiliationNo}
+          </p>
+        </div>
+
+        {/* 3. Symmetrical 3x2 Quick Links Grid */}
+        <nav className="ria-mfoot-links-grid" aria-label="Mobile Footer Navigation">
+          {mobileQuickLinks.map((item) => (
+            <Link key={item.name} to={item.path} className="ria-mfoot-link">
+              <span className="ria-mfoot-dot" aria-hidden="true" />
+              <span>{item.name}</span>
+            </Link>
+          ))}
+        </nav>
+
+        {/* 4. Full-Width Primary CTA Button */}
+        <Link to="/apply" className="ria-mfoot-cta">
+          <span>Apply Now for 2026–27</span>
+          <ArrowRight size={16} />
+        </Link>
+
+        {/* 5. Frosted Dark Contact Card */}
+        <div className="ria-mfoot-contact-card">
+          <div className="ria-mfoot-contact-row">
+            <MapPin size={15} className="ria-mfoot-icon" />
+            <span>Konadasapura, Budigere Cross, Bengaluru – 560049</span>
+          </div>
+
+          <a
+            href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+            className="ria-mfoot-contact-row ria-mfoot-contact-link"
+          >
+            <Phone size={15} className="ria-mfoot-icon" />
+            <span>{schoolInfo.contact.phones[0]}</span>
+          </a>
+
+          <a
+            href={`mailto:${schoolInfo.contact.email}`}
+            className="ria-mfoot-contact-row ria-mfoot-contact-link ria-footer-email"
+          >
+            <Mail size={15} className="ria-mfoot-icon" />
+            <span>{schoolInfo.contact.email}</span>
+          </a>
+
+          <div className="ria-mfoot-contact-row">
+            <Clock size={15} className="ria-mfoot-icon" />
+            <span>Mon – Sat: 8:30 AM – 4:30 PM</span>
+          </div>
+        </div>
+
+        {/* 6. Clean Single-Line Copyright Bar */}
+        <div className="ria-mfoot-copyright">
+          © {new Date().getFullYear()} Rainbow Innovative Academy · RIA Educational Trust. All rights reserved.
         </div>
       </div>
 
@@ -114,107 +158,79 @@ export const Footer = () => {
         .ria-footer {
           background-color: #0D3B1E;
           color: #FAF9F6;
-          border-top: 2px solid rgba(212, 175, 55, 0.6);
+          border-top: 2px solid #D4AF37;
           position: relative;
         }
+        .ria-footer-mobile {
+          display: none;
+        }
         .ria-footer-container {
-          padding: 2.5rem 0 1.5rem;
+          padding: 1.65rem 0 1.1rem;
         }
-        .ria-footer-split {
+        .ria-footer-main {
           display: grid;
-          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-          align-items: stretch;
-        }
-        .ria-footer-left {
-          border-right: 1px solid rgba(255, 255, 255, 0.15);
-          padding-right: 2.5rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1.15fr);
+          gap: 1.75rem 2.25rem;
+          align-items: center;
         }
         .ria-footer-brand {
           display: flex;
-          align-items: center;
-          gap: 0.95rem;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.45rem;
         }
         .ria-footer-logo-link {
           display: inline-block;
-          flex-shrink: 0;
-        }
-        .ria-footer-logo-badge {
-          background-color: #FFFFFF;
-          padding: 0.35rem 0.6rem;
-          border-radius: 12px;
-          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-        }
-        .ria-footer-logo-img {
-          height: 44px;
-          width: auto;
-          max-width: 190px;
-          object-fit: contain;
-          display: block;
-        }
-        .ria-footer-brand-name {
-          font-family: var(--font-heading);
-          font-size: 1.08rem;
-          font-weight: 700;
-          color: #FFFFFF;
-          line-height: 1.25;
         }
         .ria-footer-brand-sub {
-          font-size: 0.8rem;
-          color: rgba(255, 255, 255, 0.78);
-          line-height: 1.45;
-          margin-top: 0.2rem;
+          font-size: 0.78rem;
+          color: rgba(255, 255, 255, 0.72);
+          line-height: 1.4;
         }
-        .ria-footer-links-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.65rem 2rem;
-          margin-top: 1.5rem;
-        }
-        .ria-footer-links-col {
+
+        .ria-footer-nav {
           display: flex;
-          flex-direction: column;
-          gap: 0.6rem;
+          flex-wrap: wrap;
+          gap: 0.55rem 1.25rem;
+          align-items: center;
         }
         .ria-footer-link {
-          font-size: 0.88rem;
+          color: rgba(255, 255, 255, 0.86);
+          font-size: 0.84rem;
           font-weight: 500;
-          color: rgba(255, 255, 255, 0.85);
           text-decoration: none;
+          white-space: nowrap;
           transition: color 0.2s ease;
-          width: fit-content;
         }
         .ria-footer-link:hover {
           color: #F3C669;
         }
-        .ria-footer-right {
-          padding-left: 2.5rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
+
         .ria-footer-contact-list {
           display: flex;
           flex-direction: column;
-          gap: 0.65rem;
-          font-size: 0.88rem;
-          color: rgba(255, 255, 255, 0.9);
+          gap: 0.45rem;
+          font-size: 0.82rem;
+          color: rgba(255, 255, 255, 0.88);
+        }
+        .ria-footer-contact-inline {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem 1rem;
+          align-items: center;
         }
         .ria-footer-contact-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.6rem;
-          line-height: 1.45;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          line-height: 1.4;
         }
         .ria-footer-icon {
           color: #D4AF37;
           flex-shrink: 0;
-          margin-top: 2px;
         }
         .ria-footer-contact-link {
-          color: rgba(255, 255, 255, 0.9);
+          color: inherit;
           text-decoration: none;
           transition: color 0.2s ease;
         }
@@ -228,38 +244,17 @@ export const Footer = () => {
         .ria-footer-email {
           overflow-wrap: anywhere;
         }
-        .ria-footer-cta-wrap {
-          margin-top: 1.25rem;
-        }
-        .ria-footer-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
-          color: #FFFFFF;
-          font-family: var(--font-heading);
-          font-size: 0.88rem;
-          font-weight: 700;
-          padding: 0.65rem 1.5rem;
-          border-radius: 9999px;
-          text-decoration: none;
-          box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
-          transition: background 0.2s ease, transform 0.2s ease;
-        }
-        .ria-footer-cta:hover {
-          background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
-          transform: translateY(-1px);
-        }
+
         .ria-footer-bottom {
-          border-top: 1px solid rgba(255, 255, 255, 0.1);
-          margin-top: 1.5rem;
-          padding-top: 1rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          margin-top: 1.25rem;
+          padding-top: 0.85rem;
           display: flex;
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: 0.5rem 1rem;
-          font-size: 0.76rem;
+          gap: 0.4rem 1rem;
+          font-size: 0.74rem;
           color: rgba(255, 255, 255, 0.62);
         }
         .ria-footer-bottom-meta {
@@ -267,68 +262,109 @@ export const Footer = () => {
           font-weight: 500;
         }
 
-        /* Compact Mobile & Tablet (< 1024px) */
-        @media (max-width: 1023px) {
-          .ria-footer-container {
-            padding: 2rem 1.25rem 1.35rem;
-          }
-          .ria-footer-split {
+        @media (max-width: 1023px) and (min-width: 768px) {
+          .ria-footer-main {
             grid-template-columns: minmax(0, 1fr);
+            gap: 1.1rem;
           }
-          .ria-footer-left {
-            border-right: none;
-            padding-right: 0;
+        }
+
+        /* Mobile View (< 768px): Option 1 — Balanced & Executive */
+        @media (max-width: 767px) {
+          .ria-footer-desktop {
+            display: none;
           }
-          .ria-footer-brand {
-            padding-bottom: 1.15rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            align-items: flex-start;
+          .ria-footer-mobile {
+            display: block;
+            padding: 2.5rem 1.5rem;
           }
-          .ria-footer-logo-img {
-            height: 34px;
+          .ria-mfoot-tagline {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.55;
+            margin: 0.75rem 0 0;
           }
-          .ria-footer-brand-name {
-            font-size: 0.98rem;
+          .ria-mfoot-links-grid {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.88rem 1.5rem;
           }
-          .ria-footer-brand-sub {
-            font-size: 0.74rem;
-          }
-          .ria-footer-links-grid {
-            margin-top: 0;
-            padding: 1.15rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            gap: 0.5rem 1rem;
-          }
-          .ria-footer-links-col {
-            gap: 0.5rem;
-          }
-          .ria-footer-link {
-            font-size: 0.8rem;
-          }
-          .ria-footer-right {
-            padding-left: 0;
-            padding-top: 1.15rem;
-          }
-          .ria-footer-contact-list {
-            gap: 0.55rem;
-            font-size: 0.8rem;
-          }
-          .ria-footer-cta-wrap {
-            margin-top: 1rem;
-          }
-          .ria-footer-cta {
-            width: 100%;
-            justify-content: center;
-            padding: 0.72rem 1.25rem;
-            font-size: 0.86rem;
-          }
-          .ria-footer-bottom {
-            flex-direction: column;
+          .ria-mfoot-link {
+            display: inline-flex;
             align-items: center;
+            gap: 0.55rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            line-height: 1.3;
+          }
+          .ria-mfoot-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #D4AF37;
+            flex-shrink: 0;
+          }
+          .ria-mfoot-cta {
+            margin-top: 1.5rem;
+            width: 100%;
+            padding: 0.88rem 1.5rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
+            color: #FFFFFF;
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+            transition: background 0.2s ease;
+          }
+          .ria-mfoot-cta:hover {
+            background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
+          }
+          .ria-mfoot-contact-card {
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.86);
+          }
+          .ria-mfoot-contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            line-height: 1.45;
+          }
+          .ria-mfoot-contact-link {
+            color: inherit;
+            text-decoration: none;
+          }
+          .ria-mfoot-icon {
+            color: #D4AF37;
+            flex-shrink: 0;
+            margin-top: 2px;
+          }
+          .ria-mfoot-copyright {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
-            margin-top: 1.25rem;
-            padding-top: 0.9rem;
-            font-size: 0.74rem;
+            font-size: 0.69rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.55;
           }
         }
       `}</style>

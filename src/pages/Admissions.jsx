@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -18,11 +18,12 @@ import {
   FileText,
   Headphones,
   ShieldCheck,
-  Check
+  Check,
+  ChevronRight,
+  ChevronLeft
 } from 'lucide-react';
 import { schoolInfo, admissionSteps, admissionDocuments, faqs } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
-import MobileCardCarousel from '../components/MobileCardCarousel';
 
 const journeyStages = [
   {
@@ -63,8 +64,86 @@ export const Admissions = () => {
   const [activeStage, setActiveStage] = useState('01');
   const [selectedGrade, setSelectedGrade] = useState('Nursery');
   const [checkedDocs, setCheckedDocs] = useState({});
+  const [activeDocTab, setActiveDocTab] = useState('identity');
   const [activeFaqStage, setActiveFaqStage] = useState('academics');
+  const fanMobileTrackRef = useRef(null);
+
+  const scrollMobileSlideToCenter = (index) => {
+    const track = fanMobileTrackRef.current;
+    const targetBtn = track?.children?.[index];
+    if (!track || !targetBtn) return;
+    const targetLeft = targetBtn.offsetLeft - (track.clientWidth - targetBtn.clientWidth) / 2;
+    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  };
+
+  const stepMobileStage = (direction) => {
+    const currentIdx = journeyStages.findIndex((s) => s.num === activeStage);
+    const nextIdx = Math.max(0, Math.min(journeyStages.length - 1, currentIdx + direction));
+    const nextStage = journeyStages[nextIdx];
+    if (!nextStage) return;
+    setActiveStage(nextStage.num);
+    scrollMobileSlideToCenter(nextIdx);
+  };
+
+  const mobileDocGroups = {
+    identity: [
+      {
+        idx: 0,
+        title: 'Birth Certificate',
+        sub: 'Original / Attested copy',
+        desktopSub: "Original / Attested copy of the child's birth certificate"
+      },
+      {
+        idx: 1,
+        title: 'Aadhaar Cards',
+        sub: 'Student & Parent',
+        desktopSub: "Copies of student's and parents' Aadhaar cards"
+      },
+      {
+        idx: 2,
+        title: 'Progress Report Card',
+        sub: 'Previous Year (Grade 1+)',
+        desktopSub: "Previous academic year's report card (Grade 1 & above)"
+      },
+      {
+        idx: 3,
+        title: 'Transfer Certificate (TC)',
+        sub: 'Counter-signed (Grade 2+)',
+        desktopSub: 'Original TC counter-signed by authority (Grade 2 & above)'
+      }
+    ],
+    photos: [
+      {
+        idx: 4,
+        title: 'Student Photographs',
+        sub: '4 recent passport-size',
+        desktopSub: '4 recent passport-size photographs of the student'
+      },
+      {
+        idx: 5,
+        title: 'Parent Photographs',
+        sub: '2 passport-size per parent',
+        desktopSub: '2 passport-size photographs of each parent / guardian'
+      },
+      {
+        idx: 6,
+        title: 'Residence Proof',
+        sub: 'Electricity bill, Passport, or Rental',
+        desktopSub: 'Electricity bill, Passport, or Rental agreement'
+      },
+      {
+        idx: 7,
+        title: 'Medical Record',
+        sub: 'Immunization summary',
+        desktopSub: 'Immunization / Medical Record summary'
+      }
+    ]
+  };
+
+  const identityCheckedCount = mobileDocGroups.identity.filter((d) => !!checkedDocs[d.idx]).length;
+  const photosCheckedCount = mobileDocGroups.photos.filter((d) => !!checkedDocs[d.idx]).length;
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const faqTabsRef = useRef(null);
 
   const faqStages = [
     {
@@ -176,7 +255,7 @@ export const Admissions = () => {
       <section
         className="section-plum"
         style={{
-          padding: '7rem 0 3.5rem',
+          padding: '5.5rem 0 2.75rem',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden'
@@ -298,21 +377,62 @@ export const Admissions = () => {
             })}
           </div>
 
-          {/* Mobile & Tablet Horizontal Touch-Swipeable Carousel (< 1024px) */}
+          {/* Mobile & Tablet Horizontal Sliding Fan (< 1024px) */}
           <div className="adm-fan-mobile">
-            <MobileCardCarousel className="adm-fan-mobile-grid" label="4-Step Admission Journey">
-              {journeyStages.map((stage) => (
-                <div key={stage.num} className="adm-fan-mobile-card">
-                  <div className="adm-fan-active-top">
-                    <span className="adm-fan-num-active">{stage.num}</span>
-                    <span className="adm-fan-stage-badge">{stage.stageLabel}</span>
-                  </div>
-                  <h3 className="adm-fan-active-title">{stage.title}</h3>
-                  <p className="adm-fan-active-desc">{stage.description}</p>
-                  <span className="adm-fan-active-tag">{stage.tag}</span>
-                </div>
-              ))}
-            </MobileCardCarousel>
+            <button
+              type="button"
+              onClick={() => stepMobileStage(-1)}
+              disabled={activeStage === journeyStages[0].num}
+              className="adm-fan-mobile-arrow is-prev"
+              aria-label="Previous admission stage"
+            >
+              <ChevronLeft size={15} strokeWidth={2.4} />
+            </button>
+
+            <div
+              ref={fanMobileTrackRef}
+              className="adm-fan-mobile-track"
+              role="region"
+              aria-label="4-Step Admission Journey"
+            >
+              {journeyStages.map((stage, idx) => {
+                const isActive = activeStage === stage.num;
+                return (
+                  <button
+                    key={stage.num}
+                    type="button"
+                    onClick={() => {
+                      setActiveStage(stage.num);
+                      scrollMobileSlideToCenter(idx);
+                    }}
+                    aria-expanded={isActive}
+                    className={`adm-fan-panel adm-fan-mobile-slide ${isActive ? 'is-active' : 'is-collapsed'}`}
+                  >
+                    <div className="adm-fan-panel-top">
+                      <span className="adm-fan-num">{stage.num}</span>
+                      <span className="adm-fan-stage-badge">{stage.stageLabel}</span>
+                    </div>
+
+                    <div className="adm-fan-panel-mid">
+                      <h3 className="adm-fan-panel-title">{stage.title}</h3>
+                      <p className="adm-fan-panel-desc">{stage.description}</p>
+                    </div>
+
+                    <span className="adm-fan-panel-tag">{stage.tag}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => stepMobileStage(1)}
+              disabled={activeStage === journeyStages[journeyStages.length - 1].num}
+              className="adm-fan-mobile-arrow is-next"
+              aria-label="Next admission stage"
+            >
+              <ChevronRight size={15} strokeWidth={2.4} />
+            </button>
           </div>
 
           {/* Elevated Bottom Counselor Bar */}
@@ -333,44 +453,43 @@ export const Admissions = () => {
       </section>
 
       {/* ==========================================================================
-          3. INTERACTIVE AGE ELIGIBILITY & DOCUMENT CHECKLIST (Balanced 2-Col Full Width)
+          3. AGE ELIGIBILITY MATRIX & DOCUMENT VERIFICATION DASHBOARD
           ========================================================================== */}
       <section className="section-padding section-sage">
         <div className="container">
+          {/* Age Eligibility Matrix (Compact Full-Width Card) */}
           <div
-            className="editorial-split"
+            className="admissions-panel-card adm-age-card"
             style={{
-              alignItems: 'start'
+              backgroundColor: '#FFFFFF',
+              borderRadius: '24px',
+              border: '1px solid var(--border-light)',
+              boxShadow: 'var(--shadow-md)',
+              padding: 'clamp(1.25rem, 3vw, 2rem)',
+              maxWidth: '1152px',
+              margin: '0 auto 1.75rem'
             }}
           >
-            {/* Left: Age Eligibility Explorer */}
-            <div
-              className="admissions-panel-card"
-              style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: '24px',
-                border: '1px solid var(--border-light)',
-                boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.25rem, 3.5vw, 2.5rem)'
-              }}
-            >
-              <span className="badge-yellow" style={{ marginBottom: '1rem' }}>
-                Age Calculator & Benchmarks
-              </span>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '1.25rem' }}>
-                Age Eligibility Matrix (2026–27)
-              </h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+              <div>
+                <span className="badge-yellow" style={{ marginBottom: '0.65rem' }}>
+                  Age Calculator &amp; Benchmarks
+                </span>
+                <h3 style={{ fontSize: 'clamp(1.04rem, 4vw, 1.5rem)', fontWeight: 800, color: 'var(--text-dark)', margin: 0, whiteSpace: 'nowrap' }}>
+                  Age Eligibility Matrix (2026–27)
+                </h3>
+              </div>
 
               {/* Grade Selector Pills */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                 {ageGuidelines.map((row) => (
                   <button
                     key={row.grade}
                     onClick={() => setSelectedGrade(row.grade)}
                     style={{
-                      padding: '0.48rem 1rem',
+                      padding: '0.45rem 0.95rem',
                       borderRadius: '50px',
-                      fontSize: '0.84rem',
+                      fontSize: '0.82rem',
                       fontWeight: 700,
                       backgroundColor: selectedGrade === row.grade ? 'var(--plum-deep)' : 'var(--cream-warm)',
                       color: selectedGrade === row.grade ? '#FFFFFF' : 'var(--text-dark)',
@@ -384,127 +503,261 @@ export const Admissions = () => {
                   </button>
                 ))}
               </div>
-
-              {/* Selected Grade Highlight Card */}
-              <motion.div
-                key={selectedAgeInfo.grade}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                style={{
-                  backgroundColor: 'var(--cream-warm)',
-                  borderRadius: '16px',
-                  padding: '1.5rem',
-                  border: '1px solid var(--border-light)',
-                  borderLeft: '5px solid var(--coral-vibrant)'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
-                    {selectedAgeInfo.grade}
-                  </h4>
-                  <span
-                    style={{
-                      backgroundColor: 'var(--coral-vibrant)',
-                      color: '#FFFFFF',
-                      fontSize: '0.82rem',
-                      fontWeight: 800,
-                      padding: '0.25rem 0.75rem',
-                      borderRadius: '50px'
-                    }}
-                  >
-                    {selectedAgeInfo.age}
-                  </span>
-                </div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.65rem' }}>
-                  <strong>Cutoff Benchmark:</strong> {selectedAgeInfo.cutoff}
-                </div>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-body)', lineHeight: 1.6 }}>
-                  <strong>Curriculum Emphasis:</strong> {selectedAgeInfo.focus}
-                </div>
-              </motion.div>
             </div>
 
-            {/* Right: Interactive Document Checklist Tracker */}
-            <div
-              className="admissions-panel-card"
+            {/* Selected Grade Highlight Card */}
+            <motion.div
+              key={selectedAgeInfo.grade}
+              initial={{ opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
               style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: '24px',
+                backgroundColor: 'var(--cream-warm)',
+                borderRadius: '16px',
+                padding: '1.25rem 1.5rem',
                 border: '1px solid var(--border-light)',
-                boxShadow: 'var(--shadow-md)',
-                padding: 'clamp(1.25rem, 3.5vw, 2.5rem)'
+                borderLeft: '5px solid var(--coral-vibrant)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem'
               }}
             >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <span className="badge-coral">
-                    Verification Checklist
-                  </span>
-                  <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--coral-vibrant)' }}>
-                    {checkedCount} of {admissionDocuments.length} Ready
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '1.25rem' }}>
-                  Required Verification Documents
-                </h3>
-
-                <div
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+                <h4 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
+                  {selectedAgeInfo.grade}
+                </h4>
+                <span
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-                    gap: '0.85rem'
+                    backgroundColor: 'var(--coral-vibrant)',
+                    color: '#FFFFFF',
+                    fontSize: '0.8rem',
+                    fontWeight: 800,
+                    padding: '0.24rem 0.75rem',
+                    borderRadius: '50px'
                   }}
                 >
-                {admissionDocuments.map((doc, idx) => {
-                  const isChecked = !!checkedDocs[idx];
-                  return (
-                    <div
-                      key={idx}
-                      onClick={() => toggleDoc(idx)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.85rem',
-                        padding: '0.85rem 1.15rem',
-                        borderRadius: '12px',
-                        backgroundColor: isChecked ? 'rgba(27, 107, 46, 0.08)' : 'var(--cream-warm)',
-                        border: '1px solid',
-                        borderColor: isChecked ? 'rgba(27, 107, 46, 0.4)' : 'var(--border-light)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease'
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: '22px',
-                          height: '22px',
-                          borderRadius: '6px',
-                          border: '2px solid',
-                          borderColor: isChecked ? '#1B6B2E' : 'var(--border-medium)',
-                          backgroundColor: isChecked ? '#1B6B2E' : '#FFFFFF',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0
-                        }}
-                      >
-                        {isChecked && <CheckCircle2 size={16} color="#FFFFFF" />}
-                      </div>
-                      <span
-                        style={{
-                          fontSize: '0.92rem',
-                          color: isChecked ? '#0A3612' : 'var(--text-dark)',
-                          fontWeight: isChecked ? 600 : 500,
-                          textDecoration: isChecked ? 'line-through' : 'none'
-                        }}
-                      >
-                        {doc}
-                      </span>
-                      </div>
-                    );
-                  })}
+                  {selectedAgeInfo.age}
+                </span>
+              </div>
+              <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                <strong>Cutoff:</strong> {selectedAgeInfo.cutoff}
+              </div>
+              <div style={{ fontSize: '0.88rem', color: 'var(--text-body)', flex: '1 1 280px' }}>
+                <strong>Emphasis:</strong> {selectedAgeInfo.focus}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Desktop 2-Tab Folder & Progress Dashboard (>= 1024px) */}
+          <div className="adm-docs-desktop-dashboard">
+            {/* Left Column: Sticky Checklist Progress Hub (4 cols) */}
+            <aside className="adm-ddoc-hub">
+              <div className="adm-ddoc-hub-glow" aria-hidden="true" />
+
+              <span className="adm-ddoc-pill">
+                ✦ VERIFICATION CHECKLIST ✦
+              </span>
+
+              <h3 className="adm-ddoc-title">
+                <span>Required </span>
+                <span className="adm-ddoc-title-gold">Documents</span>
+              </h3>
+
+              <p className="adm-ddoc-helper">
+                Check off each document as you gather it to prepare for your child&apos;s admission verification.
+              </p>
+
+              {/* Live Progress Readout */}
+              <div className="adm-ddoc-progress-box">
+                <div className="adm-ddoc-progress-row">
+                  <span className="adm-ddoc-ready-num">
+                    {checkedCount} of {admissionDocuments.length} Ready
+                  </span>
+                  <span className="adm-ddoc-pct">
+                    {Math.round((checkedCount / admissionDocuments.length) * 100)}% Complete
+                  </span>
                 </div>
+                <div className="adm-ddoc-track">
+                  <div
+                    className="adm-ddoc-fill"
+                    style={{
+                      width: `${Math.round((checkedCount / admissionDocuments.length) * 100)}%`
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Interactive 2-Tab Folder Switcher */}
+              <div className="adm-ddoc-tabs" role="tablist" aria-label="Document Folders">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDocTab === 'identity'}
+                  onClick={() => setActiveDocTab('identity')}
+                  className={`adm-ddoc-tab ${activeDocTab === 'identity' ? 'is-active' : ''}`}
+                >
+                  <span>Identity &amp; Records (4)</span>
+                  <span className="adm-ddoc-tab-badge">{identityCheckedCount}/4</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDocTab === 'photos'}
+                  onClick={() => setActiveDocTab('photos')}
+                  className={`adm-ddoc-tab ${activeDocTab === 'photos' ? 'is-active' : ''}`}
+                >
+                  <span>Photos &amp; Others (4)</span>
+                  <span className="adm-ddoc-tab-badge">{photosCheckedCount}/4</span>
+                </button>
+              </div>
+            </aside>
+
+            {/* Right Column: Crisp 2x2 Compact Document Grid (8 cols) */}
+            <div className="adm-ddoc-right">
+              <div className="adm-ddoc-topbar">
+                <h4 className="adm-ddoc-active-label">
+                  {activeDocTab === 'identity' ? 'Identity & Records' : 'Photos & Others'}
+                </h4>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDocTab(activeDocTab === 'identity' ? 'photos' : 'identity')
+                  }
+                  className="adm-ddoc-quick-switch"
+                >
+                  {activeDocTab === 'identity'
+                    ? 'Switch to Photos & Others →'
+                    : '← Switch to Identity & Records'}
+                </button>
+              </div>
+
+              <div className="adm-ddoc-grid">
+                {mobileDocGroups[activeDocTab].map((item) => {
+                  const isChecked = !!checkedDocs[item.idx];
+                  return (
+                    <button
+                      key={item.idx}
+                      type="button"
+                      onClick={() => toggleDoc(item.idx)}
+                      aria-pressed={isChecked}
+                      className={`adm-ddoc-card ${isChecked ? 'is-checked' : ''}`}
+                    >
+                      <span className={`adm-ddoc-checkbox ${isChecked ? 'is-checked' : ''}`}>
+                        {isChecked && <Check size={13} strokeWidth={3} />}
+                      </span>
+                      <span className="adm-ddoc-card-text">
+                        <span className="adm-ddoc-card-title">{item.title}</span>
+                        <span className="adm-ddoc-card-sub">{item.desktopSub}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile & Tablet Document Checklist (< 1024px) — Option 1: 2-Tab Compact Folder */}
+          <div
+            className="admissions-panel-card adm-docs-mobile-card"
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderRadius: '24px',
+              border: '1px solid var(--border-light)',
+              boxShadow: 'var(--shadow-md)',
+              padding: '1.35rem'
+            }}
+          >
+            <div className="adm-docs-mobile">
+              <div className="adm-mdoc-top">
+                <span className="adm-mdoc-pill">VERIFICATION CHECKLIST</span>
+                <span className="adm-mdoc-ready">
+                  {checkedCount} of {admissionDocuments.length} Ready
+                </span>
+              </div>
+
+              <h3 className="adm-mdoc-title">Required Documents</h3>
+
+              <div className="adm-mdoc-progress-wrap">
+                <div className="adm-mdoc-progress-meta">
+                  <span className="is-pct">
+                    {Math.round((checkedCount / admissionDocuments.length) * 100)}% Complete
+                  </span>
+                  <span className="is-filled">
+                    {checkedCount} of {admissionDocuments.length} filled
+                  </span>
+                </div>
+                <div className="adm-mdoc-progress-track">
+                  <div
+                    className="adm-mdoc-progress-fill"
+                    style={{
+                      width: `${Math.round((checkedCount / admissionDocuments.length) * 100)}%`
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* 2-Tab Segmented Pill Switcher */}
+              <div className="adm-mdoc-tabs" role="tablist" aria-label="Document Categories">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDocTab === 'identity'}
+                  onClick={() => setActiveDocTab('identity')}
+                  className={`adm-mdoc-tab ${activeDocTab === 'identity' ? 'is-active' : ''}`}
+                >
+                  Identity &amp; Records
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDocTab === 'photos'}
+                  onClick={() => setActiveDocTab('photos')}
+                  className={`adm-mdoc-tab ${activeDocTab === 'photos' ? 'is-active' : ''}`}
+                >
+                  Photos &amp; Others
+                </button>
+              </div>
+
+              {/* Compact Single-Line Document Rows */}
+              <div className="adm-mdoc-list">
+                {mobileDocGroups[activeDocTab].map((item) => {
+                  const isChecked = !!checkedDocs[item.idx];
+                  return (
+                    <button
+                      key={item.idx}
+                      type="button"
+                      onClick={() => toggleDoc(item.idx)}
+                      className={`adm-mdoc-row ${isChecked ? 'is-checked' : ''}`}
+                      aria-pressed={isChecked}
+                    >
+                      <span className={`adm-mdoc-box ${isChecked ? 'is-checked' : ''}`}>
+                        {isChecked && <Check size={13} strokeWidth={3} />}
+                      </span>
+                      <span className="adm-mdoc-row-text">
+                        <span className="adm-mdoc-row-title">{item.title}</span>
+                        <span className="adm-mdoc-row-sub"> · {item.sub}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Tap-Switch Hint Footer */}
+              <div className="adm-mdoc-footer">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDocTab(activeDocTab === 'identity' ? 'photos' : 'identity')
+                  }
+                  className="adm-mdoc-switch-link"
+                >
+                  {activeDocTab === 'identity'
+                    ? 'View Photos & Others →'
+                    : '← Back to Identity & Records'}
+                </button>
               </div>
             </div>
           </div>
@@ -530,33 +783,49 @@ export const Admissions = () => {
           </div>
 
           {/* 2. 3-Stage Navigation Tabs */}
-          <div className="faq-stage-tabs" role="tablist" aria-label="FAQ Journey Stages">
-            {faqStages.map((stage) => {
-              const isActive = activeFaqStage === stage.id;
-              const TabIcon = stage.icon;
-              return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setActiveFaqStage(stage.id);
-                    setOpenFaqIndex(0);
-                  }}
-                  className={`faq-stage-tab ${isActive ? 'is-active' : ''}`}
-                >
-                  <TabIcon
-                    size={17}
-                    className="faq-stage-tab-icon"
-                    color={isActive ? '#D4AF37' : '#0D3B1E'}
-                  />
-                  <span className="faq-tab-desktop-label">{stage.tabLabel}</span>
-                  <span className="faq-tab-mobile-label">{stage.mobileLabel}</span>
-                  {isActive && <span className="faq-tab-active-dot" aria-hidden="true" />}
-                </button>
-              );
-            })}
+          <div className="ria-mobile-scroll-box" style={{ maxWidth: '920px', margin: '0 auto' }}>
+            <div ref={faqTabsRef} className="faq-stage-tabs" role="tablist" aria-label="FAQ Journey Stages" style={{ flex: 1, minWidth: 0 }}>
+              {faqStages.map((stage) => {
+                const isActive = activeFaqStage === stage.id;
+                const TabIcon = stage.icon;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActiveFaqStage(stage.id);
+                      setOpenFaqIndex(0);
+                    }}
+                    className={`faq-stage-tab ${isActive ? 'is-active' : ''}`}
+                  >
+                    <TabIcon
+                      size={17}
+                      className="faq-stage-tab-icon"
+                      color={isActive ? '#D4AF37' : '#0D3B1E'}
+                    />
+                    <span className="faq-tab-desktop-label">{stage.tabLabel}</span>
+                    <span className="faq-tab-mobile-label">{stage.mobileLabel}</span>
+                    {isActive && <span className="faq-tab-active-dot" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (faqTabsRef.current) {
+                  faqTabsRef.current.scrollBy({ left: 160, behavior: 'smooth' });
+                }
+              }}
+              className="ria-mobile-scroll-arrow"
+              aria-label="Scroll FAQ stages right"
+              style={{ marginTop: '1.35rem' }}
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
 
           {/* 3. Interactive Split Showcase Panel */}
@@ -702,11 +971,433 @@ export const Admissions = () => {
         </div>
       </section>
       <style>{`
+        /* Desktop 2-Tab Folder & Progress Dashboard (>= 1024px) */
+        .adm-docs-desktop-dashboard {
+          max-width: 1152px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+          gap: 2.25rem;
+          align-items: start;
+        }
+        .adm-ddoc-hub {
+          position: sticky;
+          top: 6rem;
+          background: #0D3B1E;
+          color: #FFFFFF;
+          border-radius: 24px;
+          padding: 1.4rem;
+          border: 1px solid rgba(212, 175, 55, 0.4);
+          box-shadow: 0 20px 44px rgba(13, 59, 30, 0.2);
+          overflow: hidden;
+        }
+        .adm-ddoc-hub-glow {
+          position: absolute;
+          top: -40px;
+          right: -40px;
+          width: 160px;
+          height: 160px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .adm-ddoc-pill {
+          display: inline-block;
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(212, 175, 55, 0.5);
+          color: #F3C669;
+          font-family: var(--font-heading);
+          font-size: 0.64rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          padding: 0.28rem 0.75rem;
+          border-radius: 9999px;
+          position: relative;
+          z-index: 1;
+        }
+        .adm-ddoc-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.85rem;
+          font-weight: 700;
+          color: #FFFFFF;
+          line-height: 1.18;
+          margin: 0.95rem 0 0;
+          position: relative;
+          z-index: 1;
+        }
+        .adm-ddoc-title-gold {
+          background: linear-gradient(90deg, #F5C76B 0%, #D4AF37 50%, #B8860B 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .adm-ddoc-helper {
+          font-size: 0.8rem;
+          color: rgba(255, 255, 255, 0.75);
+          line-height: 1.6;
+          margin: 0.65rem 0 0;
+          position: relative;
+          z-index: 1;
+        }
+        .adm-ddoc-progress-box {
+          margin-top: 1.4rem;
+          padding-top: 1.2rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          position: relative;
+          z-index: 1;
+        }
+        .adm-ddoc-progress-row {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+        .adm-ddoc-ready-num {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #F3C669;
+        }
+        .adm-ddoc-pct {
+          font-size: 0.76rem;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.82);
+        }
+        .adm-ddoc-track {
+          height: 10px;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.15);
+          border-radius: 9999px;
+          overflow: hidden;
+          margin-top: 0.7rem;
+        }
+        .adm-ddoc-fill {
+          height: 100%;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
+          transition: width 0.3s ease-out;
+        }
+        .adm-ddoc-tabs {
+          margin-top: 1.4rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+          position: relative;
+          z-index: 1;
+        }
+        .adm-ddoc-tab {
+          width: 100%;
+          padding: 0.7rem 1rem;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: var(--font-heading);
+          font-size: 0.86rem;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.76);
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .adm-ddoc-tab:hover {
+          border-color: rgba(212, 175, 55, 0.45);
+        }
+        .adm-ddoc-tab.is-active {
+          background: rgba(212, 175, 55, 0.16);
+          border-color: #D4AF37;
+          color: #FFFFFF;
+          font-weight: 600;
+        }
+        .adm-ddoc-tab-badge {
+          font-size: 0.72rem;
+          font-weight: 700;
+          padding: 0.15rem 0.5rem;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.12);
+          color: #F3C669;
+        }
+
+        /* Right Column 2x2 Grid */
+        .adm-ddoc-topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          padding-bottom: 0.75rem;
+          margin-bottom: 1rem;
+          border-bottom: 1px solid rgba(13, 59, 30, 0.1);
+        }
+        .adm-ddoc-active-label {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.32rem;
+          font-weight: 700;
+          color: #0D3B1E;
+          margin: 0;
+        }
+        .adm-ddoc-quick-switch {
+          font-family: var(--font-heading);
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #B8860B;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+        .adm-ddoc-quick-switch:hover {
+          color: #0D3B1E;
+        }
+        .adm-ddoc-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+        .adm-ddoc-card {
+          background: #FFFFFF;
+          border: 1px solid rgba(13, 59, 30, 0.12);
+          border-radius: 16px;
+          padding: 1rem;
+          min-height: 94px;
+          display: flex;
+          align-items: flex-start;
+          gap: 0.85rem;
+          text-align: left;
+          cursor: pointer;
+          box-shadow: 0 2px 10px rgba(13, 59, 30, 0.04);
+          transition: all 0.2s ease;
+        }
+        .adm-ddoc-card:hover {
+          border-color: rgba(212, 175, 55, 0.7);
+          box-shadow: 0 8px 20px rgba(13, 59, 30, 0.08);
+        }
+        .adm-ddoc-card.is-checked {
+          background: rgba(13, 59, 30, 0.05);
+          border-color: rgba(13, 59, 30, 0.35);
+          box-shadow: inset 0 1px 4px rgba(13, 59, 30, 0.06);
+        }
+        .adm-ddoc-checkbox {
+          width: 20px;
+          height: 20px;
+          border-radius: 6px;
+          border: 1.5px solid rgba(13, 59, 30, 0.25);
+          background: #FFFFFF;
+          color: #D4AF37;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 2px;
+          transition: all 0.2s ease;
+        }
+        .adm-ddoc-checkbox.is-checked {
+          background: #0D3B1E;
+          border-color: #0D3B1E;
+        }
+        .adm-ddoc-card-text {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+          min-width: 0;
+        }
+        .adm-ddoc-card-title {
+          font-family: var(--font-heading);
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: #0D3B1E;
+          line-height: 1.3;
+        }
+        .adm-ddoc-card.is-checked .adm-ddoc-card-title {
+          text-decoration: line-through;
+          color: rgba(13, 59, 30, 0.6);
+        }
+        .adm-ddoc-card-sub {
+          font-size: 0.82rem;
+          color: rgba(13, 59, 30, 0.72);
+          line-height: 1.45;
+        }
+
+        /* Mobile Document Checklist (Option 1: 2-Tab Compact Folder) */
+        .adm-docs-mobile-card,
+        .adm-docs-mobile {
+          display: none;
+        }
+        @media (max-width: 1023px) {
+          .adm-docs-desktop-dashboard {
+            display: none;
+          }
+          .adm-docs-mobile-card,
+          .adm-docs-mobile {
+            display: block;
+          }
+        }
+        @media (max-width: 1023px) {
+          .adm-mdoc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+          }
+          .adm-mdoc-pill {
+            background: #FAF9F6;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: #B8860B;
+            font-family: var(--font-heading);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 9999px;
+          }
+          .adm-mdoc-ready {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: rgba(13, 59, 30, 0.72);
+          }
+          .adm-mdoc-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0D3B1E;
+            margin: 0.65rem 0 0;
+            letter-spacing: -0.015em;
+          }
+          .adm-mdoc-progress-wrap {
+            margin-top: 0.75rem;
+          }
+          .adm-mdoc-progress-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            margin-bottom: 0.35rem;
+          }
+          .adm-mdoc-progress-meta .is-pct {
+            font-weight: 600;
+            color: #0D3B1E;
+          }
+          .adm-mdoc-progress-meta .is-filled {
+            color: rgba(13, 59, 30, 0.6);
+          }
+          .adm-mdoc-progress-track {
+            height: 8px;
+            width: 100%;
+            background: rgba(13, 59, 30, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+          }
+          .adm-mdoc-progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
+            transition: width 0.3s ease-out;
+          }
+          .adm-mdoc-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.25rem;
+            padding: 0.25rem;
+            background: rgba(13, 59, 30, 0.06);
+            border: 1px solid rgba(13, 59, 30, 0.1);
+            border-radius: 9999px;
+            margin-top: 1rem;
+          }
+          .adm-mdoc-tab {
+            padding: 0.5rem 0.6rem;
+            border-radius: 9999px;
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: rgba(13, 59, 30, 0.75);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+          }
+          .adm-mdoc-tab.is-active {
+            background: #0D3B1E;
+            color: #FFFFFF;
+            border-color: rgba(212, 175, 55, 0.4);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(13, 59, 30, 0.15);
+          }
+          .adm-mdoc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+          }
+          .adm-mdoc-row {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.72rem;
+            background: #FFFFFF;
+            border: 1px solid rgba(13, 59, 30, 0.12);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+          }
+          .adm-mdoc-row.is-checked {
+            background: rgba(13, 59, 30, 0.05);
+            border-color: rgba(13, 59, 30, 0.3);
+          }
+          .adm-mdoc-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid rgba(13, 59, 30, 0.25);
+            background: #FFFFFF;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+          }
+          .adm-mdoc-box.is-checked {
+            background: #0D3B1E;
+            border-color: #0D3B1E;
+          }
+          .adm-mdoc-row-text {
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #0D3B1E;
+            min-width: 0;
+          }
+          .adm-mdoc-row-title {
+            font-weight: 700;
+          }
+          .adm-mdoc-row.is-checked .adm-mdoc-row-title {
+            text-decoration: line-through;
+            opacity: 0.68;
+          }
+          .adm-mdoc-row-sub {
+            font-size: 0.76rem;
+            color: rgba(13, 59, 30, 0.68);
+          }
+          .adm-mdoc-footer {
+            margin-top: 0.95rem;
+            text-align: center;
+          }
+          .adm-mdoc-switch-link {
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: rgba(13, 59, 30, 0.68);
+            cursor: pointer;
+            transition: color 0.2s ease;
+          }
+          .adm-mdoc-switch-link:hover {
+            color: #B8860B;
+          }
+        }
+
         /* Concept 3: Expanding Horizontal Fan (4-Step Admission Journey) */
         .adm-fan-header {
           text-align: center;
           max-width: 720px;
-          margin: 0 auto 2.5rem;
+          margin: 0 auto 1.75rem;
         }
         .adm-fan-pill {
           display: inline-flex;
@@ -751,12 +1442,12 @@ export const Admissions = () => {
           gap: 1rem;
           max-width: 1152px;
           margin: 0 auto;
-          height: 330px;
+          height: 275px;
           align-items: stretch;
         }
         .adm-fan-panel {
           border-radius: 18px;
-          padding: 1.65rem;
+          padding: 1.35rem;
           text-align: left;
           cursor: pointer;
           display: flex;
@@ -771,7 +1462,7 @@ export const Admissions = () => {
           height: 100%;
         }
         .adm-fan-panel.is-active {
-          flex: 2.3 1 0;
+          flex: 2.1 1 0;
           background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 65%), #0D3B1E;
           border: 2px solid #D4AF37;
           box-shadow: 0 20px 44px rgba(13, 59, 30, 0.22);
@@ -915,20 +1606,79 @@ export const Admissions = () => {
           border-radius: 9999px;
         }
 
-        /* Mobile Carousel for 4 Stages (< 1024px) */
+        /* Mobile Horizontal Sliding Fan (< 1024px) */
         .adm-fan-mobile {
           display: none;
+          position: relative;
         }
-        .adm-fan-mobile-card {
-          background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 65%), #0D3B1E;
-          border: 2px solid #D4AF37;
-          border-radius: 18px;
-          padding: 1.45rem;
+        .adm-fan-mobile-arrow {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 6;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.94);
+          border: 1px solid rgba(212, 175, 55, 0.65);
+          color: #0D3B1E;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 4px 12px rgba(13, 59, 30, 0.16);
+          cursor: pointer;
+          transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+        .adm-fan-mobile-arrow.is-prev {
+          left: -4px;
+        }
+        .adm-fan-mobile-arrow.is-next {
+          right: -4px;
+        }
+        .adm-fan-mobile-arrow:disabled {
+          opacity: 0.35;
+          cursor: default;
+        }
+        .adm-fan-mobile-track {
           display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          min-height: 255px;
-          box-shadow: 0 12px 28px rgba(13, 59, 30, 0.16);
+          gap: 0.85rem;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding: 0.35rem 0.25rem 0.75rem;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .adm-fan-mobile-track::-webkit-scrollbar {
+          display: none;
+        }
+        .adm-fan-mobile-slide {
+          flex: 0 0 80%;
+          scroll-snap-align: center;
+          height: 255px;
+          padding: 1.25rem;
+          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.28s ease,
+            border-color 0.28s ease,
+            box-shadow 0.28s ease;
+        }
+        .adm-fan-mobile-slide.is-active {
+          flex: 0 0 80%;
+          transform: scale(1);
+        }
+        .adm-fan-mobile-slide.is-collapsed {
+          flex: 0 0 80%;
+          transform: scale(0.96);
+        }
+        .adm-fan-mobile-slide .adm-fan-num {
+          font-size: 1.95rem;
+        }
+        .adm-fan-mobile-slide .adm-fan-panel-title {
+          font-size: 1.25rem;
+        }
+        .adm-fan-mobile-slide .adm-fan-panel-desc {
+          display: block;
+          -webkit-line-clamp: unset;
+          font-size: 0.86rem;
         }
 
         /* Elevated Bottom Counselor Bar */
@@ -980,11 +1730,6 @@ export const Admissions = () => {
           }
           .adm-fan-mobile {
             display: block;
-          }
-          .adm-fan-mobile-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
           }
         }
         @media (max-width: 767px) {
@@ -1044,7 +1789,7 @@ export const Admissions = () => {
           flex-direction: row;
           justify-content: center;
           gap: 0.85rem;
-          margin: 2rem auto 0;
+          margin: 1.35rem auto 0;
           max-width: 920px;
         }
         .faq-stage-tab {
@@ -1092,7 +1837,7 @@ export const Admissions = () => {
           grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
           gap: 1.5rem;
           max-width: 1152px;
-          margin: 1.75rem auto 0;
+          margin: 1.25rem auto 0;
           align-items: start;
         }
         .faq-spotlight-card {
@@ -1100,7 +1845,7 @@ export const Admissions = () => {
           background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 58%), #0D3B1E;
           color: #FAF9F6;
           border-radius: 18px;
-          padding: 1.75rem;
+          padding: 1.4rem;
           border: 1px solid rgba(212, 175, 55, 0.35);
           box-shadow: 0 16px 36px rgba(13, 59, 30, 0.18);
           overflow: hidden;
