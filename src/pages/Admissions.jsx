@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { schoolInfo, admissionSteps, admissionDocuments, faqs } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
+import SubpageHero from '../components/SubpageHero';
 
 const journeyStages = [
   {
@@ -246,84 +247,41 @@ export const Admissions = () => {
 
   const selectedAgeInfo = ageGuidelines.find((g) => g.grade === selectedGrade) || ageGuidelines[1];
   const checkedCount = Object.values(checkedDocs).filter(Boolean).length;
+  const allDocsReady = checkedCount === admissionDocuments.length;
+  const schoolMapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=Rainbow+Innovative+Academy+Erappa+Garden+Budigere+Cross+Konadasapura+Bengaluru+560049';
 
   return (
     <div style={{ position: 'relative', overflowX: 'hidden' }}>
       {/* ==========================================================================
-          1. CINEMATIC HERO (Deep Plum #21162E)
+          1. ATMOSPHERIC EDITORIAL HERO
           ========================================================================== */}
-      <section
-        className="section-plum"
-        style={{
-          padding: '5.5rem 0 2.75rem',
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden'
-        }}
+      <SubpageHero
+        pageLabel="Admissions"
+        eyebrow="Admissions Open 2026–2027 · Bengaluru"
+        titleLead="Where Curious Minds"
+        titleAccent="Begin Their Journey"
+        subtitle="A warm, supportive, and transparent admission process from Nursery through Class 10. We invite your family to join our thriving academic community."
+        quickFacts={[
+          '2026–27 Open',
+          'Nursery – Class 10',
+          '1:25 Ratio'
+        ]}
       >
-        <div className="ambient-glow-coral" style={{ top: '-160px', right: '-120px' }} />
-        <div className="ambient-glow-yellow" style={{ bottom: '-150px', left: '-150px' }} />
+        <Link to="/apply" className="btn-coral" style={{ padding: '0.9rem 2.1rem', fontSize: '0.98rem' }}>
+          <GraduationCap size={19} />
+          <span>Apply Online for 2026–27</span>
+        </Link>
 
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{ marginBottom: '1.25rem', display: 'inline-block' }}
-          >
-            <span className="badge-dark-yellow">
-              <GraduationCap size={15} color="var(--yellow-sunshine)" />
-              <span>Admissions Open for Session 2026–2027 · Bengaluru</span>
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="editorial-hero-title"
-          >
-            <span className="editorial-hero-lead">Where Curious Minds</span>
-            <span className="editorial-hero-accent">Begin Their Journey</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{
-              color: 'var(--text-light-muted)',
-              fontSize: '1.15rem',
-              lineHeight: 1.7,
-              maxWidth: '680px',
-              margin: '0 auto 2.5rem'
-            }}
-          >
-            A warm, supportive, and transparent admission process from Nursery through Class 10. We invite your family to join our thriving academic community.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}
-          >
-            <Link to="/apply" className="btn-coral" style={{ padding: '1rem 2.4rem', fontSize: '1.05rem' }}>
-              <GraduationCap size={20} />
-              <span>Apply Online for 2026–27</span>
-            </Link>
-
-            <a
-              href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
-              className="btn-outline-white"
-              style={{ padding: '1rem 2rem', fontSize: '1.05rem' }}
-            >
-              <Phone size={18} />
-              <span>Call Admissions: {schoolInfo.contact.phones[0]}</span>
-            </a>
-          </motion.div>
-        </div>
-      </section>
+        <a
+          href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}
+          className="btn-outline-white"
+          style={{ padding: '0.9rem 1.85rem', fontSize: '0.98rem' }}
+        >
+          <Phone size={17} />
+          <span>Call Admissions: {schoolInfo.contact.phones[0]}</span>
+        </a>
+      </SubpageHero>
 
       {/* ==========================================================================
           2. THE 4-STEP ADMISSION JOURNEY — CONCEPT 3: EXPANDING HORIZONTAL FAN
@@ -612,6 +570,32 @@ export const Admissions = () => {
                   <span className="adm-ddoc-tab-badge">{photosCheckedCount}/4</span>
                 </button>
               </div>
+
+              <AnimatePresence>
+                {allDocsReady && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96, y: 6 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96, y: 4 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    className="adm-ddoc-ready-box"
+                  >
+                    <div className="adm-doc-ready-status">
+                      ✦ All documents ready for verification!
+                    </div>
+                    <a
+                      href={schoolMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="adm-go-school-btn"
+                    >
+                      <MapPin size={16} aria-hidden="true" />
+                      <span>Go to School</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </aside>
 
             {/* Right Column: Crisp 2x2 Compact Document Grid (8 cols) */}
@@ -744,6 +728,32 @@ export const Admissions = () => {
                   );
                 })}
               </div>
+
+              <AnimatePresence>
+                {allDocsReady && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96, y: 6 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96, y: 4 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    className="adm-mdoc-ready-box"
+                  >
+                    <div className="adm-doc-ready-status is-mobile">
+                      ✦ All documents ready for verification!
+                    </div>
+                    <a
+                      href={schoolMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="adm-go-school-btn"
+                    >
+                      <MapPin size={16} aria-hidden="true" />
+                      <span>Go to School</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Tap-Switch Hint Footer */}
               <div className="adm-mdoc-footer">
@@ -1116,6 +1126,52 @@ export const Admissions = () => {
           border-radius: 9999px;
           background: rgba(255, 255, 255, 0.12);
           color: #F3C669;
+        }
+        .adm-ddoc-ready-box {
+          margin-top: 1.25rem;
+          padding-top: 1rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          position: relative;
+          z-index: 1;
+        }
+        .adm-mdoc-ready-box {
+          margin-top: 1rem;
+          padding-top: 0.85rem;
+          border-top: 1px solid rgba(13, 59, 30, 0.1);
+        }
+        .adm-doc-ready-status {
+          font-family: var(--font-heading);
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: #F3C669;
+          text-align: center;
+          margin-bottom: 0.65rem;
+          letter-spacing: 0.02em;
+        }
+        .adm-doc-ready-status.is-mobile {
+          color: #0D3B1E;
+        }
+        .adm-go-school-btn {
+          width: 100%;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          padding: 0.78rem 1.25rem;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%);
+          color: #FFFFFF;
+          font-family: var(--font-heading);
+          font-size: 0.88rem;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+          transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .adm-go-school-btn:hover {
+          background: linear-gradient(90deg, #9E7207 0%, #C8962E 100%);
+          transform: translateY(-1px);
+          box-shadow: 0 8px 22px rgba(212, 175, 55, 0.45);
         }
 
         /* Right Column 2x2 Grid */

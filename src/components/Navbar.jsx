@@ -404,6 +404,9 @@ export const Navbar = () => {
         }
         /* Desktop Floating Glass Island Pill (> 1080px) */
         @media (min-width: 1081px) {
+          .site-nav-shell {
+            display: contents;
+          }
           .main-header {
             background: transparent;
             padding: 0.85rem 0 0.25rem;

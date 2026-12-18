@@ -12,6 +12,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
+import SubpageHero from '../components/SubpageHero';
 
 export const ApplyNow = () => {
   const [formData, setFormData] = useState({
@@ -140,173 +141,137 @@ export const ApplyNow = () => {
 
   return (
     <div>
-      {/* 1. HERO (Deep Plum #21162E) */}
-      <section
-        className="section-plum"
-        style={{
-          padding: '6.75rem 0 3.25rem',
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden'
-        }}
-      >
-        <div className="ambient-glow-coral" style={{ top: '-160px', right: '-120px' }} />
+      {/* 1. ATMOSPHERIC EDITORIAL HERO */}
+      <SubpageHero
+        pageLabel="Apply Now"
+        eyebrow="Session 2026–2027 Application Portal"
+        titleLead="Admission Enquiry"
+        titleAccent="Form"
+        subtitle="Submit an enquiry for your child. Our admissions officers will promptly guide you through the next steps."
+        quickFacts={[
+          '2026–27 Open',
+          '24h Response',
+          'Campus Visit Booking'
+        ]}
+      />
 
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{ marginBottom: '1.25rem', display: 'inline-block' }}
-          >
-            <span className="badge-dark-yellow">
-              <Sparkles size={14} />
-              <span>Session 2026–2027 Application Portal</span>
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="editorial-hero-title"
-            style={{ marginBottom: '1rem' }}
-          >
-            <span className="editorial-hero-lead">Admission Enquiry</span>
-            <span className="editorial-hero-accent">Form</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{
-              color: 'var(--text-light-muted)',
-              fontSize: '1.15rem',
-              lineHeight: 1.7,
-              maxWidth: '640px',
-              margin: '0 auto'
-            }}
-          >
-            Submit an enquiry for your child. Our admissions officers will promptly guide you through the next steps.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* 2. FORM & COORDINATES SECTION (Warm Cream #FFF8F0) */}
-      <section className="section-padding section-cream">
+      {/* 2. EDITORIAL LETTERHEAD ADMISSIONS FORM & INFORMATION DESK */}
+      <section className="section-padding" style={{ backgroundColor: '#FAF9F6' }}>
         <div className="container">
-          <div
-            className="editorial-split"
-            style={{
-              alignItems: 'stretch'
-            }}
-          >
-            {/* Left: Direct Desk Information */}
-            <div>
-              <span className="badge-coral" style={{ marginBottom: '1rem' }}>
-                Contact Coordinates
-              </span>
-              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.3rem)', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '1.25rem' }}>
-                Connect with Our Admissions Team
-              </h2>
+          <div className="ria-lh-outer">
+            <span className="ria-lh-corner is-tl" aria-hidden="true" />
+            <span className="ria-lh-corner is-tr" aria-hidden="true" />
+            <span className="ria-lh-corner is-bl" aria-hidden="true" />
+            <span className="ria-lh-corner is-br" aria-hidden="true" />
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2rem' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <MapPin size={22} color="var(--coral-vibrant)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-dark)', margin: '0 0 0.2rem' }}>
-                      Campus Address
-                    </h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0 }}>
-                      {schoolInfo.contact.address}
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <Phone size={22} color="var(--coral-vibrant)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-dark)', margin: '0 0 0.2rem' }}>
-                      Phone Lines
-                    </h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0 }}>
-                      Admissions: <strong>{schoolInfo.contact.phones[0]}</strong> / Office: <strong>{schoolInfo.contact.phones[1]}</strong>
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <Mail size={22} color="var(--coral-vibrant)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-dark)', margin: '0 0 0.2rem' }}>
-                      Email
-                    </h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0, overflowWrap: 'anywhere' }}>
-                      {schoolInfo.contact.email}
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <Clock size={22} color="var(--yellow-sunshine)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-                  <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-dark)', margin: '0 0 0.2rem' }}>
-                      Office Hours
-                    </h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', margin: 0 }}>
-                      {schoolInfo.contact.officeHours}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Map Embed */}
-              <div
-                style={{
-                  borderRadius: '16px',
-                  overflow: 'hidden',
-                  border: '1px solid var(--border-light)',
-                  boxShadow: 'var(--shadow-sm)',
-                  height: 'clamp(220px, 45vw, 320px)'
-                }}
-              >
-                <iframe
-                  title="Campus Location Map"
-                  src={schoolInfo.contact.mapEmbedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
+            <div className="ria-lh-grid">
+              {/* Left Column — Admissions Information Desk */}
+              <div className="ria-lh-sheet">
+                <div className="ria-lh-sheet-inner" aria-hidden="true" />
+                <img
+                  src="/images/school/ria-official-crest.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="ria-lh-watermark is-top-right"
                 />
-              </div>
-            </div>
 
-            {/* Right: Modern Application Form */}
-            <div>
-              <div
-                className="card-cream"
-                style={{
-                  padding: 'clamp(1.25rem, 4vw, 2.5rem)',
-                  borderTop: '5px solid var(--coral-vibrant)'
-                }}
-              >
-                {!isPrepared ? (
-                  <form onSubmit={handleSubmit}>
-                    <div style={{ marginBottom: '1.5rem' }}>
-                      <span className="badge-yellow" style={{ marginBottom: '0.65rem' }}>
-                        Session 2026–2027
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <span className="ria-lh-badge">
+                    <span aria-hidden="true">✦</span>
+                    <span>Admissions Office</span>
+                    <span aria-hidden="true">✦</span>
+                  </span>
+                  <h2 className="ria-lh-desk-title">Admissions Information Desk</h2>
+
+                  <div className="ria-lh-coord-list">
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <MapPin size={15} />
                       </span>
-                      <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>
-                        Student Application Details
-                      </h3>
+                      <div>
+                        <div className="ria-lh-coord-label">Campus Address</div>
+                        <p className="ria-lh-coord-val">{schoolInfo.contact.address}</p>
+                      </div>
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Phone size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Phone Lines</div>
+                        <p className="ria-lh-coord-val">
+                          Admissions: <strong>{schoolInfo.contact.phones[0]}</strong> / Office: <strong>{schoolInfo.contact.phones[1]}</strong>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Mail size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Email</div>
+                        <p className="ria-lh-coord-val">{schoolInfo.contact.email}</p>
+                      </div>
+                    </div>
+
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Clock size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Office Hours</div>
+                        <p className="ria-lh-coord-val">{schoolInfo.contact.officeHours}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Framed Location Map */}
+                <div className="ria-lh-map-frame" style={{ position: 'relative', zIndex: 1 }}>
+                  <iframe
+                    title="Campus Location Map"
+                    src={schoolInfo.contact.mapEmbedUrl}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              {/* Right Column — Official Admissions Enquiry Sheet */}
+              <div className="ria-lh-sheet">
+                <div className="ria-lh-sheet-inner" aria-hidden="true" />
+                <img
+                  src="/images/school/ria-official-crest.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="ria-lh-watermark is-center"
+                />
+
+                <div className="ria-lh-form-head">
+                  <div className="ria-lh-seal-row">
+                    <img
+                      src="/images/school/ria-official-crest.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="ria-lh-seal-img"
+                    />
+                    <span className="ria-lh-seal-name">Rainbow Innovative Academy</span>
+                  </div>
+                  <h3 className="ria-lh-form-title">Admissions Enquiry Form</h3>
+                  <div className="ria-lh-form-sub">Session 2026–2027 · Official Prospectus Enquiry</div>
+                </div>
+
+                {!isPrepared ? (
+                  <form onSubmit={handleSubmit} style={{ position: 'relative', zIndex: 1 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                       <div>
                         <label className="ria-label" htmlFor="parentName">
-                          Parent / Guardian Name <span style={{ color: 'var(--coral-vibrant)' }}>*</span>
+                          Parent / Guardian Name <span style={{ color: '#B8860B' }}>*</span>
                         </label>
                         <input
                           id="parentName"
@@ -318,16 +283,16 @@ export const ApplyNow = () => {
                           className="ria-input"
                         />
                         {errors.parentName && (
-                          <div style={{ color: 'var(--coral-vibrant)', fontSize: '0.78rem', marginTop: '0.25rem' }}>
+                          <div style={{ color: '#B8860B', fontSize: '0.78rem', marginTop: '0.25rem' }}>
                             {errors.parentName}
                           </div>
                         )}
                       </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.9rem' }}>
                         <div>
                           <label className="ria-label" htmlFor="phone">
-                            Phone Number <span style={{ color: 'var(--coral-vibrant)' }}>*</span>
+                            Phone Number <span style={{ color: '#B8860B' }}>*</span>
                           </label>
                           <input
                             id="phone"
@@ -339,7 +304,7 @@ export const ApplyNow = () => {
                             className="ria-input"
                           />
                           {errors.phone && (
-                            <div style={{ color: 'var(--coral-vibrant)', fontSize: '0.78rem', marginTop: '0.25rem' }}>
+                            <div style={{ color: '#B8860B', fontSize: '0.78rem', marginTop: '0.25rem' }}>
                               {errors.phone}
                             </div>
                           )}
@@ -347,7 +312,7 @@ export const ApplyNow = () => {
 
                         <div>
                           <label className="ria-label" htmlFor="email">
-                            Email <span style={{ color: 'var(--coral-vibrant)' }}>*</span>
+                            Email <span style={{ color: '#B8860B' }}>*</span>
                           </label>
                           <input
                             id="email"
@@ -359,17 +324,17 @@ export const ApplyNow = () => {
                             className="ria-input"
                           />
                           {errors.email && (
-                            <div style={{ color: 'var(--coral-vibrant)', fontSize: '0.78rem', marginTop: '0.25rem' }}>
+                            <div style={{ color: '#B8860B', fontSize: '0.78rem', marginTop: '0.25rem' }}>
                               {errors.email}
                             </div>
                           )}
                         </div>
                       </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.9rem' }}>
                         <div>
                           <label className="ria-label" htmlFor="studentName">
-                            Student Name <span style={{ color: 'var(--coral-vibrant)' }}>*</span>
+                            Student Name <span style={{ color: '#B8860B' }}>*</span>
                           </label>
                           <input
                             id="studentName"
@@ -381,7 +346,7 @@ export const ApplyNow = () => {
                             className="ria-input"
                           />
                           {errors.studentName && (
-                            <div style={{ color: 'var(--coral-vibrant)', fontSize: '0.78rem', marginTop: '0.25rem' }}>
+                            <div style={{ color: '#B8860B', fontSize: '0.78rem', marginTop: '0.25rem' }}>
                               {errors.studentName}
                             </div>
                           )}
@@ -413,6 +378,7 @@ export const ApplyNow = () => {
                             <option value="Class 8">Class 8</option>
                             <option value="Class 9">Class 9</option>
                             <option value="Class 10">Class 10</option>
+                            <option value="Girls PU College">Girls PU College</option>
                           </select>
                         </div>
                       </div>
@@ -450,7 +416,7 @@ export const ApplyNow = () => {
                       <button
                         type="submit"
                         className="btn-coral"
-                        style={{ width: '100%', padding: '0.95rem', marginTop: '0.5rem' }}
+                        style={{ width: '100%', padding: '0.92rem', marginTop: '0.35rem', justifyContent: 'center' }}
                       >
                         <Send size={18} />
                         <span>Submit Admission Enquiry</span>
@@ -459,53 +425,51 @@ export const ApplyNow = () => {
                   </form>
                 ) : (
                   /* Real Configured Transmission Panel */
-                  <div style={{ textAlign: 'center' }}>
+                  <div style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
                     <div
                       style={{
                         width: '60px',
                         height: '60px',
                         borderRadius: '50%',
-                        backgroundColor: 'rgba(27, 107, 46, 0.15)',
-                        color: '#1B6B2E',
+                        backgroundColor: 'rgba(13, 59, 30, 0.08)',
+                        border: '1px solid rgba(212, 175, 55, 0.45)',
+                        color: '#0D3B1E',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        margin: '0 auto 1.25rem'
+                        margin: '0 auto 1.1rem'
                       }}
                     >
-                      <CheckCircle2 size={32} />
+                      <CheckCircle2 size={30} />
                     </div>
 
-                    <span className="badge-coral" style={{ marginBottom: '0.85rem' }}>
+                    <span className="ria-lh-badge" style={{ marginBottom: '0.85rem' }}>
                       Application Ref: {submittedRef}
                     </span>
 
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-dark)', marginBottom: '0.65rem' }}>
+                    <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '1.45rem', fontWeight: 700, color: '#0D3B1E', marginBottom: '0.6rem' }}>
                       Application Dossier Ready
                     </h3>
 
-                    <p style={{ color: 'var(--text-body)', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+                    <p style={{ color: 'var(--text-body)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                       Your enquiry for <strong>{formData.studentName}</strong> ({formData.grade}) has been formatted for the admissions desk under reference <strong>{submittedRef}</strong>.
                       <br />
                       Dispatch directly using one of the configured options below:
                     </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.75rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
                       <a
                         href={getWhatsAppUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-coral"
                         style={{
-                          backgroundColor: '#25D366',
-                          borderColor: '#25D366',
-                          color: '#FFFFFF',
                           padding: '0.9rem 1rem',
                           fontWeight: 700,
                           wordBreak: 'break-word',
                           textAlign: 'center',
                           justifyContent: 'center',
-                          fontSize: 'clamp(0.82rem, 3vw, 0.95rem)'
+                          fontSize: 'clamp(0.82rem, 3vw, 0.94rem)'
                         }}
                       >
                         <MessageCircle size={18} style={{ flexShrink: 0 }} />
@@ -520,7 +484,7 @@ export const ApplyNow = () => {
                           wordBreak: 'break-word',
                           textAlign: 'center',
                           justifyContent: 'center',
-                          fontSize: 'clamp(0.82rem, 3vw, 0.95rem)'
+                          fontSize: 'clamp(0.82rem, 3vw, 0.94rem)'
                         }}
                       >
                         <Mail size={18} style={{ flexShrink: 0 }} />
@@ -532,7 +496,8 @@ export const ApplyNow = () => {
                       onClick={handleReset}
                       style={{
                         fontSize: '0.85rem',
-                        color: 'var(--coral-vibrant)',
+                        color: '#B8860B',
+                        fontWeight: 600,
                         textDecoration: 'underline',
                         background: 'none',
                         border: 'none',

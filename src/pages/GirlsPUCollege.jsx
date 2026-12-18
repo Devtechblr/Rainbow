@@ -11,6 +11,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { schoolInfo } from '../data/schoolData';
+import SubpageHero from '../components/SubpageHero';
 
 export const GirlsPUCollege = () => {
   const [formData, setFormData] = useState({
@@ -96,31 +97,19 @@ export const GirlsPUCollege = () => {
 
   return (
     <div className="pu-minimal-page">
-      {/* Top Institutional Header Band (Matches sitewide floating navbar backdrop) */}
-      <section className="pu-minimal-header">
-        <div className="container pu-minimal-header-inner">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="pu-minimal-badge"
-          >
-            <GraduationCap size={15} color="#F3C669" />
-            <span>Rainbow Innovative Academy</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06 }}
-            className="editorial-hero-title"
-            style={{ marginBottom: 0 }}
-          >
-            <span className="editorial-hero-lead">Girls PU</span>
-            <span className="editorial-hero-accent">College</span>
-          </motion.h1>
-        </div>
-      </section>
+      {/* Atmospheric Editorial Sub-Page Hero */}
+      <SubpageHero
+        pageLabel="Girls PU College"
+        eyebrow="Rainbow Innovative Academy"
+        titleLead="Girls PU"
+        titleAccent="College"
+        subtitle="Dedicated Pre-University education exclusively for girls—fostering academic focus, confidence, and mentored preparation for higher studies."
+        quickFacts={[
+          "Dedicated Women's Campus",
+          'Science & Commerce',
+          'Mentorship Focus'
+        ]}
+      />
 
       {/* Clean, Spacious Editorial Presentation */}
       <section className="pu-minimal-content">
@@ -158,46 +147,115 @@ export const GirlsPUCollege = () => {
         </div>
       </section>
 
-      {/* Clean Girls PU Enquiry Form Section */}
+      {/* Editorial Letterhead Girls PU Enquiry Form Section */}
       <section id="pu-enquiry" className="pu-enquiry-section">
         <div className="container">
-          <div className="pu-enquiry-grid">
-            {/* Left: Verified College Contact Details */}
-            <div className="pu-enquiry-info">
-              <span className="pu-enquiry-eyebrow">Admissions Enquiry</span>
-              <h2 className="pu-enquiry-heading">Enquire About Girls PU College</h2>
-              <p className="pu-enquiry-copy">
-                Submit your details below to connect with our admissions desk regarding Girls PU College.
-              </p>
+          <div className="ria-lh-outer">
+            <span className="ria-lh-corner is-tl" aria-hidden="true" />
+            <span className="ria-lh-corner is-tr" aria-hidden="true" />
+            <span className="ria-lh-corner is-bl" aria-hidden="true" />
+            <span className="ria-lh-corner is-br" aria-hidden="true" />
 
-              <div className="pu-contact-box">
-                <div className="pu-contact-row">
-                  <MapPin size={17} color="#C8962E" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span>{schoolInfo.contact.address}</span>
-                </div>
-                <div className="pu-contact-row">
-                  <Phone size={17} color="#C8962E" style={{ flexShrink: 0 }} />
-                  <a href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}>
-                    <strong>{schoolInfo.contact.phones[0]}</strong>
-                  </a>
-                </div>
-                <div className="pu-contact-row">
-                  <Mail size={17} color="#C8962E" style={{ flexShrink: 0 }} />
-                  <a href={`mailto:${schoolInfo.contact.email}`} style={{ overflowWrap: 'anywhere' }}>
-                    {schoolInfo.contact.email}
-                  </a>
-                </div>
-                <div className="pu-contact-row">
-                  <Clock size={17} color="#C8962E" style={{ flexShrink: 0 }} />
-                  <span>{schoolInfo.contact.officeHours}</span>
+            <div className="ria-lh-grid">
+              {/* Left: Verified College Contact Details */}
+              <div className="ria-lh-sheet">
+                <div className="ria-lh-sheet-inner" aria-hidden="true" />
+                <img
+                  src="/images/school/ria-official-crest.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="ria-lh-watermark is-top-right"
+                />
+
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <span className="ria-lh-badge">
+                    <span aria-hidden="true">✦</span>
+                    <span>PU Admissions Desk</span>
+                    <span aria-hidden="true">✦</span>
+                  </span>
+                  <h2 className="ria-lh-desk-title">Enquire About Girls PU College</h2>
+                  <p className="pu-enquiry-copy" style={{ marginTop: '0.65rem' }}>
+                    Submit your details below to connect with our admissions desk regarding Girls PU College.
+                  </p>
+
+                  <div className="ria-lh-coord-list">
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <MapPin size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Campus Address</div>
+                        <p className="ria-lh-coord-val">{schoolInfo.contact.address}</p>
+                      </div>
+                    </div>
+
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Phone size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Admissions Line</div>
+                        <p className="ria-lh-coord-val">
+                          <a href={`tel:${schoolInfo.contact.phones[0].replace(/\s+/g, '')}`}>
+                            <strong>{schoolInfo.contact.phones[0]}</strong>
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Mail size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Email</div>
+                        <p className="ria-lh-coord-val">
+                          <a href={`mailto:${schoolInfo.contact.email}`}>
+                            {schoolInfo.contact.email}
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="ria-lh-coord-card">
+                      <span className="ria-lh-coord-icon" aria-hidden="true">
+                        <Clock size={15} />
+                      </span>
+                      <div>
+                        <div className="ria-lh-coord-label">Office Hours</div>
+                        <p className="ria-lh-coord-val">{schoolInfo.contact.officeHours}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Right: Validated Enquiry Form */}
-            <div className="pu-form-card">
-              {!dispatchReady ? (
-                <form onSubmit={handleSubmit} noValidate className="pu-form-fields">
+              {/* Right: Validated Enquiry Letterhead Sheet */}
+              <div className="ria-lh-sheet">
+                <div className="ria-lh-sheet-inner" aria-hidden="true" />
+                <img
+                  src="/images/school/ria-official-crest.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="ria-lh-watermark is-center"
+                />
+
+                <div className="ria-lh-form-head">
+                  <div className="ria-lh-seal-row">
+                    <img
+                      src="/images/school/ria-official-crest.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="ria-lh-seal-img"
+                    />
+                    <span className="ria-lh-seal-name">Rainbow Innovative Academy</span>
+                  </div>
+                  <h3 className="ria-lh-form-title">Girls PU College Enquiry Form</h3>
+                  <div className="ria-lh-form-sub">Dedicated Pre-University Admissions Desk</div>
+                </div>
+
+                {!dispatchReady ? (
+                  <form onSubmit={handleSubmit} noValidate className="pu-form-fields" style={{ position: 'relative', zIndex: 1 }}>
                   <div className="pu-form-row-2">
                     <div>
                       <label className="ria-label" htmlFor="pu-studentName">
@@ -331,6 +389,7 @@ export const GirlsPUCollege = () => {
                   </div>
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>

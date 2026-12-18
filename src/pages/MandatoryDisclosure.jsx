@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { mandatoryDisclosureData } from '../data/schoolData';
 import MobileCardCarousel from '../components/MobileCardCarousel';
+import SubpageHero from '../components/SubpageHero';
 
 const sectionNavItems = [
   { id: 'general', code: 'A', title: 'Institution', icon: Building2 },
@@ -215,43 +216,20 @@ export const MandatoryDisclosure = () => {
   return (
     <div className="md-page">
       {/* ==========================================================================
-          1. CLEAN, MINIMALIST HERO HEADER
+          1. ATMOSPHERIC EDITORIAL HERO
           ========================================================================== */}
-      <section className="md-hero">
-        <div className="container md-hero-inner">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="md-hero-badge-wrap"
-          >
-            <span className="md-hero-pill">
-              <ShieldCheck size={14} color="#F3C669" />
-              <span>CBSE SARAS APPENDIX-IX</span>
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="editorial-hero-title"
-            style={{ marginBottom: '0.75rem' }}
-          >
-            <span className="editorial-hero-lead">Mandatory Public</span>
-            <span className="editorial-hero-accent">Disclosure</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-            className="md-hero-subtitle"
-          >
-            Official statutory records, government recognitions, and academic governance of Rainbow Innovative Academy.
-          </motion.p>
-        </div>
-      </section>
+      <SubpageHero
+        pageLabel="Mandatory Disclosure"
+        eyebrow="CBSE SARAS Appendix-IX"
+        titleLead="Mandatory Public"
+        titleAccent="Disclosure"
+        subtitle="Official statutory records, government recognitions, and academic governance of Rainbow Innovative Academy."
+        quickFacts={[
+          '8 Verified Certificates',
+          'Public Records',
+          'CBSE Compliant'
+        ]}
+      />
 
       {/* ==========================================================================
           2. GALLERY-STYLE COMPLIANCE WORKSPACE (Left Index Rail + Single Active View)

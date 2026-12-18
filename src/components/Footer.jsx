@@ -86,7 +86,8 @@ export const Footer = () => {
             © {new Date().getFullYear()} Rainbow Innovative Academy · RIA Educational Trust. All rights reserved.
           </div>
           <div className="ria-footer-bottom-meta">
-            CBSE Affiliation No: {schoolInfo.affiliation.affiliationNo}
+            CBSE Affiliation No: {schoolInfo.affiliation.affiliationNo} · Designed and developed by{' '}
+            <strong style={{ color: '#F3C669', fontWeight: 700 }}>DCS</strong>
           </div>
         </div>
       </div>
@@ -148,9 +149,12 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* 6. Clean Single-Line Copyright Bar */}
+        {/* 6. Clean Copyright & Credit Bar */}
         <div className="ria-mfoot-copyright">
-          © {new Date().getFullYear()} Rainbow Innovative Academy · RIA Educational Trust. All rights reserved.
+          <div>© {new Date().getFullYear()} Rainbow Innovative Academy · RIA Educational Trust. All rights reserved.</div>
+          <div style={{ marginTop: '0.3rem', color: 'rgba(255, 255, 255, 0.72)' }}>
+            Designed and developed by <strong style={{ color: '#F3C669', fontWeight: 700 }}>DCS</strong>
+          </div>
         </div>
       </div>
 

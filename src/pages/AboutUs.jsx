@@ -34,6 +34,7 @@ import {
 } from '../data/schoolData';
 import SectionHeader from '../components/SectionHeader';
 import MobileCardCarousel from '../components/MobileCardCarousel';
+import SubpageHero from '../components/SubpageHero';
 
 export const AboutUs = () => {
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(schoolMilestones.length - 1);
@@ -140,59 +141,20 @@ export const AboutUs = () => {
   return (
     <div style={{ position: 'relative', overflowX: 'hidden' }}>
       {/* ==========================================================================
-          1. CINEMATIC HERO (Deep Plum #21162E)
+          1. ATMOSPHERIC EDITORIAL HERO
           ========================================================================== */}
-      <section
-        className="section-plum about-hero-section"
-        style={{
-          padding: '5.5rem 0 2.75rem',
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden'
-        }}
-      >
-        <div className="ambient-glow-coral" style={{ top: '-180px', right: '-120px' }} />
-        <div className="ambient-glow-lavender" style={{ bottom: '-150px', left: '-150px' }} />
-
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{ marginBottom: '1.25rem', display: 'inline-block' }}
-          >
-            <span className="badge-dark-lavender">
-              <Sparkles size={14} color="var(--lavender-soft)" />
-              <span>Estd. {schoolInfo.established} · RIA Educational Trust</span>
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="editorial-hero-title"
-          >
-            <span className="editorial-hero-lead">Nurturing Inquiring Minds &amp;</span>
-            <span className="editorial-hero-accent">Compassionate Leaders</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{
-              color: 'var(--text-light-muted)',
-              fontSize: '1.15rem',
-              lineHeight: 1.7,
-              maxWidth: '680px',
-              margin: '0 auto'
-            }}
-          >
-            An inspiring educational journey in Konadasapura, Bengaluru. Bridging rigorous CBSE academic standards with scientific curiosity, character building, and joyful discovery.
-          </motion.p>
-        </div>
-      </section>
+      <SubpageHero
+        pageLabel="About Us"
+        eyebrow={`Estd. ${schoolInfo.established} · RIA Educational Trust`}
+        titleLead="Nurturing Inquiring Minds &"
+        titleAccent="Compassionate Leaders"
+        subtitle="An inspiring educational journey in Konadasapura, Bengaluru. Bridging rigorous CBSE academic standards with scientific curiosity, character building, and joyful discovery."
+        quickFacts={[
+          'CBSE Affiliated · 831372',
+          'Konadasapura Campus',
+          'Founded 2019'
+        ]}
+      />
 
       {/* ==========================================================================
           2. BALANCED MISSION & VISION SECTION (Warm Cream, Extended Horizontal 2-Col)

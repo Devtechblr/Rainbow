@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Maximize2, Camera, ChevronRight } from 'lucide-react';
 import Lightbox from '../components/Lightbox';
+import SubpageHero from '../components/SubpageHero';
 
 const curatedPhotos = [
   {
@@ -284,39 +285,23 @@ export const Gallery = () => {
 
   return (
     <div className="gallery-showcase-page">
-      {/* Desktop backdrop strip for floating glass navbar */}
-      <div className="gallery-nav-backdrop" aria-hidden="true" />
+      {/* Atmospheric Editorial Sub-Page Hero */}
+      <SubpageHero
+        pageLabel="Gallery"
+        eyebrow="Campus Moments"
+        titleLead="Our"
+        titleAccent="Gallery"
+        subtitle="A glimpse into our moments, memories and experiences across academics, athletics, and cultural life."
+        quickFacts={[
+          'Campus Life',
+          'Cultural & Sports',
+          'Annual Highlights'
+        ]}
+      />
 
       <section className="gallery-showcase-section">
         <div className="container">
-          {/* 1. Minimal Centered Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="gallery-header-block"
-          >
-            <span className="gallery-eyebrow">GALLERY</span>
-            <h1 className="gallery-main-title">
-              <span style={{ fontStyle: 'italic', fontWeight: 600, color: '#0D3B1E' }}>Our </span>
-              <span
-                style={{
-                  fontStyle: 'normal',
-                  fontWeight: 700,
-                  background: 'linear-gradient(90deg, #B8860B 0%, #C8962E 50%, #D4AF37 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent'
-                }}
-              >
-                Gallery
-              </span>
-            </h1>
-            <p className="gallery-subtitle">
-              A glimpse into our moments, memories and experiences.
-            </p>
-          </motion.div>
-
-          {/* 2. Dynamic Category Filter Pills */}
+          {/* Dynamic Category Filter Pills */}
           <div className="gallery-pills-wrap" role="tablist" aria-label="Gallery Categories">
             <div className="ria-mobile-scroll-box" style={{ justifyContent: 'center' }}>
               <div ref={pillsTrackRef} className="gallery-pills-track">
